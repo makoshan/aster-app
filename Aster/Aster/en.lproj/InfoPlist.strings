@@ -1,0 +1,15 @@
+"CFBundleDisplayName" = "Aster";
+"CFBundleName" = "Aster";
+
+/* Purpose strings shown in the system permission prompts. */
+"NSCalendarsFullAccessUsageDescription" = "Reads a summary of today's schedule so activity suggestions fit around your day.";
+"NSCameraUsageDescription" = "Takes photos of meals and identifies the food and estimates portions on your device.";
+"NSBluetoothAlwaysUsageDescription" = "Connects to Fitbit Air or a compatible heart rate device only while you are recording a workout, and keeps the live readings on this device.";
+"NSHealthShareUsageDescription" = "Reads sleep stages, wrist temperature, heart rate, heart rate variability, resting heart rate, date of birth and steps to build your health trends on this device and record workout heart rate.";
+"NSHealthUpdateUsageDescription" = "This version writes nothing to Apple Health. Write access is only used if you later choose to sync workouts back to Apple Health.";
+"NSLocationWhenInUseUsageDescription" = "Records your route, distance and pace only while you are recording an outdoor workout. Tracks are encrypted on this device by default.";
+"NSLocalNetworkUsageDescription" = "Connects to the Aster AI model service on your local network, without sending your questions or approved data to the public internet.";
+"NSMicrophoneUsageDescription" = "Used only when you tap the microphone, to turn speech into a question for your health coach.";
+"NSMotionUsageDescription" = "Detects whether the phone is moving or still while you record a workout, so end-of-workout reminders misfire less often.";
+"NSPhotoLibraryUsageDescription" = "Lets you pick meal or health-related images and recognises the food or text on your device.";
+"NSSpeechRecognitionUsageDescription" = "Turns speech you record yourself into input for your health coach.";

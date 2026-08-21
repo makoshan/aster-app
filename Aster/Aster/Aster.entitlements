@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.healthkit</key>
+	<true/>
+	<key>com.apple.developer.healthkit.background-delivery</key>
+	<true/>
+	<!--
+	  iCloud/CloudKit 能力仍未开启，但当初下线的理由已经不成立了。
+
+	  原来的冲突：Apple Developer Program License Agreement 禁止把 HealthKit
+	  数据存进 iCloud，而那时上云的是整个 AsterState，里面混着 HealthKit
+	  派生指标。
+
+	  现在 AsterCloudSnapshot v2 装的是 PortableProfile——只有用户手输的那部分
+	  （体测、化验单、体重体脂腰围、心情打卡），HealthKit 派生的一切在类型上
+	  就进不去，连 birthDate 都刻意排除了（它可能是从 Apple 健康读回来的）。
+	  冲突因此消失。
+
+	  剩下的是账号侧配置，代码这边已经就绪，按顺序做：
+	    1. Apple Developer 后台给 App ID 开 iCloud 能力
+	    2. 建 CloudKit 容器 iCloud.org.example.aster
+	    3. 重新生成 provisioning profile
+	    4. 把下面两个键取消注释，并在 target 的 Signing & Capabilities 勾选 iCloud
+	    5. ReleaseFeaturePolicy.iCloudSyncEnabled 改成 true
+
+	  在 1–3 做完之前不要动 4 和 5：没有对应能力的 profile 会让签名直接失败。
+
+	  <key>com.apple.developer.icloud-container-identifiers</key>
+	  <array><string>iCloud.org.example.aster</string></array>
+	  <key>com.apple.developer.icloud-services</key>
+	  <array><string>CloudKit</string></array>
+	-->
+</dict>
+</plist>

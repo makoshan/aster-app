@@ -1,0 +1,880 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* AsterApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* AsterApp.swift */; };
+		A10000000000000000000002 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* AppStore.swift */; };
+		A10000000000000000000003 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* ContentView.swift */; };
+		A10000000000000000000004 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* HomeView.swift */; };
+		A10000000000000000000005 /* MealLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* MealLogView.swift */; };
+		A10000000000000000000006 /* TimelineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* TimelineView.swift */; };
+		A10000000000000000000007 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* Theme.swift */; };
+		A10000000000000000000008 /* AsterCore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* AsterCore.swift */; };
+		A200000000000000000000A1 /* ChatScrollPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000A1 /* ChatScrollPolicy.swift */; };
+		A200000000000000000000A4 /* ReminderMascot.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000A4 /* ReminderMascot.swift */; };
+		A200000000000000000000A5 /* StoredCredentialState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000A5 /* StoredCredentialState.swift */; };
+		A200000000000000000000A6 /* TrainingImpulse.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000A6 /* TrainingImpulse.swift */; };
+		A200000000000000000000A7 /* SleepSegmentMerge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000A7 /* SleepSegmentMerge.swift */; };
+		A200000000000000000000A2 /* CoachStreamingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000A2 /* CoachStreamingUITests.swift */; };
+		A10000000000000000000060 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000060 /* PrivacyInfo.xcprivacy */; };
+		A10000000000000000000009 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* Assets.xcassets */; };
+		A10000000000000000000010 /* IntegrationModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* IntegrationModels.swift */; };
+		A10000000000000000000011 /* SystemDataServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* SystemDataServices.swift */; };
+		A10000000000000000000012 /* AsterAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000D /* AsterAPIClient.swift */; };
+		A10000000000000000000013 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000E /* CameraPicker.swift */; };
+		A10000000000000000000014 /* IntegrationSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000F /* IntegrationSettingsView.swift */; };
+		A10000000000000000000015 /* LocalExperience.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000011 /* LocalExperience.swift */; };
+		A10000000000000000000016 /* VisionMealAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000012 /* VisionMealAnalyzer.swift */; };
+		A10000000000000000000017 /* InsightsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000014 /* InsightsView.swift */; };
+		A10000000000000000000018 /* CoachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000015 /* CoachView.swift */; };
+		A10000000000000000000019 /* ManualEventSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000016 /* ManualEventSheet.swift */; };
+		A100000000000000000000A7 /* MoodCheckInSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A7 /* MoodCheckInSheet.swift */; };
+		A100000000000000000000A1 /* breathing-inhale.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A1 /* breathing-inhale.mp3 */; };
+		A100000000000000000000A4 /* breathing-count-3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A4 /* breathing-count-3.mp3 */; };
+		A100000000000000000000A5 /* breathing-count-2.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A5 /* breathing-count-2.mp3 */; };
+		A100000000000000000000A6 /* breathing-count-1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A6 /* breathing-count-1.mp3 */; };
+		A100000000000000000000A2 /* breathing-hold.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A2 /* breathing-hold.mp3 */; };
+		A100000000000000000000A3 /* breathing-exhale.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A3 /* breathing-exhale.mp3 */; };
+		A10000000000000000000091 /* BreathingSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000091 /* BreathingSessionView.swift */; };
+		A10000000000000000000092 /* BreathingAudioGuide.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000092 /* BreathingAudioGuide.swift */; };
+		A10000000000000000000093 /* DataSourceChoiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000093 /* DataSourceChoiceView.swift */; };
+		A10000000000000000000090 /* PersonalBasicsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000090 /* PersonalBasicsSheet.swift */; };
+		A10000000000000000000020 /* GoogleHealthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000017 /* GoogleHealthService.swift */; };
+		A10000000000000000000021 /* HealthDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000018 /* HealthDetails.swift */; };
+		A200000000000000000000F1 /* FunctionalAge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000F1 /* FunctionalAge.swift */; };
+		A200000000000000000000F2 /* BiomarkerExplainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000F2 /* BiomarkerExplainer.swift */; };
+		A200000000000000000000F3 /* PortableProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000F3 /* PortableProfile.swift */; };
+		A200000000000000000000E1 /* LabReports.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000E1 /* LabReports.swift */; };
+		A200000000000000000000E2 /* LabReportParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000E2 /* LabReportParser.swift */; };
+		A10000000000000000000022 /* PrivateAgent.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000019 /* PrivateAgent.swift */; };
+		A100000000000000000000B1 /* AgentPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000B1 /* AgentPipeline.swift */; };
+		A100000000000000000000C1 /* AgentSkillRuntime.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000C1 /* AgentSkillRuntime.swift */; };
+		A200000000000000000000D1 /* MiniPiProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000D1 /* MiniPiProtocol.swift */; };
+		A200000000000000000000D2 /* MiniPiSkills.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000D2 /* MiniPiSkills.swift */; };
+		A200000000000000000000D3 /* MiniPiHealthTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000D3 /* MiniPiHealthTools.swift */; };
+		A200000000000000000000D4 /* MiniPiGrounding.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000D4 /* MiniPiGrounding.swift */; };
+		A200000000000000000000D5 /* MiniPiAgentLoop.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000D5 /* MiniPiAgentLoop.swift */; };
+		A200000000000000000000D6 /* Skills in Resources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000D6 /* Skills */; };
+		A10000000000000000000028 /* HealthNarrative.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000001F /* HealthNarrative.swift */; };
+		A10000000000000000000029 /* DailyLoad.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000030 /* DailyLoad.swift */; };
+		A100000000000000000000A8 /* MoodCheckIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A8 /* MoodCheckIn.swift */; };
+		A100000000000000000000A9 /* MoodLoadOverlap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000A9 /* MoodLoadOverlap.swift */; };
+		A100000000000000000000AA /* RecoveryBaseline.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000AA /* RecoveryBaseline.swift */; };
+		A1000000000000000000RAW1 /* RawEnvelope.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000RAW1 /* RawEnvelope.swift */; };
+		A1000000000000000000CMP1 /* Comparability.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000CMP1 /* Comparability.swift */; };
+		A10000000000000000000030 /* WorkoutTracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000031 /* WorkoutTracking.swift */; };
+		A10000000000000000000031 /* WorkoutTrackingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000032 /* WorkoutTrackingService.swift */; };
+		A10000000000000000000032 /* WorkoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000033 /* WorkoutView.swift */; };
+		A10000000000000000000033 /* BluetoothHeartRateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000034 /* BluetoothHeartRateService.swift */; };
+		A10000000000000000000034 /* WorkoutHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000035 /* WorkoutHubView.swift */; };
+		A10000000000000000000035 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000036 /* CloudSync.swift */; };
+		A10000000000000000000036 /* ICloudSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000037 /* ICloudSyncService.swift */; };
+		A10000000000000000000037 /* ExerciseGuidance.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000038 /* ExerciseGuidance.swift */; };
+		A10000000000000000000038 /* WellnessProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000039 /* WellnessProfile.swift */; };
+		A10000000000000000000039 /* TimelineExperience.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000040 /* TimelineExperience.swift */; };
+		A10000000000000000000023 /* SecureLocalData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000001A /* SecureLocalData.swift */; };
+		A10000000000000000000024 /* AIProviderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000001B /* AIProviderService.swift */; };
+		A30000000000000000000001 /* MiniPiProviderAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000000000000000000001 /* MiniPiProviderAdapter.swift */; };
+		A30000000000000000000002 /* MiniPiCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B30000000000000000000002 /* MiniPiCoordinator.swift */; };
+		A10000000000000000000025 /* AIInputServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000001C /* AIInputServices.swift */; };
+		A10000000000000000000026 /* AISettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000001D /* AISettingsView.swift */; };
+		A10000000000000000000027 /* HealthDetailViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000001E /* HealthDetailViews.swift */; };
+		A200000000000000000000E3 /* LabReportImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000E3 /* LabReportImportView.swift */; };
+		A200000000000000000000E4 /* BiomarkerDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B200000000000000000000E4 /* BiomarkerDetailView.swift */; };
+		A10000000000000000000040 /* MetricExplainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000041 /* MetricExplainer.swift */; };
+		A10000000000000000000041 /* MetricInfoViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000042 /* MetricInfoViews.swift */; };
+		A10000000000000000000043 /* VitalSigns.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000044 /* VitalSigns.swift */; };
+		A10000000000000000000044 /* AgentInsight.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000045 /* AgentInsight.swift */; };
+		A10000000000000000000047 /* NightlyHRV.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000048 /* NightlyHRV.swift */; };
+		A100000000000000000000B0 /* NightlyLowHeartRate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B100000000000000000000B0 /* NightlyLowHeartRate.swift */; };
+		A10000000000000000000048 /* RobustBaseline.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000049 /* RobustBaseline.swift */; };
+		A1000000000000000000004C /* WeatherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000004C /* WeatherService.swift */; };
+		A1000000000000000000004B /* DailyBriefing.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000004B /* DailyBriefing.swift */; };
+		A1000000000000000000004A /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000004A /* Weather.swift */; };
+		A10000000000000000000045 /* ReminderInbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000046 /* ReminderInbox.swift */; };
+		A10000000000000000000046 /* ReminderInboxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000047 /* ReminderInboxView.swift */; };
+		A10000000000000000000050 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000001 /* InfoPlist.strings */; };
+		A10000000000000000000051 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000002 /* Localizable.strings */; };
+		A10000000000000000000052 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000052 /* AppLocalization.swift */; };
+		A10000000000000000000055 /* CoreLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000055 /* CoreLocalization.swift */; };
+		A10000000000000000000056 /* Core.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000003 /* Core.strings */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		K10000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000001;
+			remoteInfo = Aster;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* AsterApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsterApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* MealLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealLogView.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* TimelineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineView.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* AsterCore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AsterCore.swift; path = ../AsterCore/Sources/AsterCore/AsterCore.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000A1 /* ChatScrollPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ChatScrollPolicy.swift; path = ../AsterCore/Sources/AsterCore/ChatScrollPolicy.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000A4 /* ReminderMascot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderMascot.swift; path = ../AsterCore/Sources/AsterCore/ReminderMascot.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000A5 /* StoredCredentialState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = StoredCredentialState.swift; path = ../AsterCore/Sources/AsterCore/StoredCredentialState.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000A6 /* TrainingImpulse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TrainingImpulse.swift; path = ../AsterCore/Sources/AsterCore/TrainingImpulse.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000A7 /* SleepSegmentMerge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SleepSegmentMerge.swift; path = ../AsterCore/Sources/AsterCore/SleepSegmentMerge.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000060 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		B10000000000000000000009 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1000000000000000000000A /* Aster.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Aster.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B200000000000000000000A3 /* AsterUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AsterUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B200000000000000000000A2 /* CoachStreamingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachStreamingUITests.swift; sourceTree = "<group>"; };
+		B1000000000000000000000B /* IntegrationModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = IntegrationModels.swift; path = ../AsterCore/Sources/AsterCore/IntegrationModels.swift; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000000C /* SystemDataServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemDataServices.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* AsterAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AsterAPIClient.swift; sourceTree = "<group>"; };
+		B1000000000000000000000E /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		B1000000000000000000000F /* IntegrationSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntegrationSettingsView.swift; sourceTree = "<group>"; };
+		B10000000000000000000010 /* Aster.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Aster.entitlements; sourceTree = "<group>"; };
+		B10000000000000000000011 /* LocalExperience.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LocalExperience.swift; path = ../AsterCore/Sources/AsterCore/LocalExperience.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000012 /* VisionMealAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VisionMealAnalyzer.swift; sourceTree = "<group>"; };
+		B10000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B10000000000000000000014 /* InsightsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsView.swift; sourceTree = "<group>"; };
+		B10000000000000000000015 /* CoachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachView.swift; sourceTree = "<group>"; };
+		B10000000000000000000016 /* ManualEventSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualEventSheet.swift; sourceTree = "<group>"; };
+		B100000000000000000000A7 /* MoodCheckInSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoodCheckInSheet.swift; sourceTree = "<group>"; };
+		B100000000000000000000A1 /* breathing-inhale.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breathing-inhale.mp3"; sourceTree = "<group>"; };
+		B100000000000000000000A4 /* breathing-count-3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breathing-count-3.mp3"; sourceTree = "<group>"; };
+		B100000000000000000000A5 /* breathing-count-2.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breathing-count-2.mp3"; sourceTree = "<group>"; };
+		B100000000000000000000A6 /* breathing-count-1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breathing-count-1.mp3"; sourceTree = "<group>"; };
+		B100000000000000000000A2 /* breathing-hold.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breathing-hold.mp3"; sourceTree = "<group>"; };
+		B100000000000000000000A3 /* breathing-exhale.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = "breathing-exhale.mp3"; sourceTree = "<group>"; };
+		B10000000000000000000091 /* BreathingSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingSessionView.swift; sourceTree = "<group>"; };
+		B10000000000000000000092 /* BreathingAudioGuide.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BreathingAudioGuide.swift; sourceTree = "<group>"; };
+		B10000000000000000000093 /* DataSourceChoiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataSourceChoiceView.swift; sourceTree = "<group>"; };
+		B10000000000000000000090 /* PersonalBasicsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonalBasicsSheet.swift; sourceTree = "<group>"; };
+		B10000000000000000000017 /* GoogleHealthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoogleHealthService.swift; sourceTree = "<group>"; };
+		B10000000000000000000018 /* HealthDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HealthDetails.swift; path = ../AsterCore/Sources/AsterCore/HealthDetails.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000F1 /* FunctionalAge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FunctionalAge.swift; path = ../AsterCore/Sources/AsterCore/FunctionalAge.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000F2 /* BiomarkerExplainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BiomarkerExplainer.swift; path = ../AsterCore/Sources/AsterCore/BiomarkerExplainer.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000F3 /* PortableProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PortableProfile.swift; path = ../AsterCore/Sources/AsterCore/PortableProfile.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000E1 /* LabReports.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LabReports.swift; path = ../AsterCore/Sources/AsterCore/LabReports.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000E2 /* LabReportParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LabReportParser.swift; path = ../AsterCore/Sources/AsterCore/LabReportParser.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000019 /* PrivateAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PrivateAgent.swift; path = ../AsterCore/Sources/AsterCore/PrivateAgent.swift; sourceTree = SOURCE_ROOT; };
+		B100000000000000000000B1 /* AgentPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgentPipeline.swift; path = ../AsterCore/Sources/AsterCore/AgentPipeline.swift; sourceTree = SOURCE_ROOT; };
+		B100000000000000000000C1 /* AgentSkillRuntime.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgentSkillRuntime.swift; path = ../AsterCore/Sources/AsterCore/AgentSkillRuntime.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000D1 /* MiniPiProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniPiProtocol.swift; path = ../AsterCore/Sources/AsterCore/MiniPiProtocol.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000D2 /* MiniPiSkills.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniPiSkills.swift; path = ../AsterCore/Sources/AsterCore/MiniPiSkills.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000D3 /* MiniPiHealthTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniPiHealthTools.swift; path = ../AsterCore/Sources/AsterCore/MiniPiHealthTools.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000D4 /* MiniPiGrounding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniPiGrounding.swift; path = ../AsterCore/Sources/AsterCore/MiniPiGrounding.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000D5 /* MiniPiAgentLoop.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MiniPiAgentLoop.swift; path = ../AsterCore/Sources/AsterCore/MiniPiAgentLoop.swift; sourceTree = SOURCE_ROOT; };
+		B200000000000000000000D6 /* Skills */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Skills; path = ../AsterCore/Sources/AsterCore/Resources/Skills; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000001A /* SecureLocalData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureLocalData.swift; sourceTree = "<group>"; };
+		B1000000000000000000001B /* AIProviderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProviderService.swift; sourceTree = "<group>"; };
+		B30000000000000000000001 /* MiniPiProviderAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPiProviderAdapter.swift; sourceTree = "<group>"; };
+		B30000000000000000000002 /* MiniPiCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPiCoordinator.swift; sourceTree = "<group>"; };
+		B1000000000000000000001C /* AIInputServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIInputServices.swift; sourceTree = "<group>"; };
+		B1000000000000000000001D /* AISettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISettingsView.swift; sourceTree = "<group>"; };
+		B1000000000000000000001E /* HealthDetailViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthDetailViews.swift; sourceTree = "<group>"; };
+		B200000000000000000000E3 /* LabReportImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabReportImportView.swift; sourceTree = "<group>"; };
+		B200000000000000000000E4 /* BiomarkerDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiomarkerDetailView.swift; sourceTree = "<group>"; };
+		B1000000000000000000001F /* HealthNarrative.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = HealthNarrative.swift; path = ../AsterCore/Sources/AsterCore/HealthNarrative.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000030 /* DailyLoad.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DailyLoad.swift; path = ../AsterCore/Sources/AsterCore/DailyLoad.swift; sourceTree = SOURCE_ROOT; };
+		B100000000000000000000A8 /* MoodCheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MoodCheckIn.swift; path = ../AsterCore/Sources/AsterCore/MoodCheckIn.swift; sourceTree = SOURCE_ROOT; };
+		B100000000000000000000A9 /* MoodLoadOverlap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MoodLoadOverlap.swift; path = ../AsterCore/Sources/AsterCore/MoodLoadOverlap.swift; sourceTree = SOURCE_ROOT; };
+		B100000000000000000000AA /* RecoveryBaseline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RecoveryBaseline.swift; path = ../AsterCore/Sources/AsterCore/RecoveryBaseline.swift; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000RAW1 /* RawEnvelope.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RawEnvelope.swift; path = ../AsterCore/Sources/AsterCore/RawEnvelope.swift; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000CMP1 /* Comparability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Comparability.swift; path = ../AsterCore/Sources/AsterCore/Comparability.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000031 /* WorkoutTracking.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WorkoutTracking.swift; path = ../AsterCore/Sources/AsterCore/WorkoutTracking.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000032 /* WorkoutTrackingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutTrackingService.swift; sourceTree = "<group>"; };
+		B10000000000000000000033 /* WorkoutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutView.swift; sourceTree = "<group>"; };
+		B10000000000000000000034 /* BluetoothHeartRateService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothHeartRateService.swift; sourceTree = "<group>"; };
+		B10000000000000000000035 /* WorkoutHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutHubView.swift; sourceTree = "<group>"; };
+		B10000000000000000000036 /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CloudSync.swift; path = ../AsterCore/Sources/AsterCore/CloudSync.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000037 /* ICloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICloudSyncService.swift; sourceTree = "<group>"; };
+		B10000000000000000000038 /* ExerciseGuidance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ExerciseGuidance.swift; path = ../AsterCore/Sources/AsterCore/ExerciseGuidance.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000039 /* WellnessProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = WellnessProfile.swift; path = ../AsterCore/Sources/AsterCore/WellnessProfile.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000040 /* TimelineExperience.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = TimelineExperience.swift; path = ../AsterCore/Sources/AsterCore/TimelineExperience.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000041 /* MetricExplainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MetricExplainer.swift; path = ../AsterCore/Sources/AsterCore/MetricExplainer.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000042 /* MetricInfoViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetricInfoViews.swift; sourceTree = "<group>"; };
+		B10000000000000000000044 /* VitalSigns.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = VitalSigns.swift; path = ../AsterCore/Sources/AsterCore/VitalSigns.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000045 /* AgentInsight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AgentInsight.swift; path = ../AsterCore/Sources/AsterCore/AgentInsight.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000048 /* NightlyHRV.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NightlyHRV.swift; path = ../AsterCore/Sources/AsterCore/NightlyHRV.swift; sourceTree = SOURCE_ROOT; };
+		B100000000000000000000B0 /* NightlyLowHeartRate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = NightlyLowHeartRate.swift; path = ../AsterCore/Sources/AsterCore/NightlyLowHeartRate.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000049 /* RobustBaseline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = RobustBaseline.swift; path = ../AsterCore/Sources/AsterCore/RobustBaseline.swift; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000004C /* WeatherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherService.swift; sourceTree = "<group>"; };
+		B1000000000000000000004B /* DailyBriefing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = DailyBriefing.swift; path = ../AsterCore/Sources/AsterCore/DailyBriefing.swift; sourceTree = SOURCE_ROOT; };
+		B1000000000000000000004A /* Weather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Weather.swift; path = ../AsterCore/Sources/AsterCore/Weather.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000046 /* ReminderInbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ReminderInbox.swift; path = ../AsterCore/Sources/AsterCore/ReminderInbox.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000047 /* ReminderInboxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderInboxView.swift; sourceTree = "<group>"; };
+		B10000000000000000000050 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
+		B10000000000000000000051 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		B10000000000000000000052 /* AppLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocalization.swift; sourceTree = "<group>"; };
+		B10000000000000000000053 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		B10000000000000000000054 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		B10000000000000000000055 /* CoreLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CoreLocalization.swift; path = ../AsterCore/Sources/AsterCore/Localization.swift; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000056 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../AsterCore/Sources/AsterCore/Resources/zh-Hans.lproj/Core.strings"; sourceTree = SOURCE_ROOT; };
+		B10000000000000000000057 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../AsterCore/Sources/AsterCore/Resources/en.lproj/Core.strings; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C10000000000000000000002 /* Aster */,
+				C10000000000000000000004 /* AsterUITests */,
+				B10000000000000000000008 /* AsterCore.swift */,
+				B200000000000000000000A1 /* ChatScrollPolicy.swift */,
+				B200000000000000000000A4 /* ReminderMascot.swift */,
+				B200000000000000000000A5 /* StoredCredentialState.swift */,
+				B200000000000000000000A6 /* TrainingImpulse.swift */,
+				B200000000000000000000A7 /* SleepSegmentMerge.swift */,
+				B1000000000000000000000B /* IntegrationModels.swift */,
+				B10000000000000000000011 /* LocalExperience.swift */,
+				B10000000000000000000018 /* HealthDetails.swift */,
+				B200000000000000000000F1 /* FunctionalAge.swift */,
+				B200000000000000000000F2 /* BiomarkerExplainer.swift */,
+				B200000000000000000000F3 /* PortableProfile.swift */,
+				B200000000000000000000E1 /* LabReports.swift */,
+				B200000000000000000000E2 /* LabReportParser.swift */,
+				B10000000000000000000019 /* PrivateAgent.swift */,
+				B100000000000000000000B1 /* AgentPipeline.swift */,
+				B100000000000000000000C1 /* AgentSkillRuntime.swift */,
+				B200000000000000000000D1 /* MiniPiProtocol.swift */,
+				B200000000000000000000D2 /* MiniPiSkills.swift */,
+				B200000000000000000000D3 /* MiniPiHealthTools.swift */,
+				B200000000000000000000D4 /* MiniPiGrounding.swift */,
+				B200000000000000000000D5 /* MiniPiAgentLoop.swift */,
+				B200000000000000000000D6 /* Skills */,
+				B1000000000000000000001F /* HealthNarrative.swift */,
+				B10000000000000000000030 /* DailyLoad.swift */,
+				B100000000000000000000A8 /* MoodCheckIn.swift */,
+				B100000000000000000000A9 /* MoodLoadOverlap.swift */,
+				B100000000000000000000AA /* RecoveryBaseline.swift */,
+				B1000000000000000000RAW1 /* RawEnvelope.swift */,
+				B1000000000000000000CMP1 /* Comparability.swift */,
+				B10000000000000000000031 /* WorkoutTracking.swift */,
+				B10000000000000000000038 /* ExerciseGuidance.swift */,
+				B10000000000000000000039 /* WellnessProfile.swift */,
+				B10000000000000000000040 /* TimelineExperience.swift */,
+				B10000000000000000000036 /* CloudSync.swift */,
+				C10000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C10000000000000000000002 /* Aster */ = {
+			isa = PBXGroup;
+			children = (
+				B10000000000000000000001 /* AsterApp.swift */,
+				B10000000000000000000002 /* AppStore.swift */,
+				B10000000000000000000003 /* ContentView.swift */,
+				B10000000000000000000004 /* HomeView.swift */,
+				B10000000000000000000005 /* MealLogView.swift */,
+				B10000000000000000000006 /* TimelineView.swift */,
+				B10000000000000000000007 /* Theme.swift */,
+				B1000000000000000000000C /* SystemDataServices.swift */,
+				B1000000000000000000000D /* AsterAPIClient.swift */,
+				B1000000000000000000000E /* CameraPicker.swift */,
+				B1000000000000000000000F /* IntegrationSettingsView.swift */,
+				B10000000000000000000012 /* VisionMealAnalyzer.swift */,
+				B10000000000000000000014 /* InsightsView.swift */,
+				B10000000000000000000015 /* CoachView.swift */,
+				B10000000000000000000016 /* ManualEventSheet.swift */,
+				B100000000000000000000A7 /* MoodCheckInSheet.swift */,
+				B100000000000000000000A1 /* breathing-inhale.mp3 */,
+				B100000000000000000000A4 /* breathing-count-3.mp3 */,
+				B100000000000000000000A5 /* breathing-count-2.mp3 */,
+				B100000000000000000000A6 /* breathing-count-1.mp3 */,
+				B100000000000000000000A2 /* breathing-hold.mp3 */,
+				B100000000000000000000A3 /* breathing-exhale.mp3 */,
+				B10000000000000000000091 /* BreathingSessionView.swift */,
+				B10000000000000000000092 /* BreathingAudioGuide.swift */,
+				B10000000000000000000093 /* DataSourceChoiceView.swift */,
+				B10000000000000000000090 /* PersonalBasicsSheet.swift */,
+				B10000000000000000000017 /* GoogleHealthService.swift */,
+				B1000000000000000000001A /* SecureLocalData.swift */,
+				B1000000000000000000001B /* AIProviderService.swift */,
+				B30000000000000000000001 /* MiniPiProviderAdapter.swift */,
+				B30000000000000000000002 /* MiniPiCoordinator.swift */,
+				B1000000000000000000001C /* AIInputServices.swift */,
+				B1000000000000000000001D /* AISettingsView.swift */,
+				B1000000000000000000001E /* HealthDetailViews.swift */,
+				B200000000000000000000E3 /* LabReportImportView.swift */,
+				B200000000000000000000E4 /* BiomarkerDetailView.swift */,
+				B10000000000000000000041 /* MetricExplainer.swift */,
+				B10000000000000000000042 /* MetricInfoViews.swift */,
+				B10000000000000000000044 /* VitalSigns.swift */,
+				B10000000000000000000045 /* AgentInsight.swift */,
+				B10000000000000000000048 /* NightlyHRV.swift */,
+				B100000000000000000000B0 /* NightlyLowHeartRate.swift */,
+				B10000000000000000000049 /* RobustBaseline.swift */,
+				B1000000000000000000004C /* WeatherService.swift */,
+				B1000000000000000000004B /* DailyBriefing.swift */,
+				B1000000000000000000004A /* Weather.swift */,
+				B10000000000000000000046 /* ReminderInbox.swift */,
+				B10000000000000000000047 /* ReminderInboxView.swift */,
+				B10000000000000000000032 /* WorkoutTrackingService.swift */,
+				B10000000000000000000033 /* WorkoutView.swift */,
+				B10000000000000000000034 /* BluetoothHeartRateService.swift */,
+				B10000000000000000000035 /* WorkoutHubView.swift */,
+				B10000000000000000000037 /* ICloudSyncService.swift */,
+				B10000000000000000000013 /* Info.plist */,
+				B10000000000000000000052 /* AppLocalization.swift */,
+				B10000000000000000000055 /* CoreLocalization.swift */,
+				V10000000000000000000001 /* InfoPlist.strings */,
+				V10000000000000000000002 /* Localizable.strings */,
+				V10000000000000000000003 /* Core.strings */,
+				B10000000000000000000010 /* Aster.entitlements */,
+				B10000000000000000000009 /* Assets.xcassets */,
+				B10000000000000000000060 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Aster;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000004 /* AsterUITests */ = {
+			isa = PBXGroup;
+			children = (
+				B200000000000000000000A2 /* CoachStreamingUITests.swift */,
+			);
+			path = AsterUITests;
+			sourceTree = "<group>";
+		};
+		C10000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B1000000000000000000000A /* Aster.app */,
+				B200000000000000000000A3 /* AsterUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000002 /* AsterUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000000000000000000003 /* Build configuration list for PBXNativeTarget "AsterUITests" */;
+			buildPhases = (
+				F10000000000000000000004 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				J10000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = AsterUITests;
+			productName = AsterUITests;
+			productReference = B200000000000000000000A3 /* AsterUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E10000000000000000000001 /* Aster */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = L10000000000000000000002 /* Build configuration list for PBXNativeTarget "Aster" */;
+			buildPhases = (
+				F10000000000000000000001 /* Sources */,
+				F10000000000000000000003 /* Frameworks */,
+				F10000000000000000000002 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Aster;
+			productName = Aster;
+			productReference = B1000000000000000000000A /* Aster.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2630;
+				LastUpgradeCheck = 2630;
+				TargetAttributes = {
+					E10000000000000000000001 = {
+						CreatedOnToolsVersion = 26.3;
+						SystemCapabilities = {
+							com.apple.HealthKit = {
+								enabled = 1;
+							};
+						};
+					};
+					E10000000000000000000002 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = E10000000000000000000001;
+					};
+				};
+			};
+			buildConfigurationList = L10000000000000000000001 /* Build configuration list for PBXProject "Aster" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = C10000000000000000000001;
+			productRefGroup = C10000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E10000000000000000000001 /* Aster */,
+				E10000000000000000000002 /* AsterUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F10000000000000000000002 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000009 /* Assets.xcassets in Resources */,
+				A10000000000000000000060 /* PrivacyInfo.xcprivacy in Resources */,
+				A10000000000000000000050 /* InfoPlist.strings in Resources */,
+				A10000000000000000000051 /* Localizable.strings in Resources */,
+				A10000000000000000000056 /* Core.strings in Resources */,
+				A200000000000000000000D6 /* Skills in Resources */,
+				A100000000000000000000A1 /* breathing-inhale.mp3 in Resources */,
+				A100000000000000000000A4 /* breathing-count-3.mp3 in Resources */,
+				A100000000000000000000A5 /* breathing-count-2.mp3 in Resources */,
+				A100000000000000000000A6 /* breathing-count-1.mp3 in Resources */,
+				A100000000000000000000A2 /* breathing-hold.mp3 in Resources */,
+				A100000000000000000000A3 /* breathing-exhale.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F10000000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A200000000000000000000A2 /* CoachStreamingUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F10000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000001 /* AsterApp.swift in Sources */,
+				A10000000000000000000002 /* AppStore.swift in Sources */,
+				A10000000000000000000003 /* ContentView.swift in Sources */,
+				A10000000000000000000004 /* HomeView.swift in Sources */,
+				A10000000000000000000005 /* MealLogView.swift in Sources */,
+				A10000000000000000000006 /* TimelineView.swift in Sources */,
+				A10000000000000000000007 /* Theme.swift in Sources */,
+				A10000000000000000000052 /* AppLocalization.swift in Sources */,
+				A10000000000000000000055 /* CoreLocalization.swift in Sources */,
+				A10000000000000000000008 /* AsterCore.swift in Sources */,
+				A200000000000000000000A1 /* ChatScrollPolicy.swift in Sources */,
+				A200000000000000000000A4 /* ReminderMascot.swift in Sources */,
+				A200000000000000000000A5 /* StoredCredentialState.swift in Sources */,
+				A200000000000000000000A6 /* TrainingImpulse.swift in Sources */,
+				A200000000000000000000A7 /* SleepSegmentMerge.swift in Sources */,
+				A10000000000000000000010 /* IntegrationModels.swift in Sources */,
+				A10000000000000000000011 /* SystemDataServices.swift in Sources */,
+				A10000000000000000000012 /* AsterAPIClient.swift in Sources */,
+				A10000000000000000000013 /* CameraPicker.swift in Sources */,
+				A10000000000000000000014 /* IntegrationSettingsView.swift in Sources */,
+				A10000000000000000000015 /* LocalExperience.swift in Sources */,
+				A10000000000000000000016 /* VisionMealAnalyzer.swift in Sources */,
+				A10000000000000000000017 /* InsightsView.swift in Sources */,
+				A10000000000000000000018 /* CoachView.swift in Sources */,
+				A10000000000000000000019 /* ManualEventSheet.swift in Sources */,
+				A100000000000000000000A7 /* MoodCheckInSheet.swift in Sources */,
+				A10000000000000000000091 /* BreathingSessionView.swift in Sources */,
+				A10000000000000000000092 /* BreathingAudioGuide.swift in Sources */,
+				A10000000000000000000093 /* DataSourceChoiceView.swift in Sources */,
+				A10000000000000000000090 /* PersonalBasicsSheet.swift in Sources */,
+				A10000000000000000000020 /* GoogleHealthService.swift in Sources */,
+				A10000000000000000000021 /* HealthDetails.swift in Sources */,
+				A200000000000000000000F1 /* FunctionalAge.swift in Sources */,
+				A200000000000000000000F2 /* BiomarkerExplainer.swift in Sources */,
+				A200000000000000000000F3 /* PortableProfile.swift in Sources */,
+				A200000000000000000000E1 /* LabReports.swift in Sources */,
+				A200000000000000000000E2 /* LabReportParser.swift in Sources */,
+				A10000000000000000000022 /* PrivateAgent.swift in Sources */,
+				A100000000000000000000B1 /* AgentPipeline.swift in Sources */,
+				A100000000000000000000C1 /* AgentSkillRuntime.swift in Sources */,
+				A200000000000000000000D1 /* MiniPiProtocol.swift in Sources */,
+				A200000000000000000000D2 /* MiniPiSkills.swift in Sources */,
+				A200000000000000000000D3 /* MiniPiHealthTools.swift in Sources */,
+				A200000000000000000000D4 /* MiniPiGrounding.swift in Sources */,
+				A200000000000000000000D5 /* MiniPiAgentLoop.swift in Sources */,
+				A10000000000000000000028 /* HealthNarrative.swift in Sources */,
+				A10000000000000000000029 /* DailyLoad.swift in Sources */,
+				A100000000000000000000A8 /* MoodCheckIn.swift in Sources */,
+				A100000000000000000000A9 /* MoodLoadOverlap.swift in Sources */,
+				A100000000000000000000AA /* RecoveryBaseline.swift in Sources */,
+				A1000000000000000000RAW1 /* RawEnvelope.swift in Sources */,
+				A1000000000000000000CMP1 /* Comparability.swift in Sources */,
+				A10000000000000000000030 /* WorkoutTracking.swift in Sources */,
+				A10000000000000000000037 /* ExerciseGuidance.swift in Sources */,
+				A10000000000000000000038 /* WellnessProfile.swift in Sources */,
+				A10000000000000000000039 /* TimelineExperience.swift in Sources */,
+				A10000000000000000000031 /* WorkoutTrackingService.swift in Sources */,
+				A10000000000000000000032 /* WorkoutView.swift in Sources */,
+				A10000000000000000000033 /* BluetoothHeartRateService.swift in Sources */,
+				A10000000000000000000034 /* WorkoutHubView.swift in Sources */,
+				A10000000000000000000035 /* CloudSync.swift in Sources */,
+				A10000000000000000000036 /* ICloudSyncService.swift in Sources */,
+				A10000000000000000000023 /* SecureLocalData.swift in Sources */,
+				A10000000000000000000024 /* AIProviderService.swift in Sources */,
+				A30000000000000000000001 /* MiniPiProviderAdapter.swift in Sources */,
+				A30000000000000000000002 /* MiniPiCoordinator.swift in Sources */,
+				A10000000000000000000025 /* AIInputServices.swift in Sources */,
+				A10000000000000000000026 /* AISettingsView.swift in Sources */,
+				A10000000000000000000027 /* HealthDetailViews.swift in Sources */,
+				A200000000000000000000E3 /* LabReportImportView.swift in Sources */,
+				A200000000000000000000E4 /* BiomarkerDetailView.swift in Sources */,
+				A10000000000000000000040 /* MetricExplainer.swift in Sources */,
+				A10000000000000000000041 /* MetricInfoViews.swift in Sources */,
+				A10000000000000000000043 /* VitalSigns.swift in Sources */,
+				A10000000000000000000044 /* AgentInsight.swift in Sources */,
+				A10000000000000000000047 /* NightlyHRV.swift in Sources */,
+				A100000000000000000000B0 /* NightlyLowHeartRate.swift in Sources */,
+				A10000000000000000000048 /* RobustBaseline.swift in Sources */,
+				A1000000000000000000004C /* WeatherService.swift in Sources */,
+				A1000000000000000000004B /* DailyBriefing.swift in Sources */,
+				A1000000000000000000004A /* Weather.swift in Sources */,
+				A10000000000000000000045 /* ReminderInbox.swift in Sources */,
+				A10000000000000000000046 /* ReminderInboxView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		V10000000000000000000001 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B10000000000000000000050 /* zh-Hans */,
+				B10000000000000000000051 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		V10000000000000000000002 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B10000000000000000000053 /* zh-Hans */,
+				B10000000000000000000054 /* en */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		V10000000000000000000003 /* Core.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				B10000000000000000000056 /* zh-Hans */,
+				B10000000000000000000057 /* en */,
+			);
+			name = Core.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin PBXTargetDependency section */
+		J10000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E10000000000000000000001 /* Aster */;
+			targetProxy = K10000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		I10000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aster.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Aster;
+			};
+			name = Debug;
+		};
+		I10000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aster.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = Aster;
+			};
+			name = Release;
+		};
+		G10000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		G10000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		I10000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Aster/Aster.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Aster/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "星律";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "用于读取当天日程摘要，结合身体状态安排活动建议。";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于拍摄餐食照片并识别食物与估算份量。";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "用于读取睡眠、心率变异性、静息心率和步数，生成每日健康建议。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "用于选择餐食照片并识别食物与估算份量。";
+				INFOPLIST_KEY_PULSE_DIARY_API_BASE_URL = "$(PULSE_DIARY_API_BASE_URL)";
+				INFOPLIST_KEY_PULSE_DIARY_APP_TOKEN = "$(PULSE_DIARY_APP_TOKEN)";
+				INFOPLIST_KEY_PULSE_DIARY_MEAL_VISION_URL = "$(PULSE_DIARY_MEAL_VISION_URL)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.5;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aster;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PULSE_DIARY_API_BASE_URL = "";
+				PULSE_DIARY_APP_TOKEN = "$(ASTER_APP_TOKEN)";
+				PULSE_DIARY_MEAL_VISION_URL = "";
+				PULSE_DIARY_GOOGLE_HEALTH_CALLBACK_SCHEME = "";
+				PULSE_DIARY_GOOGLE_HEALTH_CLIENT_ID = "";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		I10000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Aster/Aster.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Aster/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "星律";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "用于读取当天日程摘要，结合身体状态安排活动建议。";
+				INFOPLIST_KEY_NSCameraUsageDescription = "用于拍摄餐食照片并识别食物与估算份量。";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "用于读取睡眠、心率变异性、静息心率和步数，生成每日健康建议。";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "用于选择餐食照片并识别食物与估算份量。";
+				INFOPLIST_KEY_PULSE_DIARY_API_BASE_URL = "$(PULSE_DIARY_API_BASE_URL)";
+				INFOPLIST_KEY_PULSE_DIARY_APP_TOKEN = "$(PULSE_DIARY_APP_TOKEN)";
+				INFOPLIST_KEY_PULSE_DIARY_MEAL_VISION_URL = "$(PULSE_DIARY_MEAL_VISION_URL)";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDarkContent;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.5;
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.aster;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PULSE_DIARY_API_BASE_URL = "";
+				PULSE_DIARY_APP_TOKEN = "$(ASTER_APP_TOKEN)";
+				PULSE_DIARY_MEAL_VISION_URL = "";
+				PULSE_DIARY_GOOGLE_HEALTH_CALLBACK_SCHEME = "";
+				PULSE_DIARY_GOOGLE_HEALTH_CLIENT_ID = "";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = targeted;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		L10000000000000000000003 /* Build configuration list for PBXNativeTarget "AsterUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				I10000000000000000000003 /* Debug */,
+				I10000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L10000000000000000000001 /* Build configuration list for PBXProject "Aster" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				G10000000000000000000001 /* Debug */,
+				G10000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		L10000000000000000000002 /* Build configuration list for PBXNativeTarget "Aster" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				I10000000000000000000001 /* Debug */,
+				I10000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D10000000000000000000001 /* Project object */;
+}

@@ -1,0 +1,8 @@
+{
+  "images" : [
+    { "filename" : "mascot-hug.png", "idiom" : "universal", "scale" : "1x" },
+    { "filename" : "mascot-hug@2x.png", "idiom" : "universal", "scale" : "2x" },
+    { "filename" : "mascot-hug@3x.png", "idiom" : "universal", "scale" : "3x" }
+  ],
+  "info" : { "author" : "xcode", "version" : 1 }
+}

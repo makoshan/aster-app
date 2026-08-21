@@ -1,0 +1,1125 @@
+/* AsterCore English copy */
+
+/* MARK: - Daily greeting */
+/* 英文只用 lateNight / morning / afternoon / evening 四档，
+   earlyMorning 与 noon 在英文分档里用不到，但留着以免回落到裸 key。 */
+"day.greeting.lateNight" = "Still up";
+"day.greeting.earlyMorning" = "Good morning";
+"day.greeting.morning" = "Good morning";
+"day.greeting.noon" = "Good afternoon";
+"day.greeting.afternoon" = "Good afternoon";
+"day.greeting.evening" = "Good evening";
+
+/* MARK: - Date formats
+   These values are DateFormatter patterns, not sentences. Keep the field
+   symbols (M/d/EEEE); translate only the order and punctuation. */
+"day.header.dateFormat" = "EEEE, MMMM d";
+
+/* MARK: - Metric names (the id in each key maps to a Google Health data type) */
+"metric.active-energy-burned.title" = "Active Energy";
+"metric.active-minutes.title" = "Active Minutes";
+"metric.active-zone-minutes.title" = "Active Zone Minutes";
+"metric.activity-level.title" = "Activity Level";
+"metric.altitude.title" = "Altitude";
+"metric.blood-glucose.title" = "Blood Glucose";
+"metric.body-fat.title" = "Body Fat";
+"metric.calories-in-heart-rate-zone.title" = "Calories in Heart Rate Zone";
+"metric.daily-heart-rate-variability.title" = "Daily HRV";
+"metric.daily-heart-rate-zones.title" = "Daily Heart Rate Zones";
+"metric.daily-oxygen-saturation.title" = "Daily Blood Oxygen";
+"metric.daily-respiratory-rate.title" = "Daily Respiratory Rate";
+"metric.daily-resting-heart-rate.title" = "Daily Resting Heart Rate";
+"metric.daily-vo2-max.title" = "Daily VO₂ Max";
+"metric.distance.title" = "Distance";
+"metric.electrocardiogram.title" = "Electrocardiogram";
+"metric.exercise.title" = "Workouts";
+"metric.floors.title" = "Floors";
+"metric.food.title" = "Food Library";
+"metric.food-measurement-unit.title" = "Food Measurement Units";
+"metric.heart-rate.title" = "Heart Rate";
+"metric.heart-rate-variability.title" = "HRV (single reading)";
+"metric.height.title" = "Height";
+"metric.hydration-log.title" = "Water Log";
+"metric.irregular-rhythm-notification.title" = "Irregular Rhythm Notifications";
+"metric.nutrition-log.title" = "Nutrition Log";
+"metric.oxygen-saturation.title" = "Blood Oxygen";
+"metric.respiratory-rate-sleep-summary.title" = "Respiratory Rate While Asleep";
+"metric.run-vo2-max.title" = "Running VO₂ Max";
+"metric.sedentary-period.title" = "Sedentary Periods";
+"metric.sleep.title" = "Sleep";
+"metric.steps.title" = "Steps";
+"metric.swim-lengths-data.title" = "Swim Lengths";
+"metric.time-in-heart-rate-zone.title" = "Time in Heart Rate Zone";
+"metric.total-calories.title" = "Total Calories";
+"metric.vo2-max.title" = "VO₂ Max";
+"metric.weight.title" = "Weight";
+
+/* MARK: - Metric groups and time ranges */
+"health.category.vitals" = "Vitals";
+"health.category.activity" = "Activity & Fitness";
+"health.category.sleep" = "Sleep";
+"health.category.nutrition" = "Nutrition";
+"health.category.sensitive" = "Sensitive Health Data";
+"health.category.other" = "Google Health";
+"health.period.latest-night" = "Last night";
+"health.period.latest-record" = "Latest record";
+"health.period.today" = "Today";
+
+/* MARK: - Per-reading status */
+"health.status.available" = "Real data, read from your account.";
+"health.status.empty" = "Access is granted, but Google Health returned no samples. Your device may not have produced any yet, or Fitbit has not synced.";
+"health.status.error" = "Could not read this. Try again shortly.";
+"health.status.permissionRequired" = "Not authorised yet. Aster will not treat a missing value as zero.";
+"health.recovery.checkSync" = "Check the device and Fitbit sync";
+"health.recovery.retry" = "Try reading again";
+"health.recovery.reauthorize" = "Re-authorise this data";
+
+/* MARK: - Narrative engine
+   %1$@ is usually a formatted reading including its unit. Placeholders may be
+   reordered in translation. */
+"narrative.verdict.inRange" = "In common range";
+"narrative.verdict.attention" = "Worth a look";
+"narrative.snapshotDisclaimer" = "These are all single readings from the latest sync. They are lifestyle context, not a diagnosis. Give it a few days of use before you can see what is normal for you.";
+"narrative.listSeparator" = ", ";
+"narrative.sentenceJoiner" = " ";
+
+"narrative.steps.plain" = "%1$@ so far today.";
+"narrative.steps.reached" = "%1$@ so far today — past the widely cited 8,000-step daily mark.";
+"narrative.steps.close" = "%1$@ so far today. One walk short of the widely cited 8,000-step mark.";
+"narrative.steps.low" = "%1$@ so far today. A walk after a meal would lift it.";
+"narrative.distance" = "About %1$@ covered today.";
+"narrative.activeEnergy" = "About %1$@ burned on top of resting.";
+"narrative.totalCalories" = "About %1$@ burned today including resting metabolism.";
+"narrative.activeMinutes.plain" = "%1$@ of activity today.";
+"narrative.activeMinutes.reached" = "%1$@ of activity today — past the commonly suggested 30 minutes a day.";
+"narrative.activeMinutes.short" = "%1$@ of activity today, a little short of the commonly suggested 30 minutes.";
+"narrative.activeZoneMinutes" = "%1$@ of that had your heart rate in a training zone, which is where the cardio benefit sits.";
+"narrative.activityLevel" = "Fitbit rated today's overall activity as \"%1$@\".";
+"narrative.floors" = "About %1$@ of stairs today.";
+"narrative.exercise" = "Latest workout: %1$@.";
+"narrative.sedentary.none" = "No long sitting stretches showed up today.";
+"narrative.sedentary.some" = "%1$@ of long sitting today. A few minutes on your feet in between helps a lot.";
+"narrative.vo2.plain" = "Latest estimate: %1$@.";
+"narrative.vo2.good" = "Estimated VO₂ max %1$@ — a solid cardio level for most adults.";
+"narrative.vo2.common" = "Estimated VO₂ max %1$@, around typical. Regular aerobic work raises it slowly.";
+"narrative.vo2.low" = "Estimated VO₂ max %1$@, on the low side. Brisk walking is the easiest place to start and stick with.";
+"narrative.timeInZone" = "%1$@ with your heart rate in the target zone today.";
+"narrative.caloriesInZone" = "About %1$@ burned inside the target heart rate zone.";
+"narrative.swim" = "Your latest swim logged %1$@.";
+"narrative.altitude" = "Recorded altitude around %1$@.";
+
+"narrative.spo2.plain" = "Latest blood oxygen reading: %1$@.";
+"narrative.spo2.inRange" = "Blood oxygen %1$@, inside the commonly cited range of 95%% and above.";
+"narrative.spo2.slightlyLow" = "Blood oxygen %1$@, just under the commonly cited 95%% line. A single reading depends a lot on how the band sits, so watch the next few.";
+"narrative.spo2.low" = "Blood oxygen %1$@, clearly below the common range. Check the device is worn correctly and measure again; if you feel unwell, speak to a doctor.";
+"narrative.respiratory.plain" = "Latest respiratory rate: %1$@.";
+"narrative.respiratory.inRange" = "Breathing %1$@, inside the common adult range of 12–20 per minute, and steady.";
+"narrative.respiratory.outOfRange" = "Breathing %1$@, outside the common adult range of 12–20 per minute. A single reading depends heavily on what you were doing at the time.";
+"narrative.glucose.plain" = "Latest blood glucose reading: %1$@.";
+"narrative.glucose.inRange" = "Blood glucose %1$@, inside the common fasting range (3.9–6.1 mmol/L).";
+"narrative.glucose.high" = "Blood glucose %1$@, above the common fasting range. A single reading depends a lot on when you last ate; try again fasted.";
+"narrative.glucose.low" = "Blood glucose %1$@, below the common range. If you feel dizzy or weak, eat something first and speak to a doctor.";
+"narrative.bodyFat.plain" = "Latest body fat reading: %1$@.";
+"narrative.bodyFat.inRange" = "Body fat %1$@, inside the common range for most adults.";
+"narrative.bodyFat.outOfRange" = "Body fat %1$@. This one varies enormously by sex and age, so it is best compared against your own history.";
+"narrative.heartRate.plain" = "Latest heart rate: %1$@.";
+"narrative.heartRate.inRange" = "Latest heart rate %1$@, inside the common resting range of 60–100 per minute.";
+"narrative.heartRate.slow" = "Latest heart rate %1$@, on the slow side — common at rest or if you train regularly.";
+"narrative.heartRate.fast" = "Latest heart rate %1$@, on the fast side. You may have just moved or had coffee; it settles after a rest.";
+"narrative.restingHeartRate.plain" = "Resting heart rate: %1$@.";
+"narrative.restingHeartRate.low" = "Resting heart rate %1$@. A low figure usually tracks with better cardio fitness.";
+"narrative.restingHeartRate.inRange" = "Resting heart rate %1$@, inside the common adult range.";
+"narrative.restingHeartRate.high" = "Resting heart rate %1$@, slightly high. Sleep, stress and caffeine all move it.";
+"narrative.hrv" = "HRV %1$@. This one varies hugely between people and only means something against your own baseline — keep syncing for a few days and you will have one.";
+"narrative.heartRateZones" = "Today's heart rate spread covered %1$@.";
+"narrative.height" = "Height %1$@.";
+"narrative.weight.plain" = "Weight %1$@.";
+"narrative.weight.bmiInRange" = "Weight %1$@. With your height that works out to a BMI of about %2$@, inside the common 18.5–24 range.";
+"narrative.weight.bmiLow" = "Weight %1$@, a BMI of about %2$@ — just under the common 18.5–24 range.";
+"narrative.weight.bmiHigh" = "Weight %1$@, a BMI of about %2$@ — just over the common 18.5–24 range.";
+
+"narrative.sleep.plain" = "Last night's sleep: %1$@.";
+"narrative.sleep.inRange" = "You slept %1$@ last night, inside the commonly suggested 7–9 hours.";
+"narrative.sleep.short" = "You slept %1$@ last night, a little under the commonly suggested 7 hours. Try winding down earlier tonight.";
+"narrative.sleep.long" = "You slept %1$@ last night, a little over the commonly suggested 9 hours.";
+
+"narrative.hydration.plain" = "%1$@ of water logged today.";
+"narrative.hydration.good" = "%1$@ of water today — a good pace.";
+"narrative.hydration.low" = "%1$@ of water today. Keep sipping through the day.";
+"narrative.nutrition" = "About %1$@ logged today.";
+"narrative.foodLibrary" = "%1$@ in your food library for quick logging.";
+"narrative.foodUnits" = "%1$@ supported when logging food.";
+
+"narrative.ecg.sinus" = "Your latest ECG recorded sinus rhythm, which is a normal heart rhythm.";
+"narrative.ecg.other" = "Latest ECG result: %1$@. See the full trace in the Fitbit app.";
+"narrative.irregularRhythm.some" = "%1$@ irregular rhythm notifications arrived. Check the details in the Fitbit app.";
+"narrative.irregularRhythm.none" = "No irregular rhythm notifications recently.";
+"narrative.default" = "Latest synced reading: %1$@.";
+
+/* %1$d is a count of readings */
+/* 这四条渲染在小节标题旁的胶囊里，宽度很窄。英文必须保持标签长度（≲24 视觉宽度）：
+   原来 someInRange 是 "All %1$d with a reference range look normal"（43 宽），
+   在胶囊里折成三行、把整行撑高。
+   注意不能为了更准而在英文里多用一个占位符——中文只有 %1$d，两边参数必须一致，
+   有测试守着（LocalizationTests「placeholders match between languages」）。 */
+"narrative.range.attention" = "%1$d worth a look";
+"narrative.range.allInRange" = "All %1$d in range";
+"narrative.range.someInRange" = "%1$d in reference range";
+"narrative.range.noReference" = "No reference range";
+
+"narrative.lead.vitals.steady" = "Your vitals look steady — %1$@ and the rest sit inside common reference ranges.";
+"narrative.lead.vitals.nothingToFlag" = "Nothing in the vitals you have synced needs a second look.";
+"narrative.lead.vitals.attention" = "Most readings are steady. %1$@ is worth a look.";
+"narrative.lead.vitals.bmi" = "Weight and height work out to a BMI of about %1$@, inside the common range.";
+"narrative.lead.activity.steps" = "walked %1$@";
+"narrative.lead.activity.minutes" = "were active for %1$@";
+"narrative.lead.activity.energy" = "burned about %1$@ extra";
+"narrative.lead.activity.summary" = "Today you %1$@.";
+"narrative.lead.activity.latestOnly" = "Today's activity data has synced. The most recent entry is %1$@ %2$@.";
+"narrative.lead.activity.syncedOnly" = "Today's activity data has synced.";
+"narrative.lead.sleep.syncedOnly" = "Last night's sleep data has synced.";
+"narrative.lead.nutrition.water" = "%1$@ of water";
+"narrative.lead.nutrition.intake" = "about %1$@ eaten";
+"narrative.lead.nutrition.summary" = "Logged today: %1$@.";
+"narrative.lead.nutrition.syncedOnly" = "Your nutrition data has synced.";
+"narrative.lead.sensitive.clear" = "Neither the ECG nor the rhythm notifications found an abnormal signal.";
+"narrative.lead.sensitive.attention" = "%1$@ has a new notification. Worth checking soon.";
+"narrative.lead.other" = "Here is the %1$@ read on the latest sync.";
+
+"narrative.coverage.empty" = "%1$d with no new samples yet";
+"narrative.coverage.failed" = "%1$d that did not come through this time";
+"narrative.coverage.permission" = "%1$d still needing access";
+"narrative.coverage.footnote" = "Also %1$@. They appear here automatically once the device syncs or you re-authorise.";
+
+/* MARK: - Home metric strip */
+"metricKind.sleep.title" = "Sleep";
+"metricKind.hrv.title" = "HRV";
+"metricKind.restingHeartRate.title" = "Resting heart rate";
+// 首页四列指标卡只放得下六七个字符——"Resting heart rate" 和缩写
+// "Resting HR" 在那里被截成同一个 "Restin…"。那格需要真正的短标签，
+// 而恢复分依据、缺失项清单这些地方仍该用全称，所以分成两个 key。
+// 中文「静息心率」四个字本来就放得下，两个 key 同值。
+"metricKind.restingHeartRate.compactTitle" = "RHR";
+"metricKind.steps.title" = "Steps";
+
+/* MARK: - Reading units
+   %1$@ is the formatted number. Whether a space belongs before the unit is
+   part of the translation: English writes 98% closed up but 8,000 steps open. */
+"unit.steps.format" = "%1$@ steps";
+"unit.kilocalories.format" = "%1$@ kcal";
+"unit.minutes.format" = "%1$@ min";
+"unit.meters.format" = "%1$@ m";
+"unit.kilometers.format" = "%1$@ km";
+"unit.centimeters.format" = "%1$@ cm";
+"unit.kilograms.format" = "%1$@ kg";
+"unit.percent.format" = "%1$@%%";
+"unit.bpm.format" = "%1$@ bpm";
+"unit.breaths-per-minute.format" = "%1$@ /min";
+"unit.ms.format" = "%1$@ ms";
+"unit.ml-per-kg-min.format" = "%1$@ ml/kg/min";
+"unit.mg-per-dl.format" = "%1$@ mg/dL";
+"unit.strokes.format" = "%1$@ strokes";
+"unit.floors.format" = "%1$@ floors";
+"unit.zones.format" = "%1$@ zones";
+/* %1$d hours, %2$d minutes */
+"unit.duration.hoursMinutes" = "%1$dh %2$dm";
+"unit.duration.minutesOnly" = "%1$d min";
+"health.value.read" = "Read";
+
+/* MARK: - Strength of the reference range */
+"evidence.consensus.title" = "Range backed by a consensus statement";
+"evidence.directional.title" = "Direction has research behind it; the thresholds are ours";
+"evidence.productDefined.title" = "Both thresholds and formula are ours";
+
+/* MARK: - Metric explainers
+   Keep the distinction these paragraphs exist to make: what a consensus
+   document supports versus what Aster chose. Do not let the wording drift
+   toward sounding more authoritative than the source. */
+"metricTopic.recovery.title" = "Recovery Score";
+"metricTopic.recovery.unit" = "0–100 (unitless, defined by Aster — not a percentile and not a completion rate)";
+"metricTopic.recovery.whatItIs" = "Today's sleep, HRV and resting heart rate each mapped to 0–100, then combined with fixed weights (HRV 0.50, resting heart rate 0.30, sleep 0.20). The mapping is against your own median over the last 28 days, not a population reference — sitting exactly at your usual range scores 55, which is \"Fair\". It is not a measurement of any physiological quantity.";
+"metricTopic.recovery.howMeasured" = "No sensor measures this. The number is computed entirely on your device from three readings — change the formula or the basis and the same body gets a different score. Before roughly 3 days of history exist there is no personal baseline to compare against, so a general range is used instead, and each contribution says which basis it used.";
+"metricTopic.recovery.appPipeline" = "At least two of the three must be present for a score. Missing readings are never filled in with defaults; they only lower the confidence marker. The three do not carry equal weight: HRV 0.50, resting heart rate 0.30, sleep 0.20. When a reading is missing the remaining weights are renormalised, so the total is still out of 100 rather than short by the missing share. The weights are Aster's own choice — no vendor's recovery weighting has been validated in peer-reviewed work, ours included.";
+"metricTopic.recovery.scoreRule" = "Each contribution = 55 + (how far the reading sits from your own median, measured in units of your own variability) × 18, clamped to 0–100. Sleep's upside is capped at one unit, so catch-up sleep does not read as better recovery. HRV is compared on a logarithmic scale (ln ms), because HRV readings are right-skewed and a drop is a stronger signal than an equally sized rise. Total = the weighted sum, rounded. 85 and above is \"Excellent\", 65–84 \"Good\", 35–64 \"Fair\", below that \"Low\".";
+"metricTopic.recovery.evidenceDetail" = "This composite has never been validated against any outcome — how recovered you feel, next-day performance, or disease risk. Every product's recovery score uses an undisclosed and mutually incomparable formula, so do not read Aster's 70 alongside another band's 70. Use it for your own trend over time, not for diagnosis, treatment, or adjusting medication.";
+
+"metricTopic.sleep.title" = "Sleep Duration";
+"metricTopic.sleep.unit" = "minutes (shown as hours and minutes)";
+"metricTopic.sleep.whatItIs" = "Total time judged \"asleep\" within one main sleep period. It excludes time awake in bed, so it is not the same as time in bed.";
+"metricTopic.sleep.howMeasured" = "Consumer devices do not run EEG — sleep is inferred, not measured. The watch combines accelerometer movement with heart rate and heart rate variation from photoplethysmography (PPG), and the manufacturer's algorithm labels awake / light / deep / REM. Total duration is usually far more accurate than the staging, which agrees only loosely with polysomnography (PSG). Lying still while awake can be misread as sleep.";
+"metricTopic.sleep.appPipeline" = "Reads every segment marked asleep from sleepAnalysis in Health, over a window from 12 hours before midnight to now, and adds the segment durations. Note: this is a plain sum. If your watch and another app both wrote records for the same stretch of sleep, that time is counted twice.";
+"metricTopic.sleep.scoreRule" = "420–540 minutes (7–9 hours) scores 100. Below 420, one point comes off per 3 minutes short. Above 540, one point comes off per 12 extra minutes, with a floor of 70 — sleeping long is not penalised the way sleeping short is.";
+"metricTopic.sleep.evidenceDetail" = "7–9 hours is the US National Sleep Foundation's 2015 consensus recommendation for adults (Hirshkowitz et al., Sleep Health); the AASM and SRS also jointly recommend at least 7 hours a night for adults. This is the only one of the three ranges backed by a consensus document. Turning that range into a linear \"one point per 3 minutes\" curve is Aster's own choice, and the rate itself has no literature behind it.";
+
+"metricTopic.comparability.title" = "Comparability: can these two numbers be compared?";
+"metricTopic.comparability.unit" = "No unit (this is a property of a reading, not a metric)";
+"metricTopic.comparability.whatItIs" = "On the same day, different devices often report different HRV. Usually nobody measured wrong: RMSSD and SDNN are two different statistics and were never meant to match, and even at the same statistic two devices sample and filter differently. Aster will not pick one as the truth — declaring a winner without a reference standard is pseudoscience. What can be done honestly is three things: keep incomparable readings apart, explain which layer the difference comes from, and refuse to draw two statistics on one trend line.";
+"metricTopic.comparability.howMeasured" = "Every reading carries four things with it: source (which device), method (RMSSD or SDNN), observation time (a sample time or the end of an aggregation window — never the sync time), and coverage (how much of the night was actually sampled; unknown when the source does not say). Values Aster computes itself from beat-to-beat intervals also carry an algorithm version; values from a vendor black box do not pretend to have one.";
+"metricTopic.comparability.appPipeline" = "Multiple readings on one day are all kept, never overwritten, deduplicated by (source + method + observation time). That is why the home screen shows \"Multiple sources\" instead of a single number on such days, along with how many readings and which methods. Personal baselines are learned per (method + source): switch watches and even the same-method baseline is relearned for a while rather than continued.";
+"metricTopic.comparability.scoreRule" = "The recovery score only uses history matching today\'s reading in both method and source. If older records without a recorded source are mixed in (stored before the upgrade), they still feed the baseline — otherwise one upgrade would reset your baseline to zero — but the export marks the baseline as source-mismatched. On multi-source days no single HRV component is produced, so no cherry-picked number stands in for today.";
+"metricTopic.comparability.evidenceDetail" = "\"RMSSD and SDNN are not comparable\" follows from the definitions of the statistics, plus one real incident: a vendor stored RMSSD under the SDNN label — right value, wrong label — and everything downstream accepted it. \"Changing source calls for caution\" has only directional support: without overlapping-wear calibration nobody knows how far apart two devices run, so Aster relearns rather than asserting equivalence. How exactly this is done (how long to relearn, when to keep showing readings side by side) is defined by Aster and has not been externally validated.";
+"metricTopic.hrv.title" = "HRV (heart rate variability)";
+"metricTopic.hrv.unit" = "milliseconds (ms)";
+"metricTopic.hrv.whatItIs" = "How much the interval between consecutive heartbeats varies. SDNN and RMSSD are different statistics and their values are not interchangeable. HRV also varies greatly between people, so do not compare absolute values with another person or device; follow your own trend from the same device and method. Higher is not always healthier, and a sudden rise or fall needs context from how you feel and other metrics.";
+"metricTopic.hrv.howMeasured" = "Apple Health supplies SDNN; Google Fitbit commonly supplies RMSSD. Watches usually estimate beat-to-beat intervals with optical PPG, so band fit, arm movement, talking, skin temperature and sampling time all affect the result. A chest strap or ECG measures RR intervals directly and is generally more accurate than an optical watch. Results from different devices, algorithms and recording windows should not be compared directly.";
+"metricTopic.hrv.appPipeline" = "Apple Health: takes the median of SDNN samples from 9 p.m. through 9 a.m.; if there are no overnight samples, it falls back to the median of all samples in the current window. Google Fitbit: keeps the provider's RMSSD or SDNN method. Aster builds a personal baseline from the last 28 days only when the method matches, and never mixes methods.";
+"metricTopic.hrv.scoreRule" = "After at least 3 days of same-method readings, scoring uses your 28-day personal baseline: your own median maps to 55, with deviations scaled by robust variability. If the baseline is too short or perfectly flat, only SDNN temporarily uses Aster's 20–80 ms linear fallback; RMSSD stays visible but does not enter Recovery until it has a personal baseline.";
+"metricTopic.hrv.evidenceDetail" = "The personal-baseline algorithm, 55-point center and 20–80 ms fallback are Aster-defined; they have no literature behind them and have not been externally validated. Published reference values for 24-hour or fixed 5-minute SDNN are not the same quantity as short watch segments, overnight aggregates or RMSSD, so their thresholds cannot be carried across. One high or low reading does not by itself mean disease, inflammation or overtraining; use the ongoing trend alongside sleep, resting heart rate and how you feel.";
+
+"metricTopic.restingHeartRate.title" = "Resting Heart Rate";
+"metricTopic.restingHeartRate.unit" = "beats per minute (bpm)";
+"metricTopic.restingHeartRate.whatItIs" = "Beats per minute while awake and completely still. The device reports a representative value from long still stretches with no recent activity — not the day's lowest heart rate.";
+"metricTopic.restingHeartRate.howMeasured" = "The watch samples heart rate continuously with PPG; the manufacturer's algorithm discards activity, post-exercise recovery and emotionally aroused stretches, then takes a low percentile or average of what remains. It needs enough wear time to produce anything, usually one value a day. Fever, alcohol, caffeine, dehydration and short sleep all push it up several beats.";
+"metricTopic.restingHeartRate.appPipeline" = "Reads restingHeartRate from Health and takes the most recent sample within the same window as sleep.";
+"metricTopic.restingHeartRate.scoreRule" = "Contribution = (90 − resting heart rate) ÷ 50 × 100, clamped to 0–100. So 90 bpm or above scores 0, 40 bpm or below scores 100, and every single bpm is worth two points — the most sensitive of the three to a one-unit change.";
+"metricTopic.restingHeartRate.evidenceDetail" = "\"A persistently high resting heart rate tracks with worse outcomes\" is supported by several large cohort studies, so the direction holds up. The linear 40–90 endpoints are Aster's own: there is no evidence that going from 60 to 65 bpm means the same for your health as going from 65 to 70. And because anything at or below 40 bpm scores full marks, an athlete's sinus bradycardia and a pathological one land on the same score — the number cannot tell them apart.";
+
+"metricTopic.steps.title" = "Steps";
+"metricTopic.steps.unit" = "steps";
+"metricTopic.steps.whatItIs" = "A count of walking and running strides recognised by the accelerometer. It measures how much you moved, not how recovered you are.";
+"metricTopic.steps.howMeasured" = "The phone's motion coprocessor or the watch's accelerometer does gait pattern recognition. Pushing a wheelchair or a pram, cycling, or walking with a hand on a rail — anything where the arm does not swing — is easily missed; a bumpy car ride or repeated hand movement can be counted in error. When you wear both a phone and a watch, Health de-duplicates.";
+"metricTopic.steps.appPipeline" = "Sums stepCount from midnight today.";
+"metricTopic.steps.scoreRule" = "Not part of the recovery score. Steps say how much you moved today, which is a different thing from how recovered you are.";
+"metricTopic.steps.evidenceDetail" = "\"Ten thousand steps\" is not a medical threshold — it comes from the product name of a 1960s Japanese pedometer. Dose-response studies of steps and mortality (such as the pooled analyses by Lee et al. 2019 and Paluch et al. 2022) show the benefit flattening out somewhere around 6,000–8,000 steps a day, with the optimum varying by age.";
+
+/* MARK: - Focus profiles (Profile → what you most want to improve) */
+"wellnessProfile.office.title" = "Desk-bound";
+"wellnessProfile.fatLoss.title" = "Fitness & Fat Loss";
+"wellnessProfile.muscleGain.title" = "Building Muscle";
+"wellnessProfile.athlete.title" = "Serious Training";
+"wellnessProfile.office.detail" = "Prioritises stress, sitting and daytime energy";
+"wellnessProfile.fatLoss.detail" = "Prioritises activity, food trends and recovery";
+"wellnessProfile.muscleGain.detail" = "Prioritises training quality, protein and recovery";
+"wellnessProfile.athlete.detail" = "Prioritises training load, HRV and recovery windows";
+"wellnessProfile.office.homeFocusTitle" = "Stress, sitting and recovery";
+"wellnessProfile.fatLoss.homeFocusTitle" = "Activity, food and recovery";
+"wellnessProfile.muscleGain.homeFocusTitle" = "Training quality and recovery";
+"wellnessProfile.athlete.homeFocusTitle" = "Training load and recovery";
+
+/* MARK: - Body load reminder
+   %1$d is how far HRV sits below baseline, %2$d how far still heart rate sits
+   above it. Keep the distinction: this is body load, not necessarily stress. */
+"stressReminder.elevatedLoad.title" = "Your body load is climbing";
+"stressReminder.elevatedLoad.body" = "Across two consecutive readings, HRV is %1$d%% below your baseline and your still heart rate is %2$d%% above the baseline for this time of day. That suggests physical load may be rising — it does not necessarily mean psychological stress. Take a minute, slow your breathing, and decide what is next based on how you actually feel.";
+
+/* MARK: - Mood check-in
+   Deliberately not scored: a self-report is testimony, not a measurement.
+   Keep the wording away from anything that reads as a "stress level". */
+"mood.valence.veryUnpleasant.title" = "Awful";
+"mood.valence.unpleasant.title" = "A bit off";
+"mood.valence.neutral.title" = "Even";
+"mood.valence.pleasant.title" = "Pretty good";
+"mood.valence.veryPleasant.title" = "Great";
+"mood.factor.work.title" = "Work or study";
+"mood.factor.sleep.title" = "Slept badly";
+"mood.factor.relationships.title" = "People";
+"mood.factor.body.title" = "Feeling unwell";
+"mood.factor.exercise.title" = "Exercise";
+"mood.factor.intake.title" = "Food or drink";
+"mood.ownNote" = "Your own note";
+/* %1$@ is the time it happened, e.g. "2:30 PM" */
+"mood.followUp.title" = "You got a nudge at %1$@";
+"mood.followUp.detail" = "What the watch saw then was body load climbing — it cannot tell tension from anything else. Add how you felt and the two line up later.";
+"mood.digest.empty.title" = "No mood logged today";
+"mood.digest.empty.detail" = "Your watch can measure body load but not how you feel right now. One tap, five seconds.";
+"mood.digest.recordedAt" = "Logged at %1$@";
+"mood.digest.countToday" = "%1$d today";
+"mood.digest.recorded" = "Logged";
+"mood.digest.action.again" = "Log another";
+"mood.digest.action.first" = "Log it";
+
+/* MARK: - Daily body load
+   Lifestyle context, not a diagnosis. Thresholds sit at the conservative end
+   of published ranges; keep the wording away from "abnormal" or "risk". */
+"dailyLoad.level.elevated.title" = "Elevated";
+"dailyLoad.level.normal.title" = "Normal";
+"dailyLoad.level.recovered.title" = "Well recovered";
+"dailyLoad.level.unknown.title" = "Not enough data";
+"dailyLoad.noSyncToday" = "No HRV or resting heart rate has synced today.";
+/* %1$d is today's reading, %2$@ describes the gap from baseline */
+"dailyLoad.signal.hrv" = "HRV %1$d ms, %2$@";
+"dailyLoad.signal.restingHeartRate" = "resting heart rate %1$d bpm, %2$@";
+"dailyLoad.signal.nightlyLow" = "overnight low heart rate %1$d bpm, %2$@";
+/* %1$d is the number of baseline days */
+"dailyLoad.reference.recentMedian" = "your %1$d-day median";
+"dailyLoad.reference.median" = "your median";
+/* %1$@ names the baseline, %2$d is a percentage */
+"dailyLoad.delta.near" = "close to %1$@";
+"dailyLoad.delta.below" = "%2$d%% below %1$@";
+"dailyLoad.delta.above" = "%2$d%% above %1$@";
+"dailyLoad.signalSeparator" = "; ";
+"dailyLoad.detail.sentence" = "%1$@.";
+"dailyLoad.detail.withinOwnVariation" = "%1$@ That is still inside your everyday variation.";
+"dailyLoad.baselineTooShort" = "Not enough days of HRV/resting heart rate baseline yet (about %1$d are needed).";
+
+/* MARK: - Learning your baseline */
+"baselineLearning.title" = "Aster is still learning your rhythm";
+"baselineLearning.status" = "Baseline building";
+"baselineLearning.action" = "See what is missing";
+"baselineLearning.detail.pending" = "About %1$d more days to form your personal baseline. Keep wearing your device for more accurate suggestions.";
+"baselineLearning.detail.incompleteToday" = "Today's data has not finished syncing. Keep wearing your device and refresh for more accurate suggestions.";
+/* %1$d days done, %2$d days needed */
+"baselineLearning.progress" = "%1$d/%2$d days";
+"baselineLearning.explain.baseline" = "What your baseline still needs";
+"baselineLearning.explain.today" = "What today still needs";
+"baselineLearning.nextStep.pending" = "Keep wearing your device and syncing HRV or resting heart rate daily for %1$d more days.";
+"baselineLearning.nextStep.syncToday" = "Sync today's HRV or resting heart rate, then check the exercise and recovery suggestions.";
+
+/* Recovery score: personal-baseline basis */
+"recovery.level.low.title" = "Low";
+"recovery.level.fair.title" = "Fair";
+"recovery.level.good.title" = "Good";
+"recovery.level.excellent.title" = "Excellent";
+"recovery.basis.personal" = "Compared with your own median over the last %d days, not a population reference.";
+"recovery.basis.population.suffix" = ". Not enough of your own history yet, so a general range is used for now.";
+"recovery.basis.population.hrv" = "20–80 ms is a range this app defines, not a clinical reference. Once enough of your own history exists, this switches to your own median.";
+"recovery.basis.population.restingHeartRate" = "40–90 bpm is a range this app defines, not a clinical reference. Once enough of your own history exists, this switches to your own median.";
+"recovery.factor.hrv.caveat" = "HRV varies enormously between people; a low score does not mean something is wrong.";
+"recovery.factor.restingHeartRate.caveat" = "Read it alongside your own recent trend. Not for diagnosis.";
+"recovery.flag.population_fallback.title" = "Not yet personalised";
+"recovery.flag.short_baseline.title" = "Still learning your usual range";
+"recovery.flag.hrv_method_unknown.title" = "HRV method unknown, left out";
+"recovery.flag.hrv_not_comparable.title" = "HRV not comparable yet, left out";
+"recovery.flag.resting_heart_rate_elevated.title" = "Resting heart rate above your usual";
+"recovery.flag.hrv_declining_multi_day.title" = "HRV down two days running";
+"recovery.factor.sleep.short" = "Below the common adult reference band of 7–9 hours";
+"recovery.factor.sleep.long" = "Above 9 hours. Sleeping long is not penalised heavily, but it may be catch-up sleep";
+"recovery.factor.sleep.normal" = "Within the common adult reference band of 7–9 hours";
+
+/* Mini-Pi on-device insight cards (rules produce facts; templates only rephrase) */
+"agent.rule.fatigue.title" = "Fewer reminders?";
+"agent.rule.fatigue.body" = "Aster sent %2$@ reminders in the past %1$@ days and you opened none. Switch to in-app only, or lower the frequency?";
+"agent.rule.fatigue.action" = "Adjust reminders";
+"agent.rule.moodStreak.title" = "A rough stretch";
+"agent.rule.moodStreak.body" = "You have logged an unpleasant mood %@ days in a row. No need to explain it — want to see how it lines up with your load and sleep?";
+"agent.rule.moodStreak.action" = "Compare mood and load";
+"agent.rule.activityGap.title" = "No movement yet this week";
+"agent.rule.activityGap.body" = "You opened Aster on %2$@ of the past %1$@ days, with no workout or breathing session recorded yet. That is not a verdict; start with %3$@ minutes of breathing?";
+"agent.rule.activityGap.action" = "Start breathing";
+"agent.rule.hrvMultiSource.title" = "Two HRV readings today";
+"agent.rule.hrvMultiSource.body.method" = "%1$@. These are different statistics, so different numbers are not a contradiction. Each is compared against its own baseline — Aster will not pick one as the truth.";
+"agent.rule.hrvMultiSource.body.source" = "%1$@. Same statistic, different devices: sampling windows and artefact filtering differ, so the numbers drift apart. Until there is overlapping-wear calibration, each is compared against its own baseline.";
+"health.source.band" = "Bluetooth strap";
+"agent.rule.hrvSourceChange.title" = "Your HRV source changed";
+"agent.rule.hrvSourceChange.body" = "From %1$@ to %2$@, both reported as %3$@. The baseline will be relearned separately for a while — not because the new device is more accurate, but because nobody yet knows how far apart the two run.";
+
+
+/* MARK: - Biological sex (must keep "Not set" identical to settings.common.not_filled) */
+"core.biologicalSex.unspecified" = "Not set";
+"core.biologicalSex.female" = "Female";
+"core.biologicalSex.male" = "Male";
+"ai.source.live" = "Connected health source";
+"ai.source.local" = "On-device record";
+"ai.source.demo" = "Demo data";
+"ai.source.unavailable" = "No source yet";
+"ai.capability.recoveryScore" = "Today's recovery reference (Aster-defined)";
+"ai.capability.sleep" = "Sleep duration";
+"ai.capability.sleepValue" = "%1$@h %2$@m";
+"ai.capability.hrv" = "HRV";
+"ai.capability.restingHeartRate" = "Resting heart rate";
+"ai.capability.restingHeartRateValue" = "%1$@ bpm";
+"ai.capability.steps" = "Steps";
+"ai.capability.stepsValue" = "%1$@ steps";
+"ai.capability.meals" = "Meal summary";
+"ai.capability.mealsValue" = "%1$@ meals · %2$@ kcal";
+"ai.capability.weight" = "Latest weight";
+"ai.capability.recentWorkouts" = "Workouts in the past 30 days";
+"ai.capability.workoutCount" = "%1$@ × %2$@";
+"ai.capability.available" = "Available data";
+"ai.capability.labReport" = "One lab report";
+"ai.capability.functionalAge" = "One physical self-test (seven measures)";
+"ai.capability.localEncrypted" = "Local encrypted storage";
+"workout.activity.outdoorRun" = "Outdoor run";
+"workout.activity.outdoorRide" = "Outdoor ride";
+"workout.activity.walk" = "Walk";
+"workout.activity.breathing" = "Breathing";
+"vital.title.restingHeartRate" = "Resting heart rate";
+"vital.title.hrv" = "HRV";
+"vital.title.hrvMethod" = "HRV (%1$@)";
+"vital.title.respiratoryRate" = "Respiratory rate while asleep";
+"vital.title.oxygenSaturation" = "Oxygen saturation";
+"vital.title.bodyFat" = "Body fat";
+"vital.title.bloodGlucose" = "Blood glucose";
+"vital.title.weight" = "Weight";
+"vital.title.waist" = "Waist";
+"vital.unit.bpm" = "bpm";
+"vital.unit.milliseconds" = "ms";
+"vital.unit.kilograms" = "kg";
+"vital.unit.percent" = "%";
+"vital.unit.centimeters" = "cm";
+"vital.source.live" = "Connected health source";
+"vital.source.local" = "On-device record";
+"vital.source.manual" = "Entered manually";
+"vital.source.demo" = "Demo data";
+"vital.source.none" = "No source yet";
+"vital.note.restingHeartRate" = "A device algorithm takes a representative value from long periods of stillness without recent activity; it is not the lowest heart rate of the day.";
+"vital.note.restingHeartRateMissing" = "Apple Health and Google Health have not provided resting heart rate yet. A watch needs to be worn consistently for a while before this appears.";
+"vital.note.hrv" = "A single short-window watch reading. People vary enormously, so compare it only with your own history.";
+"vital.note.hrvMissing" = "No HRV reading yet. Apple Watch samples mostly during mindful-breathing sessions or at irregular background moments, so there may be only a few readings per day.";
+"vital.note.respiratoryRate" = "Average breathing rate during sleep. Staying above your personal baseline can occur alongside fever, alcohol use, or poorer sleep.";
+"vital.note.respiratoryRateMissing" = "No respiratory-rate reading yet. This needs a watch to be worn while you sleep.";
+"vital.note.oxygenSaturation" = "An optical estimate during sleep. Fit and skin tone affect it; it is not a substitute for a medical pulse oximeter.";
+"vital.note.bodyFat" = "A bioimpedance estimate from a scale or manual entry. Absolute error can be large; the trend is more useful.";
+"vital.note.bloodGlucose" = "A reading written to Google Health by you or a third-party app. Aster displays it but does not make medical judgments.";
+"vital.note.googleDaily" = "Daily summary from Google Health.";
+"vital.note.weight" = "Most recent entry%1$@. BMI does not distinguish muscle from fat and is only a rough reference.";
+"vital.bmiSuffix" = ", BMI %1$@";
+"vital.note.bodyFatManual" = "An estimate from a scale, InBody, or skinfold measurement. Methods can differ by several percentage points, so compare only with history from the same method.";
+"vital.waistRatio" = ", waist-to-height ratio %1$@ (a common suggestion is to stay below 0.5)";
+"vital.note.waist" = "Measure around the navel at the end of an exhale%1$@. Waist size reflects abdominal fat; two people with the same BMI can differ substantially.";
+"vital.trend.near" = "Close to your recent baseline (baseline %1$@ %2$@)";
+"vital.trend.above" = "%1$@ %2$@ above your recent baseline";
+"vital.trend.below" = "%1$@ %2$@ below your recent baseline";
+"sleep.stage.awake" = "Awake";
+"sleep.stage.core" = "Core sleep";
+"sleep.stage.deep" = "Deep sleep";
+"sleep.stage.rem" = "REM";
+"sleep.score.durationCompletion" = "Duration completion";
+"sleep.score.durationOnlyExplanation" = "The current source only returns total duration, so the score uses 8 hours as the full mark; stages and interruptions are not assessed.";
+"sleep.score.sleepDuration" = "Sleep duration";
+"sleep.score.durationExplanation" = "Scored linearly against 8 hours as the full mark";
+"sleep.score.restoration" = "Restoration share";
+"sleep.score.restorationObserved" = "Deep + REM: %1$@ min · %2$@%%";
+"sleep.score.restorationExplanation" = "Deep and REM together earn full points at 40% or more of sleep";
+"sleep.score.awake" = "Night interruptions";
+"sleep.score.awakeObserved" = "Awake for %1$@ min in total";
+"sleep.score.awakeExplanation" = "Deducts the full 10 points at 60 awake minutes during the night";
+"sleep.duration.hours" = "%1$@h";
+"sleep.duration.hoursMinutes" = "%1$@h %2$@m";
+"health.source.demo" = "Demo data";
+"health.source.unauthorized" = "Not authorised";
+"bodyAge.methodSummary" = "Age- and sex-matched z-score weighting (a simplified Klemera–Doubal approach)";
+"bodyAge.marker.vo2" = "Cardiorespiratory fitness";
+"bodyAge.marker.hrv" = "HRV";
+"bodyAge.marker.rhr" = "Resting heart rate";
+"bodyAge.marker.sleep" = "Sleep";
+"bodyAge.marker.steps" = "Daily activity";
+"bodyAge.detail.vo2" = "%1$@ ml/kg/min · age-matched reference %2$@";
+"bodyAge.detail.hrv" = "%1$@ ms · age-matched reference %2$@ ms";
+"bodyAge.detail.rhr" = "%1$@ bpm · reference %2$@ bpm";
+"bodyAge.detail.sleep" = "%1$@h · target 7–8.5h";
+"bodyAge.detail.steps" = "%1$@ steps · age-matched reference %2$@ steps";
+"bodyAge.disclaimer" = "This is a non-medical estimate based on lifestyle metrics. It is not for diagnosis or treatment.";
+"exercise.source.local" = "Aster on-device record";
+"exercise.readiness.ready" = "Ready for a normal workout";
+"exercise.readiness.maintain" = "Keep your usual intensity";
+"exercise.readiness.recover" = "Prioritise recovery";
+"exercise.readiness.unknown" = "Not enough data";
+"exercise.evidence.recentHardWorkout" = "A high-effort workout ended within the past 18 hours.";
+"exercise.guidance.recover" = "Choose low-intensity activity or rest today; pause high-intensity training and stop if you feel unwell.";
+"exercise.guidance.ready" = "Your readings support a normal workout. Start with a warm-up and adjust to how you feel.";
+"exercise.guidance.maintain" = "Your usual intensity is fine; avoid a sudden increase in training volume.";
+"exercise.guidance.unknown" = "There is not enough personal data to tell whether today is a good day to exercise.";
+"exercise.evidence.loadComparison" = "Your seven-day training load is about %1$@%% of the daily-equivalent load from the previous 21 days.";
+"exercise.evidence.respiratoryRate" = "Sleep respiratory rate %1$@ /min is above your recent personal baseline.";
+"exercise.evidence.shortSleep" = "You slept less than 6 hours last night.";
+"exercise.recommendation.recoverHeadline" = "Take it a little easier today";
+"exercise.recommendation.breathingReason" = "A few minutes of slow breathing can be done seated without adding load";
+"exercise.recommendation.maintainHeadline" = "Keep your usual intensity";
+"exercise.recommendation.runMaintainReason" = "Keep your everyday rhythm without adding volume";
+"exercise.recommendation.readyHeadline" = "Your readings support a normal workout";
+"exercise.recommendation.runReadyReason" = "Your readings support normal intensity; remember to warm up";
+"exercise.recommendation.rideReadyReason" = "A longer session may be easier on your joints this way";
+"exercise.recommendation.unknownHeadline" = "We do not know enough about your state yet";
+"exercise.recommendation.breathingUnknownReason" = "Available anytime, and it helps build your baseline";
+"breathing.rhythm.withHold" = "Inhale %1$@ sec · hold %2$@ sec · exhale %3$@ sec";
+"breathing.rhythm.withoutHold" = "Inhale %1$@ sec · exhale %2$@ sec";
+"breathing.phase.inhale" = "Inhale";
+"breathing.phase.hold" = "Hold";
+"breathing.phase.exhale" = "Exhale";
+"breathing.spoken.inhale" = "Breathe in";
+"breathing.spoken.hold" = "Hold your breath";
+"breathing.spoken.holdTTS" = "Hold your breath";
+"breathing.spoken.exhale" = "Breathe out";
+"exercise.confidence.low" = "Low confidence";
+"exercise.confidence.medium" = "Medium confidence";
+"exercise.recovery.window" = "%1$@–%2$@ hours";
+"exercise.recovery.evidence.effort" = "%1$@ minutes of exercise at effort %2$@/10.";
+"exercise.recovery.evidence.noEffort" = "No effort reading; estimated conservatively from workout duration alone.";
+"exercise.recovery.evidence.elevatedLoad" = "Your personal load readings are elevated today, so the recovery window is longer.";
+"exercise.recovery.guidance" = "Reassess high-intensity training after %1$@–%2$@ hours; prioritise water, food, sleep, and light activity in the meantime.";
+"timeline.event.wake" = "Wake-up";
+"timeline.event.sleepEnded" = "Sleep ended";
+"timeline.event.lastNightSleep" = "Last night's sleep: %1$@";
+"timeline.event.sleepStart" = "Sleep started";
+"timeline.event.sleepStarted" = "This sleep period started";
+"timeline.event.nap" = "Nap";
+"timeline.event.duration" = "Duration %1$@";
+"timeline.event.stillness" = "Stillness";
+"timeline.event.distance" = "%1$@ km";
+"timeline.event.durationMinutes" = "%1$@ min";
+"timeline.source.googleFitbit" = "Google Health / Fitbit";
+"timeline.source.local" = "Aster on-device record";
+"timeline.source.calendar" = "Calendar";
+"timeline.source.unauthorized" = "Not authorised";
+"timeline.source.noData" = "No data";
+"timeline.event.workout" = "Workout";
+"timeline.event.effort" = "Effort %1$@/10";
+"timeline.duration.minutes" = "%1$@ min";
+"timeline.duration.hours" = "%1$@ hr";
+"timeline.duration.hoursMinutes" = "%1$@ hr %2$@ min";
+"briefing.todayAction" = "Today: %1$@";
+"briefing.sleep" = "Last night's sleep: %1$@";
+"briefing.recovery" = "Today's recovery score: %1$@";
+"briefing.bodyState" = "Today's body state";
+"briefing.recoverySentence" = "Recovery score %1$@.";
+"briefing.weather" = "Today in %1$@%2$@.";
+"briefing.weather.indoor" = "Move outdoor plans indoors.";
+"briefing.weather.noon" = "Avoid midday heat and drink some water.";
+"briefing.weather.warmup" = "Allow more time to warm up before outdoor activity.";
+"briefing.duration.minutes" = "%1$@ min";
+"briefing.duration.hours" = "%1$@ hr";
+"briefing.duration.hoursMinutes" = "%1$@ hr %2$@ min";
+"meal.estimate.salmon" = "Salmon meal";
+"meal.estimate.sandwich" = "Sandwich";
+"meal.estimate.salad" = "Vegetable salad";
+"meal.estimate.rice" = "Rice meal";
+"meal.estimate.noodles" = "Noodles or pasta";
+"meal.estimate.soup" = "Soup";
+"meal.estimate.coffee" = "Coffee";
+"meal.estimate.tea" = "Tea";
+"meal.estimate.eggs" = "Eggs";
+"meal.estimate.pastry" = "Baked treat";
+"meal.estimate.pending" = "Meal (needs confirmation)";
+"meal.title" = "Meal";
+"meal.unit.serving" = "serving";
+"coach.prompt.activity" = "How should I move today?";
+"coach.prompt.focus" = "How can I regain focus?";
+"coach.prompt.food" = "What should I plan for my next meal?";
+"coach.value.unavailable" = "Unavailable";
+"coach.disclaimer" = "Lifestyle guidance, not a substitute for medical diagnosis or care.";
+"coach.activity.goodRecovery" = "Recovery looks good, but start with 20–30 minutes of light to moderate activity and stop if you feel unwell.";
+"coach.activity.moderateRecovery" = "Walking, stretching, or an easy ride fits today better; save high-intensity training for a better-recovered day.";
+"coach.activity.lowRecovery" = "Prioritise rest and gentle movement today rather than training volume; seek professional advice if discomfort persists.";
+"coach.evidence.recovery" = "Recovery %1$@";
+"coach.evidence.sleep" = "Sleep %1$@";
+"coach.evidence.steps" = "Steps %1$@";
+"coach.focus.body" = "Step away from the screen for 5 minutes and drink some water, then spend 25 minutes on one small task; take a 15-minute walk in the afternoon.";
+"coach.evidence.mealEstimate" = "Current meal estimate";
+"coach.evidence.recognizedItems" = "%1$@ recognised items";
+"coach.food.body" = "Prioritise vegetables and protein at your next meal, then adjust carbohydrates to your hunger. The photo estimate is about %1$@ kcal; confirm portions before saving.";
+"reminder.hydration.title" = "Time for some water";
+"reminder.hydration.body" = "Drink some water and give your body a short break.";
+"reminder.healthNudge.title" = "One small action for your health";
+"reminder.healthNudge.body" = "Connect with someone you care about or adjust outdoor activity for air quality. If you smoke, take one step toward quitting today.";
+"reminder.kind.healthNudge" = "Health action";
+"reminder.sedentary.title" = "Get up and move";
+"reminder.sedentary.body" = "Walk or stretch for 2 minutes to rest your eyes and body.";
+"recovery.status.waiting" = "Waiting for real data";
+"recovery.status.focus" = "Good for focused work";
+"metric.detail.awaitingAuthorization" = "Waiting for access";
+"meal.pendingTitle" = "Meal to log";
+"meal.unit.cup" = "cup";
+"demo.metric.sleepValue" = "6h 48m";
+"demo.metric.hrvValue" = "62 ms";
+"demo.metric.restingHeartRateValue" = "54 bpm";
+"demo.metric.good" = "Good";
+"demo.metric.baseline" = "Baseline";
+"demo.metric.ideal" = "On target";
+"demo.metric.stepsGoal" = "85% of goal";
+"demo.meal.dinner" = "Dinner";
+"demo.food.salmonRice" = "Salmon rice";
+"demo.food.misoSoup" = "Miso soup";
+"demo.food.greenTea" = "Green tea";
+"demo.meal.breakfast" = "Breakfast";
+"demo.food.latteSandwich" = "Latte + sandwich";
+"demo.calendar.threeMeetings" = "Three meetings in a row";
+"demo.meal.lunch" = "Lunch";
+"demo.timeline.walk" = "15-minute walk";
+"demo.timeline.agentSuggestion" = "Agent suggestion";
+"demo.timeline.eveningCoffee" = "Evening coffee";
+"demo.timeline.decaf" = "Low caffeine";
+"demo.timeline.caffeine" = "About %1$@ mg caffeine";
+"metric.observed.hrv" = "%1$@ ms";
+"metric.observed.restingHeartRate" = "%1$@ bpm";
+"unit.duration.hoursOnly" = "%1$dh";
+"health.google.requestFailed" = "Google Health request failed (%1$@).";
+"health.metric.legacy" = "Health metric %1$@";
+"health.metric.duration" = "%1$@ min";
+"metric.hrv.multiSource.detail" = "Latest of %1$@ readings today (%2$@)";
+"health.metric.hrvMethod.rmssd" = "RMSSD method";
+"health.metric.hrvMethod.sdnn" = "SDNN method";
+"health.metric.recentActivity" = "Recent activity status";
+"health.enum.sedentary" = "Sedentary";
+"health.enum.lightlyActive" = "Lightly active";
+"health.enum.moderatelyActive" = "Moderately active";
+"health.enum.veryActive" = "Very active";
+"health.enum.light" = "Light";
+"health.enum.moderate" = "Moderate";
+"health.enum.vigorous" = "Vigorous";
+"health.enum.peak" = "Peak";
+"health.enum.normalSinusRhythm" = "Normal sinus rhythm";
+"health.enum.atrialFibrillation" = "Possible atrial fibrillation";
+"health.enum.inconclusive" = "Inconclusive";
+"health.enum.unreadable" = "Unreadable";
+"health.enum.notAnalyzed" = "Not analysed";
+"mood.load.title.collecting" = "Still collecting comparison data";
+"mood.load.title.noElevated" = "Your watch has not flagged elevated load in this period";
+"mood.load.title.noUnpleasant" = "You have not logged an unpleasant day this month";
+"mood.load.title.highAgreement" = "Your watch usually sees the days that feel difficult";
+"mood.load.title.lowAgreement" = "Your watch usually misses the days that feel difficult";
+"mood.load.title.unclear" = "No stable pattern yet";
+"mood.load.detail.collecting" = "%1$d of %2$d days have both a mood entry and a reading. Collect %3$d more days to compare them.";
+"mood.load.detail.noElevated.unpleasant" = "Over the past %1$d days, %2$d days had both kinds of records; you marked %3$d as more irritable. HRV and resting heart rate stayed within your usual range, so there are no elevated days to compare.";
+"mood.load.detail.noElevated.calm" = "Over the past %1$d days, %2$d days had both kinds of records and your mood stayed even or better. HRV and resting heart rate stayed within your usual range, so there are no elevated days to compare.";
+"mood.load.detail.noUnpleasant" = "Over the past %1$d days, %2$d days had both kinds of records; your mood stayed even or better, and body load was elevated on %3$d of them.";
+"mood.load.detail.comparison" = "Over the past %1$d days, %2$d days had both kinds of records. Of the %3$d days you marked as more irritable, body load was also elevated on %4$d; on the other %5$d days, it was elevated on %6$d.";
+"mood.load.caveat.sameDay" = "This compares records from the same day; it does not infer cause and effect.";
+"mood.load.caveat.waitForElevated" = "This becomes comparable once a day with elevated load appears.";
+"mood.load.caveat.lowAgreement" = "That is not bad news: your irritability may not show up in HRV, while your own check-in can still capture it. Same-day overlap is not causation, and the sample is small.";
+"mood.load.caveat.sample" = "Same-day overlap is not causation, and the %1$d-day sample is still small.";
+"reminder.origin.localRule" = "On-device rule";
+"reminder.origin.agentAssistedWithProvider" = "On-device rule + %1$@";
+"reminder.origin.agentAssistedCloud" = "On-device rule + cloud model";
+"reminder.kind.stress" = "Stress & recovery";
+"reminder.kind.hydration" = "Hydration";
+"reminder.kind.eveningRoutine" = "Evening routine";
+"reminder.eveningRoutine.title" = "One hour until your planned bedtime";
+"reminder.eveningRoutine.body" = "Dim bright lights and skip further large meals or heavy snacks tonight; open the one-minute breathing guide if you want help winding down.";
+"reminder.kind.sedentary" = "Sedentary time";
+"reminder.kind.dailyBriefing" = "Daily briefing";
+"reminder.kind.milestone" = "Milestone";
+"coach.context.reminderPrompt" = "I want to understand this %@ reminder. Start with general reasons, and ask permission before using my health data.";
+"coach.context.exerciseTitle" = "Today's activity guidance";
+"coach.context.exercisePrompt" = "Today's guidance is “%1$@”: %2$@ Explain why it is suggested, and ask permission before using my health data.";
+"coach.context.dailyLoadTitle" = "Stress & recovery";
+"coach.context.dailyLoadPrompt" = "Today's stress and recovery status is “%@”. Explain what this status generally means, and ask permission before using my health data.";
+"coach.context.moodTitle" = "Mood";
+"coach.context.moodPrompt" = "My mood log today says “%@”. Help me review lifestyle factors worth noticing, and ask permission before using my health data.";
+"coach.context.moodLoadTitle" = "Mood × body load";
+"coach.context.moodLoadPrompt" = "The mood and body-load comparison says “%@”. Explain how to interpret this kind of comparison, and ask permission before using my health data.";
+"coach.context.sedentaryTitle" = "Today's still periods";
+"coach.context.sedentaryDetail" = "%1$d minutes across %2$d still periods today.";
+"coach.context.sedentaryNoDetail" = "No detailed still-period data is available today.";
+"coach.context.sedentaryPrompt" = "I want to understand how today's still periods should affect my activity plan. Start with general advice, and ask permission before using my records.";
+"coach.context.insightTitle" = "Today's insight follow-up";
+"coach.context.insightPrompt" = "I want to continue discussing today's insight. Ask first about what I felt or why; ask permission before using my health data.";
+"reminder.aiSuffix" = "Today's AI suggestion: %1$@.";
+"milestone.duration" = "%1$@h %2$@m";
+"milestone.steps.title" = "You walked more than usual today";
+"milestone.steps.body" = "%1$@ steps today, against a recent average of %2$@.";
+"milestone.sleep.title" = "You got a full night";
+"milestone.sleep.body" = "%1$@ asleep, against a recent average of %2$@.";
+"milestone.restingHeartRate.title" = "Your resting heart rate came down";
+"milestone.restingHeartRate.body" = "%1$@ bpm today, against a recent average of %2$@ bpm. A lower resting rate usually tracks better recovery.";
+"milestone.heartRateVariability.title" = "Your HRV changed noticeably";
+"milestone.heartRateVariability.body" = "%1$@ ms today, against a recent average of %2$@ ms. Compared within the same measurement method.";
+"ai.provider.local" = "On-device privacy mode";
+"ai.provider.openAI" = "OpenAI";
+"ai.provider.claude" = "Anthropic Claude";
+"ai.provider.gemini" = "Google Gemini";
+"ai.provider.deepSeek" = "DeepSeek";
+"ai.provider.qwen" = "Qwen";
+"ai.provider.kimiCoding" = "Kimi Coding";
+"ai.provider.custom" = "Custom compatible gateway";
+"ai.prompt.listSeparator" = ", ";
+"ai.prompt.base" = "You are Aster, a careful everyday health and lifestyle assistant. Answer only the user's current request. Do not diagnose disease, change medication, or invent personal health data. Numbers you write may come only from the user's text, clearly visible image content, or data explicitly authorised in this request. Reply in natural English.\n\nExamples: for a general question, answer without requesting health data; for a health-data question, request only the minimum relevant fields and explain why; never substitute one category for another: for a sleep question request only sleep, HRV, or resting heart rate, never workout history; request workout history only for a movement question; if the relevant category is unavailable, say that the data is unavailable. A missing test result only means it was not provided; never recommend testing for that reason alone. When asked about screening, consider age, symptoms, family history, and clinician guidance instead of copying a celebrity protocol. For a write action, describe the proposed entry and wait for confirmation before saying it was saved. The recovery reference is an Aster-defined lifestyle metric, not an overall health score; never call it a health score and never treat it as grounds for diagnosis, medication, or medical decisions.";
+"ai.prompt.authorizedData" = "\n\nFor this request the user authorised only the following health data. Use only these values. Do not mention the evidence packet, field names, metric IDs, or permission status enums. Authorised data: %1$@";
+"ai.prompt.recentWorkouts" = "\n\nrecentWorkouts contains only activity types tracked in this app (outdoor running, outdoor cycling, walking, and breathing sessions) and how many days ago they occurred. It is not a complete history of the user's exercise. You may say that Aster has no recent record of a type or suggest an activity that needs no device, but never say the user has never tried it.";
+"ai.prompt.workoutBase" = "You are Aster's everyday movement coach. Use only the user's supplied workout summary. Do not diagnose disease, guess missing data, or request or infer GPS coordinates. Start with one-sentence summary, then give two short, actionable everyday training suggestions. Reply in natural English.";
+"ai.prompt.workoutInput" = "Workout summary for this request: %1$@";
+"ai.prompt.actionSection" = "\n\nCurrent local time: %1$@. Resolve phrases such as yesterday or this morning relative to this time.\n\nWhen the user asks to add a missing record (for example, sleep, a meal, or an activity), first restate what you propose to write in English, then put exactly one markup line at the end. Only these five markups are allowed:\n<pulse_action>{\"type\":\"record_sleep\",\"bedtime\":\"2026-08-03T23:30:00+08:00\",\"wakeTime\":\"2026-08-04T07:10:00+08:00\"}</pulse_action>\n<pulse_action>{\"type\":\"record_nap\",\"startedAt\":\"2026-08-04T13:10:00+08:00\",\"endedAt\":\"2026-08-04T13:40:00+08:00\"}</pulse_action>\n<pulse_action>{\"type\":\"record_meal\",\"title\":\"Chicken salad\",\"calories\":420,\"at\":\"2026-08-04T12:30:00+08:00\"}</pulse_action>\n<pulse_action>{\"type\":\"record_activity\",\"kind\":\"movement\",\"title\":\"30-minute walk\",\"detail\":\"After dinner\",\"at\":\"2026-08-04T19:00:00+08:00\"}</pulse_action>\n<pulse_action>{\"type\":\"record_body_measurement\",\"weightKilograms\":68.3,\"heightCentimeters\":169}</pulse_action>\nkind must be movement, caffeine, or calendar; use record_meal for meals. Timestamps must include a time zone, cannot be later than now, and missing details must be clarified rather than invented. Markups are proposals pending confirmation: say that the entry will be saved after confirmation, never that it is already saved. Deleting or editing history, setting reminders, changing calendars, and medication actions are not supported.";
+"ai.prompt.capabilitySection" = "\n\nThe following data types are available to request: %1$@. If the user's question needs one, you must call request_health_data with only the minimum relevant capability IDs and a brief reason; do not ask for permission only in prose. Do not invent values.";
+"ai.prompt.toolDescription" = "Ask the user for explicit, one-time permission to share only these health data types: %1$@.";
+"ai.prompt.toolCapabilityIDs" = "Select only the capability IDs needed to answer the current question.";
+"ai.prompt.toolReason" = "Explain briefly why these data are needed.";
+"ai.insight.field.recovery" = "Recovery score";
+"ai.insight.field.sleep" = "Sleep duration";
+"ai.insight.field.sleepStages" = "Sleep stages (deep/REM/core/awake minutes, time in bed, sleep score)";
+"ai.insight.field.sleepSchedule" = "Bedtime and wake time (clock time only, no date)";
+"ai.insight.field.hrv" = "HRV";
+"ai.insight.field.restingHeartRate" = "Resting heart rate";
+"ai.insight.field.steps" = "Steps";
+"ai.insight.field.respiratoryRate" = "Sleep respiratory rate";
+"ai.insight.field.meals" = "Meal count, logged calories, and visible food groups";
+"ai.insight.field.weight" = "Latest weight";
+"ai.insight.field.baseline" = "Seven-day averages";
+"ai.insight.field.eveningHabits" = "Evening habit signals (minutes to bedtime and two yes/no flags)";
+"ai.insight.field.weather" = "Today's weather (no location)";
+"ai.insight.field.activity" = "Recent Aster activity";
+"ai.insight.field.mood" = "Recent mood categories";
+"ai.field.recoveryScore" = "Recovery score";
+"ai.field.mealCount" = "Meal count";
+"ai.field.calories" = "Logged calories";
+"ai.field.dataOrigin" = "Data-source status";
+"ai.field.sleep" = "Sleep duration";
+"ai.field.hrv" = "HRV";
+"ai.field.restingHeartRate" = "Resting heart rate";
+"ai.field.steps" = "Steps";
+"ai.field.weight" = "Latest weight";
+"ai.field.googleCoverage" = "Google Health/Fitbit status for %1$d types (%2$d with values)";
+"ai.prompt.insightSystem" = "You are Aster, an everyday health and lifestyle assistant. Analyse only numeric values present in the JSON. Missing fields mean no data: do not guess, fill defaults, or mention metrics that were not provided. Do not diagnose disease, mention medication, or make medical conclusions; give only practical lifestyle suggestions for today. If the data cannot support a conclusion, say that the data is insufficient. When weather is present, use it as an execution constraint: do not suggest outdoor activity when discouragesOutdoor is true, mention avoiding midday heat and drinking water when isHot is true, and allow more warm-up when isCold is true. If weather is absent, do not mention it. When sleep stages are present (deepSleepMinutes/remSleepMinutes/coreSleepMinutes/awakeMinutes/timeInBedMinutes/sleepScore), compare them against baseline deepSleepMinutes and remSleepMinutes first: speak relative to this person, not to a general standard. Staging algorithms differ a lot between devices, so never call a stage figure good or bad in absolute terms, and never turn one night of staging into a long-term problem. When timeInBedMinutes clearly exceeds sleepMinutes, the night was fragmented rather than short, so talk about continuity instead of duration. When bedtimeLocal/wakeTimeLocal are present you may discuss schedule regularity, but only from the clock times given: never infer where they were or what they were doing. Omit entirely any field that is absent. When milestone is present, the user has just received a push about exactly that: title and body must be built around it, using the real numbers in today and baseline to say how far today sits from their own recent level. Keep the tone a plain acknowledgement rather than a celebration, and never present a single reading as a long-term trend. Without milestone, write the usual daily summary. Output one JSON object only, with no explanation or code fence, using this shape: {\"title\":\"a conclusion under 14 words\",\"body\":\"2-3 sentences about today's state and why\",\"evidence\":[\"up to 3 metric names\"],\"findings\":[{\"title\":\"finding title\",\"detail\":\"cite a concrete value\"}],\"actions\":[{\"title\":\"one thing to do today\",\"detail\":\"how to do it\"}],\"followUpQuestion\":\"optional question under 20 words about mood, cause, or plans\",\"quickReplies\":[\"up to 3 short choices\"]}. Include 2-3 findings and 2-3 actions. Every detail must cite a real JSON value. Use natural English. Do not invent a follow-up question just to fill space. Only give evening-habit guidance when evening is present: when minutesUntilBedtime is at most 120, you may suggest dimming bright lights, reducing screens, and beginning a quiet wind-down. If lateMealWithinThreeHours is true, suggest no further food tonight, without blame. If caffeineWithinEightHours is true, suggest no more caffeine tonight. Never prescribe an 8-9 hour fast, a universal pre-bed heart-rate target of 50 bpm, or claim these habits treat disease. When evening is absent, do not guess bedtime, meal timing, or caffeine timing.";
+"ai.prompt.insightUser" = "Today's health data: %1$@";
+"ai.prompt.mealGuidanceRule" = "mealFoodGroups contains only food groups visible in photos. If you give food advice, name only the highest-priority missing group and use familiar meal examples. Never infer salt, oil, hidden ingredients, or micronutrients, and do not prescribe exact grams or a disease diet.";
+"ai.prompt.mealVisionSystem" = "You identify food from meal photos. Every image shows the same meal, so merge them into one list and never count the same dish twice. Output one JSON object only, with no explanation and no code fence, using this shape: {\"title\":\"meal name under 10 words\",\"items\":[{\"name\":\"food name under 10 words\",\"quantity\":number,\"unit\":\"serving/bowl/piece/cup\",\"caloriesPerUnit\":integer kcal per unit,\"confidence\":0 to 1}]}. At most 8 items, largest portion first. Estimate calories from the portion you can actually see; do not reuse a fixed value. When the photo is unclear or you are unsure, drop confidence below 0.5 rather than inventing certainty. If there is no food in the images, return {\"title\":\"\",\"items\":[]}. Do not give nutritional diagnoses or mention disease or medication.";
+"ai.prompt.mealVisionGroups" = "In the same JSON object, add visibleGroups (only clearly visible values from staple, wholeGrain, vegetable, animalProtein, soy, fruit, and dairy) and balanceConfidence from 0 to 1. Use an empty array when there is no food-group evidence. Never infer salt, oil, hidden ingredients, or micronutrients from a dish name.";
+"ai.prompt.mealVisionUser" = "These %1$@ photos are one meal. Estimate the foods and calories.";
+"ai.action.weight" = "Weight %1$@ kg";
+"ai.action.height" = "height %1$@ cm";
+"ai.action.record" = "Record%1$@";
+"ai.action.sleep" = "Add night sleep %1$@, %2$@ total";
+"ai.action.nap" = "Add nap %1$@, %2$@ total";
+"ai.action.meal" = "Add meal \"%1$@\", about %2$@ kcal (%3$@)";
+"ai.action.activity" = "Add %1$@ \"%2$@\" (%3$@)";
+"ai.action.effect.body" = "Write body data and update available BMI and body-age factors.";
+"ai.action.effect.sleep" = "Write main sleep for today; this affects sleep details, recovery score, and body age.";
+"ai.action.effect.nap" = "Write a nap, include it in today's sleep total, but do not change the overnight sleep score.";
+"ai.action.effect.meal" = "Write the meal and timeline entry, and include it in today's calories.";
+"ai.action.effect.activity" = "Write to the timeline without changing any health metric.";
+"ai.duration.minutesOnly" = "%1$d min";
+"ai.duration.hoursOnly" = "%1$d h";
+"ai.duration.hoursMinutes" = "%1$d h %2$d min";
+"ai.error.invalidInterval" = "The end time must be later than the start time.";
+"ai.error.endsInFuture" = "The end time cannot be later than now.";
+"ai.error.sleepTooShort" = "Main sleep must be at least 30 minutes; record a shorter period as a nap.";
+"ai.error.sleepTooLong" = "A main sleep record can be at most 16 hours.";
+"ai.error.invalidMeal" = "Calories must be between 1 and 5,000 kcal.";
+"ai.error.invalidTitle" = "This record needs a name.";
+"ai.source.conversation" = "Conversation entry";
+"ai.local.sleep" = "You logged %1$d h %2$d min of sleep last night. Keep your sleep schedule steady today; this is lifestyle guidance, not medical advice.";
+"ai.local.sleepMissing" = "There is no usable sleep record yet. Connect Google Health/Fitbit or Apple Health and I can use real data.";
+"ai.local.meal" = "You logged %1$d meal(s), about %2$d kcal, today. Prioritise vegetables and protein at your next meal, and adjust the photo estimate to the actual portion.";
+"ai.local.steps" = "You have about %1$d steps so far today. If you feel well, try a relaxed 10–15 minute walk and drink some water.";
+"ai.local.default" = "Your current recovery score is %1$d. Keep today's activity sustainable and let how you feel guide the pace.";
+"ai.local.recoveryMissing" = "There is not enough real health data to calculate a recovery reference yet.";
+"ai.local.evidence.observation.score" = "Observation: today's recovery reference is %1$d (Aster-defined, not an overall health score).";
+"ai.local.evidence.observation.noScore" = "Observation: there is not enough real data for a recovery reference yet.";
+"ai.local.evidence.observation.generic" = "Here is the health evidence available today.";
+"ai.local.evidence.header" = "Evidence:";
+"ai.local.evidence.sleep" = "Sleep %1$d h %2$d min (source: %3$@)";
+"ai.local.evidence.hrv" = "HRV %1$d ms (%2$@, source: %3$@)";
+"ai.local.evidence.hrvMethodUnknown" = "HRV %1$d ms (measurement method unknown, not compared with any baseline)";
+"ai.local.evidence.rhr" = "Resting heart rate %1$d bpm (source: %2$@)";
+"ai.local.evidence.steps" = "Steps today: %1$d (source: %2$@)";
+"ai.local.evidence.missing" = "Missing: %1$@.";
+"ai.local.evidence.action" = "Suggestion: keep today's activity light and sustainable, and let how you feel guide the pace. This is lifestyle guidance, not medical advice.";
+"ai.local.evidence.listSeparator" = ", ";
+"workout.heartRateSource.fitbitBluetooth" = "Fitbit Bluetooth";
+"workout.heartRateSource.healthKit" = "Apple Health";
+"workout.heartRateSource.externalSensor" = "External heart-rate sensor";
+"workout.heartRateSource.unknown" = "Unknown device";
+"weather.condition.clear" = "Clear";
+"weather.condition.cloudy" = "Cloudy";
+"weather.condition.fog" = "Fog";
+"weather.condition.drizzle" = "Drizzle";
+"weather.condition.rain" = "Rain";
+"weather.condition.thunderstorm" = "Thunderstorms";
+"weather.condition.snow" = "Snow";
+"weather.condition.unknown" = "Unknown weather";
+"weather.summary.apparentHigh" = "Feels-like high %1$@";
+"weather.summary.high" = "High %1$@";
+"weather.summary.low" = "Low %1$@";
+"weather.summary.precipitation" = "Precipitation chance %1$d%%";
+"weather.summary.separator" = ", ";
+"timeline.kind.meal" = "meal";
+"timeline.kind.calendar" = "calendar event";
+"timeline.kind.movement" = "movement";
+"timeline.kind.caffeine" = "caffeine";
+"sleep.source.manual" = "Manual entry";
+"timeline.event.activeWorkout" = "Active workout %1$@ min";
+"demo.source.qaFitbit" = "QA Demo Fitbit";
+"demo.dataSource.detail" = "Demo account data, not from a real device";
+"metric.detail.mock" = "Demo";
+"health.sleep.unavailable" = "No valid sleep";
+"demo.google.active-energy-burned.title" = "Active calories";
+"demo.google.active-energy-burned.value" = "486 kcal";
+"demo.google.active-minutes.title" = "Active minutes";
+"demo.google.active-minutes.value" = "74 min";
+"demo.google.active-zone-minutes.title" = "Active-zone minutes";
+"demo.google.active-zone-minutes.value" = "42 min";
+"demo.google.activity-level.title" = "Activity level";
+"demo.google.activity-level.value" = "Moderate";
+"demo.google.altitude.title" = "Altitude";
+"demo.google.altitude.value" = "38 m";
+"demo.google.calories-in-heart-rate-zone.title" = "Heart-rate-zone calories";
+"demo.google.calories-in-heart-rate-zone.value" = "212 kcal";
+"demo.google.daily-vo2-max.title" = "Daily VO₂ Max";
+"demo.google.daily-vo2-max.value" = "46.2 ml/kg/min";
+"demo.google.distance.title" = "Distance";
+"demo.google.distance.value" = "6.4 km";
+"demo.google.exercise.title" = "Exercise record";
+"demo.google.exercise.value" = "Brisk walk 32 min";
+"demo.google.floors.title" = "Floors";
+"demo.google.floors.value" = "12 floors";
+"demo.google.run-vo2-max.title" = "Running VO₂ Max";
+"demo.google.run-vo2-max.value" = "47.1 ml/kg/min";
+"demo.google.sedentary-period.title" = "Sedentary periods";
+"demo.google.sedentary-period.value" = "3 periods";
+"demo.google.steps.title" = "Steps";
+"demo.google.steps.value" = "8,426 steps";
+"demo.google.swim-lengths-data.title" = "Swim lengths";
+"demo.google.swim-lengths-data.value" = "20 lengths";
+"demo.google.time-in-heart-rate-zone.title" = "Heart-rate-zone time";
+"demo.google.time-in-heart-rate-zone.value" = "38 min";
+"demo.google.total-calories.title" = "Total calories";
+"demo.google.total-calories.value" = "2,146 kcal";
+"demo.google.vo2-max.title" = "VO₂ Max";
+"demo.google.vo2-max.value" = "46.8 ml/kg/min";
+"demo.google.blood-glucose.title" = "Blood glucose";
+"demo.google.blood-glucose.value" = "5.1 mmol/L";
+"demo.google.body-fat.title" = "Body fat";
+"demo.google.body-fat.value" = "19.8%";
+"demo.google.daily-heart-rate-variability.title" = "Daily HRV";
+"demo.google.daily-heart-rate-variability.value" = "62 ms";
+"demo.google.daily-heart-rate-zones.title" = "Daily heart-rate zones";
+"demo.google.daily-heart-rate-zones.value" = "5 zones";
+"demo.google.daily-oxygen-saturation.title" = "Daily oxygen saturation";
+"demo.google.daily-oxygen-saturation.value" = "97%";
+"demo.google.daily-respiratory-rate.title" = "Daily respiratory rate";
+"demo.google.daily-respiratory-rate.value" = "15.2 /min";
+"demo.google.daily-resting-heart-rate.title" = "Daily resting heart rate";
+"demo.google.daily-resting-heart-rate.value" = "54 bpm";
+"demo.google.heart-rate.title" = "Heart rate";
+"demo.google.heart-rate.value" = "72 bpm";
+"demo.google.heart-rate-variability.title" = "HRV (single reading)";
+"demo.google.heart-rate-variability.value" = "58 ms";
+"demo.google.height.title" = "Height";
+"demo.google.height.value" = "169 cm";
+"demo.google.oxygen-saturation.title" = "Oxygen saturation";
+"demo.google.oxygen-saturation.value" = "98%";
+"demo.google.respiratory-rate-sleep-summary.title" = "Sleep respiratory rate";
+"demo.google.respiratory-rate-sleep-summary.value" = "14.8 /min";
+"demo.google.weight.title" = "Weight";
+"demo.google.weight.value" = "68.3 kg";
+"demo.google.sleep.title" = "Sleep";
+"demo.google.sleep.value" = "6 h 48 min";
+"demo.google.food.title" = "Food database";
+"demo.google.food.value" = "36 foods";
+"demo.google.food-measurement-unit.title" = "Food measurement units";
+"demo.google.food-measurement-unit.value" = "12 units";
+"demo.google.hydration-log.title" = "Hydration log";
+"demo.google.hydration-log.value" = "1,650 ml";
+"demo.google.nutrition-log.title" = "Nutrition log";
+"demo.google.nutrition-log.value" = "1,150 kcal";
+"demo.google.electrocardiogram.title" = "Electrocardiogram";
+"demo.google.electrocardiogram.value" = "Sinus rhythm";
+"demo.google.irregular-rhythm-notification.title" = "Irregular-rhythm notification";
+"demo.google.irregular-rhythm-notification.value" = "No notification";
+"phenoAge.biomarker.albumin" = "Albumin";
+"phenoAge.biomarker.creatinine" = "Creatinine";
+"phenoAge.biomarker.glucose" = "Glucose";
+"phenoAge.biomarker.cReactiveProtein" = "C-reactive protein (CRP)";
+"phenoAge.biomarker.lymphocytePercentage" = "Lymphocyte percentage";
+"phenoAge.biomarker.meanCellVolume" = "Mean cell volume (MCV)";
+"phenoAge.biomarker.redCellDistributionWidth" = "Red cell distribution width (RDW)";
+"phenoAge.biomarker.alkalinePhosphatase" = "Alkaline phosphatase";
+"phenoAge.biomarker.whiteBloodCellCount" = "White blood cell count (WBC)";
+
+"biomarker.albumin.whatItIs" = "The most abundant plasma protein, synthesised almost entirely by the liver. It maintains oncotic pressure and transports many substances. Its half-life is about 20 days, so it reflects the past several weeks rather than yesterday. Its PhenoAge coefficient is negative: higher values lower the calculated phenotypic age.";
+"biomarker.albumin.influence.liver" = "Reduced liver synthetic capacity (chronic liver disease, cirrhosis) lowers it — it is one of the standard markers of liver synthetic function.";
+"biomarker.albumin.influence.inflammation" = "Chronic inflammation and the acute-phase response lower it. Albumin is a negative acute-phase protein: during inflammation the liver shifts synthesis toward proteins such as CRP.";
+"biomarker.albumin.influence.intake" = "Sustained protein and energy deficiency lowers it. Because of the long half-life, short-term dieting usually does not show up yet.";
+"biomarker.albumin.influence.loss" = "Ongoing loss through the kidneys (proteinuria) or the gut lowers it.";
+"biomarker.albumin.influence.dehydration" = "Dehydration raises the reading — the plasma is concentrated while total albumin is unchanged. Heavy sweating or prolonged fasting before the draw makes that particular result not comparable to your others.";
+"biomarker.albumin.influence.alcohol" = "Long-term heavy drinking lowers it indirectly through liver injury. The mechanism is clear; how much and for how long before it shows in the number is not established.";
+
+"biomarker.redCellDistributionWidth.whatItIs" = "The variation in red blood cell size (coefficient of variation). It measures how uneven the cells are, not how large they are — that is MCV. A higher value means notably large and small red cells coexist. It is rarely looked at in routine checkups, yet it is one of the nine PhenoAge inputs. Its coefficient is positive: higher values raise the calculated phenotypic age.";
+"biomarker.redCellDistributionWidth.influence.iron" = "Iron deficiency raises it, often before MCV or haemoglobin fall.";
+"biomarker.redCellDistributionWidth.influence.b12Folate" = "Vitamin B12 or folate deficiency raises it, as newly formed larger cells coexist with existing ones.";
+"biomarker.redCellDistributionWidth.influence.recovery" = "Recovery from bleeding or haemolysis raises it, as a wave of reticulocytes mixes with older cells.";
+"biomarker.redCellDistributionWidth.influence.transfusion" = "Recent transfusion raises it — two populations of red cells share one sample.";
+"biomarker.redCellDistributionWidth.influence.chronic" = "It runs higher in chronic inflammation, liver and kidney disease. Its association with all-cause mortality replicates across large cohorts, which is why PhenoAge takes it as an input, but the mechanism remains unsettled.";
+
+"biomarker.explainer.whatItIsTitle" = "What this is";
+"biomarker.explainer.influencesTitle" = "What moves it";
+"biomarker.explainer.weightTitle" = "Direction in the PhenoAge equation";
+"biomarker.explainer.weightDetail" = "Coefficient %1$@ (per %2$@). Positive means higher values raise the calculated age; negative means the reverse. The nine inputs use different units, so their coefficients cannot be ranked against each other without first scaling by each population standard deviation.";
+"biomarker.explainer.disclaimer" = "This is general mechanism information for the marker. It does not look at your value and is not advice for you. Whether and how to act on it belongs with a clinician.";
+"biomarker.explainer.reportRange" = "Reference range from %1$@: %2$@";
+"biomarker.explainer.reportSource" = "From the report collected %1$@";
+"biomarker.explainer.manualEntry" = "Entered by hand, no report provenance";
+"influence.direction.raises" = "Raises";
+"influence.direction.lowers" = "Lowers";
+"influence.direction.distorts" = "Distorts";
+
+/* Functional age: seven self-administered physical tests */
+"functionalAge.test.pushups" = "Continuous push-ups";
+"functionalAge.test.gripStrength" = "Grip strength (best reading)";
+"functionalAge.test.reactionTime" = "Reaction time";
+"functionalAge.test.oneLegStand" = "One-leg stand, eyes closed";
+"functionalAge.test.sitAndRise" = "Sit-and-rise";
+"functionalAge.test.sitAndReach" = "Sit-and-reach";
+"functionalAge.test.waistToHeightRatio" = "Waist-to-height ratio";
+"functionalAge.unit.reps" = "reps";
+"functionalAge.unit.seconds" = "s";
+"functionalAge.unit.points" = "pts";
+"functionalAge.unit.ratio" = "waist ÷ height";
+"functionalAge.howTo.pushups" = "Standard push-ups without pausing. Record how many you complete in a row; 0 is a valid result.";
+"functionalAge.howTo.gripStrength" = "Seated, elbow flexed and forearm neutral, squeeze a dynamometer 2–3 times with each hand. Record the single highest reading in kg — that is the protocol the norms use.";
+"functionalAge.howTo.reactionTime" = "Simple visual reaction test (tap when the colour changes). Average five attempts, in milliseconds.";
+"functionalAge.howTo.oneLegStand" = "Stand on one leg with eyes closed and hands on hips. Record the seconds held; stop when a foot lands or your eyes open. Cap at 60 s.";
+"functionalAge.howTo.sitAndRise" = "Sit-and-rise test (SRT): 5 points for sitting down and 5 for standing up. Deduct 1 point per hand, knee, forearm or thigh used, and 0.5 for visible loss of balance. Maximum 10.";
+"functionalAge.howTo.sitAndReach" = "Sit with legs straight and reach forward. Record fingertips relative to your toes in cm: past the toes is positive, short of them negative.";
+"functionalAge.howTo.waistToHeightRatio" = "Waist at navel level divided by height, same units. Example: 80 cm waist, 175 cm height records as 0.46.";
+
+"influence.evidence.consensus" = "Mechanism is settled";
+"influence.evidence.directional" = "Direction is supported; mechanism unsettled";
+"influence.evidence.productDefined" = "Product-defined";
+"biomarker.explainer.noExplainer" = "No write-up for this marker yet. Missing is missing — we do not fill it with generic text.";
+"biomarker.explainer.edit" = "Edit value";
+"biomarker.explainer.currentValue" = "Current entry";
+
+
+"biomarker.creatinine.whatItIs" = "A waste product from the steady breakdown of creatine phosphate in muscle. It travels in the blood to the kidneys, where most of it leaves by glomerular filtration and a smaller share is secreted by the tubules. Two things therefore set the level: how much is produced, which tracks muscle mass and runs higher in men, and how much is cleared, which tracks the glomerular filtration rate. Unlike albumin it carries no long look-back window — it sits at a steady state that rebuilds within days: after filtration changes the number usually takes a day or two to catch up, and the larger the drop in filtration, the longer that takes. It is also a blunt signal — a fair share of filtering capacity has to be lost before it climbs noticeably, because as filtration falls the tubular-secretion share rises and covers part of the gap. Its PhenoAge coefficient is positive: higher values raise the calculated phenotypic age.";
+"biomarker.creatinine.influence.muscleMass" = "More muscle means a higher value — production is driven mainly by muscle, so men run higher than women. Conversely, muscle loss from ageing or long illness pulls it down: in people with low muscle mass, the same value corresponds to a lower filtration rate than it would in people with normal muscle mass.";
+"biomarker.creatinine.influence.reducedKidneyFiltration" = "A falling glomerular filtration rate raises it, which is why it serves as a kidney marker. It is not a sensitive one: a substantial share of filtering capacity has to go before the number rises clearly, and early change often still sits inside the reference range.";
+"biomarker.creatinine.influence.medications" = "A number of common medicines raise it, with opposite meanings: some only block the tubular step that secretes creatinine into the urine, leaving the filtration rate unchanged; others genuinely lower the glomerular filtration rate. The value alone does not separate the two — that takes knowing which medicine is involved.";
+"biomarker.creatinine.influence.recentMeatMeal" = "A large cooked-meat meal in the hours before the draw inflates that particular reading — cooking converts muscle creatine into creatinine, which is absorbed directly and clears over a few hours. A fasting draw and a draw taken after a meat meal are not measured under the same conditions. What changes is how much enters the blood on that occasion, not the kidney's filtering capacity.";
+"biomarker.creatinine.influence.dehydration" = "Dehydration raises it; the effect is usually attributed mainly to reduced renal perfusion lowering glomerular filtration, with some contribution from plasma concentration — though creatinine is distributed through total body water rather than confined to plasma the way albumin is. A draw after prolonged fluid restriction, heavy sweating, or vomiting and diarrhoea is not comparable to the usual ones.";
+"biomarker.creatinine.influence.strenuousExercise" = "Blood drawn after hard exercise reads higher — muscle releases more creatinine, while renal perfusion falls and sweating concentrates the blood, and it usually settles within a day or two. A draw taken the day after a long run or a heavy session sits on a different baseline from the usual one. What changes is how much enters the blood over those days and the perfusion at that moment, not the kidney's filtering capacity itself. How much each mechanism contributes is unsettled, and how fast it settles varies widely with intensity and fluid replacement.";
+"biomarker.creatinine.influence.diurnalVariation" = "The time of the draw adds a difference of its own: early-morning fasting values tend to run lower and afternoon-to-evening values higher, partly carried by the day's food intake. The swing is modest and reported inconsistently, but placing a morning draw next to an afternoon draw adds one more variable on its own.";
+"biomarker.creatinine.influence.assayAndSample" = "A different laboratory or a different assay puts two results on different baselines — Jaffe and enzymatic methods are not interchangeable, and the Jaffe reaction is disturbed by bilirubin, ketones (spuriously high in ketosis) and some medicines; even with the same method, laboratories differ. A handheld whole-blood device and a laboratory venous-plasma result are likewise not directly comparable. A sample drawn from the arm carrying an infusion is diluted as well. A haemolysed or lipaemic sample also disturbs the measurement, the Jaffe reaction most of all — a run flagged as haemolysed or lipaemic was not measured under the same conditions as a clean sample.";
+
+"biomarker.glucose.whatItIs" = "The concentration of glucose in the blood at the moment of the draw, held within a narrow range by insulin, glucagon and other hormones. It carries no memory — it is a snapshot of glucose metabolism right now, while the multi-month average is what HbA1c reports. Fasting normally means at least eight hours without food before the draw. Within one person the value also varies biologically from day to day. Its coefficient in the PhenoAge equation is positive: higher values give a higher calculated phenotypic age.";
+"biomarker.glucose.influence.insulinResistance" = "Insulin resistance raises it. In the fasting state blood glucose comes mainly from hepatic glucose output, with insulin acting as the brake; as long as the beta cells can compensate by secreting more insulin, the fasting value can stay in the normal range for a long time — it usually drifts upward once hepatic insulin resistance is joined by relatively insufficient basal and early-phase insulin secretion. People whose fasting value is abnormal while glucose tolerance is still normal are not uncommon; the fasting and post-meal phenotypes overlap only partly, rest on different mechanisms, and their order varies between populations.";
+"biomarker.glucose.influence.medication" = "It runs higher during certain drug treatments. This is a metabolic effect of the treatment itself — acting through hepatic glucose output and insulin sensitivity — observed at the population level and differing a great deal between individuals; which treatments those are is prescription information and is not set out here.";
+"biomarker.glucose.influence.acuteStress" = "Acute stress raises it — severe infection, trauma, surgery, even intense pain drive cortisol and catecholamines up and hepatic glucose output with them. This stress hyperglycaemia also appears in people with no disorder of glucose metabolism, and it usually settles once the acute phase passes, so a value measured during that phase does not stand for the usual level. The evidence for pain on its own is weaker than for infection, trauma and surgery.";
+"biomarker.glucose.influence.activityAndIntake" = "Regular aerobic or resistance training and weight loss are associated with lower fasting glucose — a population-level association with wide individual variation. The morning after a single hard session the fasting value can also read low; that is a one-off fluctuation which changes that reading rather than the baseline. A marked drop in calorie or carbohydrate intake in the days before the draw likewise pushes it down — again changing the readings obtained during those days, not necessarily the longer-term state of glucose metabolism. Heavy alcohol intake in the fasting state suppresses glucose production by the liver and can lower blood glucose as well.";
+"biomarker.glucose.influence.fasting" = "An incomplete fast means that reading is no longer a fasting value — usually higher, though in some people a sample drawn three to four hours after eating can fall below the fasting baseline. Breakfast, a sweet drink, coffee with sugar or milk — each breaks the fasting state; water and plain black coffee carry no calories and so do not, although caffeine has effects on blood glucose of its own, which is a separate question from whether the fast was kept. The fasting reference interval assumes at least eight hours without food, so a draw that did not meet the fast is not comparable with other fasting results.";
+"biomarker.glucose.influence.sampleHandling" = "Where the blood is taken and how the tube is handled both pull the value off. Red cells and white cells keep consuming glucose after the draw, so the measured value can fall by roughly 5-7% per hour at room temperature, and faster in samples with a markedly high white cell count; the usual fluoride additive acts slowly and glycolysis continues through the first hour or two, so only prompt plasma separation, an ice bath or a citrate-buffered tube really stops the loss, and a serum tube left unspun loses more than a plasma tube. The other direction is spurious elevation: drawing from the same limb as a running glucose infusion gives an absurdly high result. Capillary whole blood is also not comparable with venous plasma — the same blood reported as whole blood reads about 10-12% lower; most home meters, however, already report plasma-equivalent values, so the gap comes less from that conversion than from the sampling site and the meter's own permitted error, which leaves a home reading and the fasting glucose on a lab report two separate sets of numbers.";
+"biomarker.glucose.influence.circadian" = "The hour of the draw shifts the result. Fasting glucose follows a circadian rhythm: with the same fasting interval, morning samples run higher than afternoon ones, and the usual reference interval and decision thresholds were established on morning fasting samples. A morning sample and an afternoon sample were not taken under the same conditions.";
+
+"biomarker.cReactiveProtein.whatItIs" = "An acute-phase protein the liver makes under interleukin-6 and related signals, and part of innate immunity: it binds phosphocholine and similar components exposed on damaged cells and on some pathogens, and activates the classical complement pathway. Its half-life is about 19 hours and fairly constant, so the blood level is set almost entirely by how fast it is being produced at that moment — it starts rising four to six hours after a stimulus, peaks within a day or two, and falls back just as quickly once the stimulus is gone, which makes it a record of the last day or two rather than the last few weeks. No fasting is needed, and the swing across a day is far smaller than its response to a stimulus; even so, two draws from the same person with no obvious trigger can differ several-fold — a single value describes that day, not a long-run baseline. The baseline itself varies between people: it rises with age, tends to be somewhat higher in women than in men, and genetic background explains part of the spread. In the PhenoAge equation the value is converted to mg/dL and entered as its natural logarithm, with a positive coefficient: a higher value gives a higher calculated phenotypic age.";
+"biomarker.cReactiveProtein.influence.infection" = "During an acute infection, fever, or other acute inflammatory episode it multiplies within hours; in severe bacterial infection it can go from under 1 mg/L to several hundred mg/L, a thousandfold or more. Blood drawn then records that episode rather than the usual baseline, which makes that particular result not comparable with the rest of the series.";
+"biomarker.cReactiveProtein.influence.tissueInjury" = "Trauma, surgery, and one-off high-intensity exercise raise it as well. After major surgery it typically peaks at 48 to 72 hours and often needs more than a week to return to baseline, longer if infection follows; after an exhausting or eccentric-heavy session it peaks around 24 hours and settles within a day or two. A draw inside those windows is mostly measuring the event. Worth separating out: at the population level, people who train regularly tend to sit at a lower baseline CRP — a cross-sectional association that overlaps heavily with body fat and fitness, not an established effect of one behaviour on this number, and a different thing from the brief rise after one hard session.";
+"biomarker.cReactiveProtein.influence.adiposity" = "More body fat goes with a higher baseline. Adipose tissue secretes interleukin-6, a principal signal driving hepatic CRP synthesis (IL-1β and TNF-α contribute too), and circulating IL-6 does not all come from fat tissue. What shifts here is the long-run baseline, not a single draw.";
+"biomarker.cReactiveProtein.influence.chronicCondition" = "Persistent inflammatory states — rheumatoid arthritis, inflammatory bowel disease, vasculitis, chronic kidney disease — keep it elevated: the whole baseline sits higher, rather than one spike. Not every autoimmune disease behaves this way; in active systemic lupus erythematosus CRP is often normal or only mildly raised, dissociating from an ESR that does rise. Periodontitis points the same direction but at a far smaller size, usually a fraction of a mg/L up to about 1 mg/L — an order of magnitude below the conditions above.";
+"biomarker.cReactiveProtein.influence.hormonalState" = "Pregnancy raises the baseline markedly. The estrogen link shows up mainly with exogenous exposure: the route absorbed through the gut and passing through the liver first is the one clearly associated with a higher baseline, while the route absorbed through the skin, bypassing that first pass, is associated much more weakly; the swing from endogenous hormones across a menstrual cycle is far smaller. For people of reproductive age this is a sizable source of baseline difference, and results from either side of such a physiological shift were never on the same baseline to begin with.";
+"biomarker.cReactiveProtein.influence.suppressedSynthesis" = "Two situations push it down, or keep it from rising even when inflammation is present. In severe liver failure the synthetic capacity is reduced, so it can stay low despite real inflammation. Treatment aimed at suppressing inflammatory pathways lowers it across the board, and once it is pushed under the detection limit it no longer indicates inflammation at all. In both cases the fall comes from the production side or from the treatment, not from a matching change in inflammatory load.";
+"biomarker.cReactiveProtein.influence.assay" = "Standard CRP and high-sensitivity CRP are two assays with different floors: the standard one bottoms out at a few mg/L and reports anything below it as \"less than X\", while the high-sensitivity version resolves down to around 0.1 mg/L. Both appear as \"CRP\" on a report, and what tells them apart is the stated detection limit and reference interval. One more scale difference sits in the unit: most reports use mg/L, some labs use mg/dL, and the two differ by a factor of ten, so comparing them unconverted gives a completely wrong sense of the change. The draw itself matters too: sampling from the arm receiving an infusion dilutes the sample, a tourniquet left on too long or a draw after long standing concentrates the blood and nudges protein measurements up, and point-of-care results on capillary whole blood do not sit on the same scale as venous plasma.";
+
+"biomarker.lymphocytePercentage.whatItIs" = "One arm of the white-cell differential — T cells, B cells and NK cells, with T and B cells carrying adaptive immunity and NK cells belonging to the innate side. It is reported as a share rather than a raw count, and the denominator is the total white-cell count: a surge of neutrophils pushes the percentage down even when no lymphocyte has been lost, and a fall in neutrophils lifts it without any lymphocyte having been gained. Only a small fraction of the body's lymphocytes are in the bloodstream at any moment; the rest sit in lymph nodes, spleen and marrow and trade places with the circulating pool continuously, which makes this a snapshot of the hours around the draw rather than an average of the past several weeks. Its PhenoAge coefficient is negative: within the ordinary range the equation was fitted on, higher values lower the calculated phenotypic age.";
+"biomarker.lymphocytePercentage.influence.infection" = "Which way an infection moves it depends on the pathogen and the stage of illness. Infectious mononucleosis (EBV, CMV), viral hepatitis and pertussis — a bacterial infection — commonly raise the lymphocyte share, and mononucleosis also puts atypical lymphocytes on the smear; the acute phase of influenza, COVID-19, dengue and HIV commonly runs with lymphopenia and a falling share, and most pyogenic bacterial infections push the share down through neutrophilia. A rise often comes from the denominator as well: fewer neutrophils lift the lymphocyte share even when lymphocytes themselves have not increased.";
+"biomarker.lymphocytePercentage.influence.acuteStress" = "Acute stress — strenuous exercise, trauma, surgery, acute severe illness — raises it briefly and then lowers it. In the first minutes to half an hour catecholamines sweep lymphocytes, NK cells above all, off the vessel wall into the circulation and the share rises; from roughly one to four hours cortisol takes over, redistributing lymphocytes into lymphoid tissue while neutrophils flood in and inflate the denominator, so the share falls below baseline and can take several hours to a day to return, the depth and duration varying widely with the intensity of the stressor. Blood drawn right after surgery or trauma may land in the rising phase, and blood drawn within a few hours of a hard training session may land in the trough — what shifts is where the cells are at the moment of the draw, not the underlying immune status.";
+"biomarker.lymphocytePercentage.influence.medications" = "Some systemic anti-inflammatory treatments lower it, and quickly — within hours lymphocytes leave the circulation while neutrophils are pushed out of the marginal pool into it, so numerator and denominator move the share down together. Treatment directed at tumours lowers the absolute lymphocyte count in a sustained way; the share also depends on how far neutrophils are suppressed alongside, and during marrow suppression a deeper fall in neutrophils can lift the lymphocyte percentage instead. This is a known effect of the treatment, not a sign that the result is wrong.";
+"biomarker.lymphocytePercentage.influence.circadianRhythm" = "The same person shows measurable movement within a single day. Cortisol peaks in the early morning, lymphocytes are shifted out of the circulation, and the trough lags that peak by roughly two to four hours — typically late morning to midday. Neutrophils have a rhythm of their own, so the percentage is two rhythms divided by each other and its trough does not coincide exactly with the trough of the absolute count. Routine fasting draws are usually scheduled in the morning, which puts those values on the low side of the full-day range — but as long as successive draws happen at similar times of day, comparison over time still holds.";
+"biomarker.lymphocytePercentage.influence.measurementVariation" = "The number also depends on how the sample was handled and classified. EDTA whole blood left for several hours before analysis shows degraded white-cell morphology, and the automated differential drifts or trips a review flag; classification algorithms differ between laboratories and analysers as well. When the differential comes from a manual 100-cell count, sampling error alone moves the share by a few percentage points. On the other side, because it is a ratio, haemoconcentration and dilution at the draw (a change of posture, a tourniquet left on too long, a sample taken from the arm carrying an infusion) affect numerator and denominator similarly and disturb the percentage less than they disturb absolute counts.";
+"biomarker.lymphocytePercentage.influence.age" = "Most of the age-related change happens in childhood; the adult drift is modest. Neutrophils predominate in the first days of life, lymphocytes overtake them at about a week and stay dominant through infancy, then neutrophils overtake again around four to five years and the pattern approaches the adult one. In adulthood the thymus involutes and naive T cells decline, but memory T-cell expansion largely makes up the total, so the lymphocyte share drifts down only slowly — and part of that drift comes from the denominator, as neutrophils rise with age and comorbidity. Population studies do not agree on how large the drift is.";
+"biomarker.lymphocytePercentage.influence.chronicAndClinicalCauses" = "Sustained low-grade inflammation and chronic disease tend to run with a lower lymphocyte share and a higher neutrophil share, though that is a population-level association with wide individual variation. A persistent, marked deviation usually has a specific clinical cause: chronic lymphocytic leukaemia typically appears as persistently raised lymphocytes, and HIV and other immunodeficiencies as persistent lymphopenia — those sit in the domain of clinical assessment and are not explained by the transient factors above.";
+
+"biomarker.meanCellVolume.whatItIs" = "The average volume of a red blood cell, in femtolitres. Modern haematology analysers size cells one by one and take the mean (the older approach derived it from haematocrit divided by red cell count). It is set mainly by the balance of several things during red cell production: when haemoglobin synthesis cannot keep up the cells come out smaller; when DNA synthesis is impaired and nuclear maturation falls behind the cytoplasm they come out larger; and chronic liver disease, hypothyroidism, ethanol and a wave of newly released reticulocytes can push the volume up even when DNA synthesis is intact. Red cells live about 120 days, so the figure is an average across the whole circulating population and moves over weeks to months — recent meals or sleep do not register on it. Being an average, a population of larger cells and one of smaller cells present together offset each other and can still average out inside the reference interval; the spread of cell volumes is what RDW reports separately. PhenoAge treats it as a single monotonic linear term and does not distinguish what drives a value up from what drives one down. Its coefficient in the equation is positive: higher values raise the calculated phenotypic age.";
+"biomarker.meanCellVolume.influence.b12Folate" = "Vitamin B12 or folate deficiency raises it. Both are required for DNA synthesis; without them nuclear maturation in the precursor cells lags while the cytoplasm keeps growing, so the cells leave the marrow larger. This describes the deficient state and its relation to the number — in people who are not deficient, taking in more does not pull the value down.";
+"biomarker.meanCellVolume.influence.iron" = "Iron deficiency lowers it. When haemoglobin synthesis cannot keep up, the precursors are held to divide one extra time before maturing and the finished cells are smaller — that is the classical teaching model rather than a step-by-step measured fact. RDW often starts moving earlier than MCV does, though the order is not always that way. Conversely, in people who are not iron deficient, taking in more iron does not push this number up.";
+"biomarker.meanCellVolume.influence.thalassemia" = "Thalassaemia trait keeps it persistently low while iron studies usually stay normal. It is an inherited imbalance in globin chain synthesis, and carrier rates are markedly higher in Mediterranean, Middle Eastern, South Asian, South-East Asian, African and southern Chinese populations (Guangxi, Guangdong, Hainan and Yunnan among them). Carriers can also be iron deficient at the same time; when the two coexist iron studies are no longer normal and the volume runs lower than with the trait alone.";
+"biomarker.meanCellVolume.influence.alcohol" = "Sustained heavy drinking raises it, and the rise can stand alone with no anaemia and with normal B12 and folate. It is generally attributed to a direct effect of ethanol or its metabolites on the erythroid precursors, but the mechanism is not settled. How much, and for how long, before the number moves is not established, and only about half of heavy drinkers show a raised value. After drinking stops it takes months to come back down — a whole cohort of red cells has to turn over. This is a population-level association in heavy drinkers; the number tracks the turnover of the red cell population and reflects what the marrow puts out, rather than being a target in itself.";
+"biomarker.meanCellVolume.influence.drugs" = "Some medications taken long term raise it: a few by interfering with vitamin B12 absorption, others by interfering directly with DNA synthesis in the precursor cells. Among outpatient adults this is one of the common sources, and it often comes without any anaemia.";
+"biomarker.meanCellVolume.influence.chronic" = "Chronic liver disease (including non-alcoholic fatty liver and cirrhosis), hypothyroidism, and clonal marrow disorders such as myelodysplastic syndrome can all leave it high with normal B12 and folate. Liver disease works through changes in the red cell membrane lipids; the marrow disorders work through ineffective erythropoiesis. Clonal haematopoiesis is detected more often with advancing age, and it is generally considered one possible pathway behind the statistical association between MCV and mortality, though the pathway itself is not settled.";
+"biomarker.meanCellVolume.influence.sampleStorage" = "This particular result also depends on how the sample was drawn and handled. Blood left for hours in its EDTA tube — most noticeably at room temperature — takes up water slowly, so MCV reads high and the haematocrit calculated from the same tube drifts up with it, since modern analysers derive haematocrit as MCV times red cell count. The opposite is just as common: an underfilled tube leaves EDTA in relative excess, the cells shrink, and MCV and haematocrit both read low. Cold agglutinins clump the cells and the analyser counts a clump as one large cell, so MCV reads falsely high — but here the red cell count reads falsely low and haematocrit goes down rather than up, unlike the other two. Red cells from markedly hyperglycaemic blood take up water in the isotonic diluent, which also lifts MCV. Blood drawn on the same side as a running infusion is diluted, and the whole count from it cannot be read as usual. MCV from different laboratories and different analyser models also sits on different scales — impedance and light-scatter methods size cells differently and are calibrated independently — so figures from different institutions or different years were not measured with the same ruler. All of this is variation in the sample and the measurement, not a change in the body.";
+
+"biomarker.alkalinePhosphatase.whatItIs" = "A family of hydrolase enzymes present in many tissues. In adult serum roughly half of the activity comes from the hepatobiliary system (the canalicular membrane of liver cells) and half from bone-forming osteoblasts, with a smaller intestinal contribution and, during pregnancy, a placental one as well. The assay measures enzyme activity rather than protein concentration, the enzyme depends on magnesium and zinc as cofactors, and the number on a routine report is the sum of all isoenzyme activities. The sources clear at different speeds — the liver form has a half-life in blood of about a week, the bone form only a day or two, the placental form again around a week — so how quickly a rise fades depends on where it came from; broadly, the value tracks recent bile flow and bone turnover. Children and adolescents can run two to three times adult values because the skeleton is still growing, and values shift up again after menopause, so the reference interval itself moves with age and sex. Its coefficient in the PhenoAge equation is positive: higher values give a higher calculated phenotypic age.";
+"biomarker.alkalinePhosphatase.influence.cholestasis" = "Cholestasis raises it — when bile flow is obstructed, liver cells induce more of the enzyme and release it into the blood, often out of proportion to the transaminases; drug-induced cholestasis runs through the same pathway. Laboratory medicine separates the two sources by GGT: hepatobiliary rises are typically accompanied by a rise in GGT, skeletal ones are not.";
+"biomarker.alkalinePhosphatase.influence.boneTurnover" = "Increased osteoblast activity can raise it: fracture healing, osteomalacia from vitamin D deficiency and Paget's disease all make bone cells release more of the enzyme, and Paget's is the most characteristic of these, often several-fold. Hyperthyroidism, through accelerated bone turnover, and the disturbed bone metabolism of chronic kidney disease belong to the same category. Primary hyperparathyroidism is less consistent — the value rises only when bone is involved, and a substantial share of cases sit inside the reference interval. Rises of this kind have nothing to do with the liver; the number follows the metabolic state of bone tissue itself and moves with the course of the underlying condition, and does not point to any nutritional or treatment choice.";
+"biomarker.alkalinePhosphatase.influence.pregnancy" = "Pregnancy raises it, mainly from the second trimester onward: the placenta secretes its own isoenzyme, and total activity at term can reach two to three times the usual level, settling back over the weeks after delivery.";
+"biomarker.alkalinePhosphatase.influence.lowValues" = "The low end draws far less attention: zinc or magnesium deficiency, hypothyroidism, severe malnutrition, malabsorption such as coeliac disease, and the rare inherited condition hypophosphatasia all lower it. Treatment that suppresses bone turnover also pushes it down — that reflects suppressed bone turnover, not a change in the hepatobiliary system. A very low value together with haemolysis is a clue taken seriously in fulminant Wilson's disease. Interpretation on this side is much less settled than on the high side.";
+"biomarker.alkalinePhosphatase.influence.sampleHandling" = "Collection and sample handling can push it either way: EDTA, citrate and oxalate chelate magnesium and zinc, stripping the enzyme of its cofactors so the measured activity reads low — the same blood drawn into a different tube can read very differently. In the other direction, activity has been reported to drift upward when a sample sits at room temperature, is not separated promptly, or is repeatedly frozen and thawed — studies do not agree on the direction or the size of that shift — so handling of this kind can make the result read high. Beyond that, drawing from the arm carrying an infusion dilutes the sample, and a tourniquet left on too long or a different posture at the draw concentrates the blood, lifting a whole group of analytes, enzymes included, slightly.";
+"biomarker.alkalinePhosphatase.influence.assayMethod" = "Methods and assay buffers are not uniform across laboratories: the same blood can yield noticeably different activities, IFCC standardisation has not fully closed the gap, and reference intervals differ between labs. When reports from different hospitals are read side by side, part of a change in the number can come from the method rather than from the body.";
+"biomarker.alkalinePhosphatase.influence.recentMeal" = "For several hours after a fatty meal the intestinal isoenzyme enters the blood and lifts that particular reading, most noticeably in secretors with blood group B or O; the shift is typically within a few tens of U/L and fades over a few hours. What changes is the mix of isoenzymes in that one sample — the state of the liver, bile ducts and bone has not moved with it.";
+
+"biomarker.whiteBloodCellCount.whatItIs" = "The total number of leukocytes in circulating blood. In adults, neutrophils usually make up more than half, with lymphocytes, monocytes, eosinophils and basophils accounting for the rest. Neutrophils, the majority population, are produced in the marrow and released into the bloodstream, where they typically spend only hours; a further reserve sits marginated along the vessel walls and can be mobilised within minutes. Lymphocytes behave differently, recirculating between blood and lymphoid tissue and surviving far longer. Because neutrophils dominate the total, this measure describes the present and the last few days, moving far faster than a measure such as albumin whose half-life runs to weeks. Its PhenoAge coefficient is positive: a higher count pushes the calculated phenotypic age up.";
+"biomarker.whiteBloodCellCount.influence.infection" = "Acute bacterial infection and the inflammatory response to tissue injury drive it up: within hours the marrow releases neutrophils from its storage pool into the circulation, the most familiar way this number moves.";
+"biomarker.whiteBloodCellCount.influence.suppression" = "Other situations push it down. Some viral infections lower the total for a while; an overwhelming, fulminant infection can present with a falling rather than a rising count; suppressed marrow production — including treatment whose cost is marrow suppression — and increased retention of blood cells by the spleen also lower it. In older adults, in people whose immune function is suppressed, and where an abscess is walled off, infection is often not accompanied by a rise in this number.";
+"biomarker.whiteBloodCellCount.influence.steroidsAndPregnancy" = "A rise in the body's own cortisol under stress raises it markedly, and anti-inflammatory treatment works through the same pathway: cells marginated along the vessel walls are released into flowing blood, cells leave the circulation for the tissues more slowly, and marrow release increases. The second and third trimesters carry their own physiological rise, higher still around delivery and settling over the weeks that follow. Neither rise has anything to do with infection, and the two are the non-infectious rises most often met.";
+"biomarker.whiteBloodCellCount.influence.smokingAndInflammation" = "Long-term smokers carry a higher total count than non-smokers, and the gap scales with how much is smoked. It is not confined to neutrophils — lymphocytes and monocytes run higher too — and it reflects systemic low-grade inflammation and increased granulocyte production in the marrow, not airway irritation alone. More broadly, sustained low-grade inflammation, including the changes that accompany excess adipose tissue and metabolic syndrome, tracks with a higher total; its association with all-cause mortality replicates across large cohorts, though the mechanism remains unsettled. These are population-level associations: after someone stops smoking the gap narrows over a span of years, and cohorts disagree on how many.";
+"biomarker.whiteBloodCellCount.influence.duffyNullAncestry" = "The Duffy-null genotype, common in people of African ancestry, keeps neutrophils and therefore the total count persistently on the low side; studies have not observed a matching rise in infection risk. It reflects genetic background rather than a disease state, and the reference intervals most labs use were built on samples drawn largely from other populations.";
+"biomarker.whiteBloodCellCount.influence.drawConditions" = "The state and the hour of the draw change that particular result. Strenuous exercise and acute stress lift it within minutes, as catecholamines release the marginated pool lining the vessel walls into flowing blood — in those first minutes the cells are only redistributed, none newly made — but hours after prolonged hard exercise a second, cortisol-mediated phase follows in which the marrow does release new neutrophils. The count also follows a daily rhythm, lower in the early morning and higher toward the evening — on the order of ten to fifteen per cent in the studies that have measured it — and reported as reversed in people on long-term night shifts. Two samples from the same person taken at different hours or in different states already carry this component inside the difference between them.";
+"biomarker.whiteBloodCellCount.influence.sampleHandling" = "The sample itself can manufacture a false high or low. Blood drawn from the arm carrying an infusion is diluted and that draw cannot be used; nucleated red cells are counted as leukocytes by some analysers and inflate the total (common in newborns, in haemolysis and in severe anaemia); clumped platelets or cryoglobulins interfere with the count; leukocytes in some samples are fragile enough to rupture and read low; and a sample processed too late distorts the differential. A tourniquet left on too long, or a draw taken right after a change of posture, nudges the count up through haemoconcentration, and fingerstick capillary blood is not directly comparable with a venous sample. Artefacts of this kind usually disappear on a repeat draw or on manual microscopy.";
+
+
+"metricTopic.recovery.influence.shortSleep" = "Sleeping less than your own 28-day median pushes the score down. The conversion is Aster's own, not a medical standard — it measures deviation from your usual, not whether the amount is healthy.";
+"metricTopic.recovery.influence.lowerHRV" = "An HRV reading below your own baseline in the same method lowers the score. The method has to match: RMSSD and SDNN keep separate baselines and Aster never compares one against the other.";
+"metricTopic.recovery.influence.elevatedRestingHeartRate" = "A resting heart rate above your own baseline lowers the score. It often moves together with HRV, so when both deviate the drop is not two independent penalties.";
+"metricTopic.recovery.influence.missingInputs" = "With inputs missing the score is not worse, it is not comparable: Aster computes from whatever is available, and the same number on two days with different inputs does not mean the same thing. Before enough days accumulate no score is produced at all.";
+"metricTopic.recovery.influence.sourceChange" = "After a change of device or data source the baseline has to rebuild, and scores during that period do not sit on the same baseline as those before. This is by design — carrying the old baseline over would read a device difference as a change in the body.";
+
+"metricTopic.sleep.influence.notWorn" = "A night without the watch is not a night without sleep, it is a night without data. When the watch is off, out of battery or unsynced, the duration is either missing or short, which is not the same as sleeping less.";
+"metricTopic.sleep.influence.stagingAccuracy" = "Staging accuracy is limited: a 2025 comparison of six devices against polysomnography found consumer-device staging agreement only fair to moderate. Total duration is generally more reliable than staging, and a fair share of night-to-night differences in deep sleep and REM comes from the algorithm itself.";
+"metricTopic.sleep.influence.alcohol" = "Alcohol before bed is associated with more awakenings in the second half of the night and shorter total sleep. Falling asleep may be quicker while the night as a whole is more fragmented — what changes is that night's structure, not the longer-term need for sleep.";
+"metricTopic.sleep.influence.caffeine" = "Caffeine later in the day is associated with delayed sleep onset and shorter total sleep. How fast people metabolise it varies widely, so the same amount does not correspond to the same effect across individuals.";
+"metricTopic.sleep.influence.napFragmentation" = "Whether daytime naps are folded into the night's total differs between algorithms. With split sleep, time-zone changes or night shifts the boundary of a day is itself blurred, and day-to-day durations become less comparable.";
+
+"metricTopic.hrv.influence.methodMismatch" = "RMSSD and SDNN are two different statistics. They are not interchangeable and do not belong on the same trend line. Changing device often changes the method at the same time, and the jump then comes from the definition rather than the body.";
+"metricTopic.hrv.influence.opticalArtifact" = "Optical (PPG) watches estimate beat intervals from the pulse waveform, and fit, arm movement, skin temperature and skin tone all affect signal quality. A chest strap or ECG measures RR intervals directly and generally lands closer to the truth. On a night with poor signal, the variation is more likely to come from the sensor.";
+"metricTopic.hrv.influence.breathingAndPosture" = "RMSSD is highly sensitive to breathing rate and posture: the same person measured lying versus sitting, or during slow deep breathing versus quiet breathing, can differ substantially. Night-time measurement is more comparable precisely because both conditions are relatively fixed.";
+"metricTopic.hrv.influence.alcohol" = "Alcohol before bed is associated with lower HRV that night, broadly scaling with the amount, and usually recovering within a night or two. What changes is the autonomic state on those nights.";
+"metricTopic.hrv.influence.acuteTrainingLoad" = "HRV commonly falls on the night after a hard or high-volume session and then recovers. That is a normal response to load; how fast it comes back varies by person and by session, and a single night does not establish whether training was excessive.";
+"metricTopic.hrv.influence.illnessAndSleepDebt" = "Fever, the early phase of an infection and insufficient sleep are all associated with lower HRV, sometimes before it is felt. The direction is clear while the magnitude and timing vary widely between people, and no general threshold is usable.";
+
+"metricTopic.restingHeartRate.influence.measurementWindow" = "Nightly minimum heart rate and all-day resting heart rate are not the same quantity; the former usually runs lower. Vendors pick the window differently, so a shift after changing device may only reflect a different way of picking it.";
+"metricTopic.restingHeartRate.influence.aerobicFitness" = "Sustained regular aerobic training is associated with a lower resting heart rate — a population-level association with wide individual variation and a substantial hereditary component. Changes of this kind unfold over weeks and months, not overnight.";
+"metricTopic.restingHeartRate.influence.illnessFever" = "Fever and infection raise it; a rise of roughly 10 beats per minute per 1 °C of temperature is a long-standing rule of thumb. It is often among the first values to move.";
+"metricTopic.restingHeartRate.influence.alcohol" = "Alcohol before bed is associated with a higher resting heart rate that night — the opposite direction to HRV, and the two commonly appear together. It usually settles within a night or two.";
+"metricTopic.restingHeartRate.influence.heatAndHydration" = "Ambient heat, dehydration and an overly warm sleeping environment are all associated with a higher value. This kind of change reflects that night's circulatory load, not a shift in longer-term cardiovascular state.";
+
+"metricTopic.steps.influence.wearLocation" = "Worn on the wrist, clipped at the waist or carried in a pocket, the count differs. Wrist devices infer steps from arm swing, so the same walk with a different carry position yields a different number.";
+"metricTopic.steps.influence.armStationary" = "Pushing a trolley or a pram, using crutches or holding the treadmill rail keeps the arm still, and wrist devices undercount noticeably. Activities without steps at all, such as cycling or rowing, are not counted either — not counted is not the same as not moving.";
+"metricTopic.steps.influence.multipleDevices" = "With a phone and a watch both recording, the same walk may be counted twice or split between them. Platforms de-duplicate differently, so daily totals from a multi-device period are especially unsuited to direct comparison with a single-device period.";
+"metricTopic.steps.influence.deviceDifference" = "Step algorithms from different vendors already disagree on the same walk, with reported deviations commonly ranging from a few percent to the mid teens. A step in the trend line after changing device should raise this possibility first.";
+"metricTopic.steps.influence.slowGait" = "Very slow, light or start-stop indoor walking is easily missed by the algorithms. The effect is more pronounced for people whose activity is mostly slow walking — what is missed simply does not appear in the number.";
+
+/* Functional age: two protocols for the lower-body test */
+"functionalAge.protocol.sitAndRise" = "Sit-and-rise (10-point)";
+"functionalAge.protocol.chairStand" = "30-second chair stand (reps)";
+"functionalAge.howTo.chairStand" = "Sit on a chair without armrests, arms crossed over your chest, and stand up and sit down as many full times as you can in 30 seconds. Record the count. Brace the chair against a wall.";
+
+/* Functional age: where each norm comes from */
+"functionalAge.normSource.grip" = "iGRIPS 2025 international adult grip norms (~2.4M people)";
+"functionalAge.normSource.waistToHeight" = "NICE 2022 / Ashwell threshold: below 0.5 is the healthy range";
+"functionalAge.normSource.approximate" = "Approximate magnitude from published population data, not yet a lookup table";
+"functionalAge.normSource.pushups" = "Midpoint of the ACSM rating bands; the female bands use knee push-ups, so standard-form reps read lower";
+"functionalAge.normSource.oneLegStand" = "Anchored on Springer et al. 2007 (n=549): 13.1 s mean for ages 18–39, decayed with age beyond that";
+"functionalAge.normSource.chairStand" = "Rikli & Jones senior fitness norms (n=7,183, ages 60–94); under 60 is extrapolated";
+
+/* Metric improvement tips: lifestyle actions only, no dosages, never reads the user's own value */
+"metricTopic.recovery.improve.sleepRegularity" = "Keep bedtime and wake time steady. Regularity moves this score more than one long night does.";
+"metricTopic.recovery.improve.loadBalance" = "Follow a hard training day with an easy one instead of stacking intensity.";
+"metricTopic.recovery.improve.alcohol" = "Skip alcohol in the hours before bed — its effect on overnight HRV and resting heart rate is easy to see.";
+"metricTopic.recovery.improve.completeInputs" = "The score is only complete with all three inputs: missing sleep, HRV or resting heart rate lowers its confidence.";
+"metricTopic.sleep.improve.fixedWakeTime" = "Fix your wake time first, weekends included; bedtime tends to follow.";
+"metricTopic.sleep.improve.lightExposure" = "Get daylight soon after waking and dim the lights at night — the body clock runs on light.";
+"metricTopic.sleep.improve.caffeineCutoff" = "No caffeine after early afternoon. With a half-life near 5 hours, half of a midday coffee is still around at night.";
+"metricTopic.sleep.improve.alcohol" = "Alcohol shortens time to sleep but suppresses later REM, so the night as a whole gets worse.";
+"metricTopic.sleep.improve.coolDarkRoom" = "Cooler, darker, quieter bedroom; the drop in body temperature is part of falling asleep.";
+"metricTopic.hrv.improve.sleepFirst" = "Clear the sleep debt first. It is the most common reason this number drifts down.";
+"metricTopic.hrv.improve.aerobicBase" = "Regular easy-to-moderate aerobic training raises this more than any single intervention.";
+"metricTopic.hrv.improve.alcohol" = "No alcohol before bed. One evening of drinking often shows up directly in the next reading.";
+"metricTopic.hrv.improve.slowBreathing" = "A few minutes a day of slow breathing (around 6 breaths per minute) has a short-term effect on autonomic state.";
+"metricTopic.hrv.improve.sameConditions" = "To compare two days: same watch, same measurement window (usually during sleep). Do not mix them.";
+"metricTopic.restingHeartRate.improve.aerobicBase" = "Weeks to months of regular aerobic training usually bring resting heart rate down.";
+"metricTopic.restingHeartRate.improve.hydration" = "Stay hydrated. Low blood volume pushes heart rate up to compensate.";
+"metricTopic.restingHeartRate.improve.alcohol" = "Alcohol raises heart rate all night, and the morning reading with it.";
+"metricTopic.restingHeartRate.improve.recoveryDays" = "Several elevated days without illness usually mean training load or sleep debt. Take a recovery day.";
+"metricTopic.steps.improve.breakUpSitting" = "Stand up and walk two or three minutes every sitting hour; it adds up faster than one deliberate long walk.";
+"metricTopic.steps.improve.walkCommute" = "Walk part of your commute, or get off one stop early.";
+"metricTopic.steps.improve.carryPhone" = "Steps are counted by the device: phone in a bag and watch left at home means that walk never gets counted.";
+"metricTopic.comparability.improve.oneDevice" = "Track a given metric with one device over time. Two watches are not the same ruler.";
+"metricTopic.comparability.improve.sameWear" = "Wear it the same way: same wrist, same tightness. Optical sensors are sensitive to both.";
+"metricTopic.comparability.improve.sameWindow" = "Keep the measurement window fixed. HRV measured during sleep is not the same thing as a spot check by day.";
+
+/* Where today's reading sits against this person's own baseline — never a population range */
+"metricStanding.noReading" = "No reading for this metric today.";
+"metricStanding.needsMoreDays" = "%1$lld more days of same-method records before your own comparison can be shown.";
+"metricStanding.above" = "%1$lld%% above your own %2$lld-day median.";
+"metricStanding.near" = "Close to your own %1$lld-day median — ordinary day-to-day variation.";
+"metricStanding.below" = "%1$lld%% below your own %2$lld-day median.";
+"metricStanding.caption" = "Compared with your own recent records, not a population range. High or low is not good or bad on its own — read it with how you feel and the other metrics.";
+"ai.prompt.authorizedDataComplete" = "\n\nThat block is everything available for this turn. Do not ask the user to authorize anything, and do not offer to look once authorized. If they ask about a metric that is not in it, say plainly that Aster has no record of it and where it would come from (uric acid, blood lipids and the like come only from an imported lab report that has been allowed to be selectable).";
+"ai.capability.labIndex" = "Lab metric index (latest value for %1$@ metrics)";
+"metricKind.activeEnergy.title" = "Active Energy";
+"metric.observed.activeEnergy" = "%1$@ kcal";
+"demo.metric.activeEnergyValue" = "412 kcal";
+"demo.metric.activeEnergyDetail" = "Near your usual";
+"metricTopic.activeEnergy.title" = "Active Energy";
+"metricTopic.activeEnergy.unit" = "kcal";
+"metricTopic.activeEnergy.whatItIs" = "The energy you burn through movement, excluding the resting metabolism you burn anyway. An activity measure, not a recovery measure.";
+"metricTopic.activeEnergy.howMeasured" = "Devices **estimate** it from heart rate, motion and body parameters — it is not measured energy. Real measurement needs a metabolic chamber or doubly labelled water. Brands use different models; the same activity can differ by 30% between watches.";
+"metricTopic.activeEnergy.appPipeline" = "Cumulative active energy since local midnight; Apple via activeEnergyBurned, Google/Fitbit via active-energy-burned.";
+"metricTopic.activeEnergy.scoreRule" = "Not used in the recovery score. How much you moved and how recovered you are are two different things.";
+"metricTopic.activeEnergy.evidenceDetail" = "That activity is beneficial is well established, but there is no medical threshold for how many calories you should burn today. Device targets are typically fitted to body mass and your own history — product-defined, not guideline-based. Estimation error is roughly 10–20% with heart rate data, larger with motion alone.";
+"metricTopic.activeEnergy.influence.moreMovement" = "Walking, commuting, chores and training all raise it — not just deliberate workouts.";
+"metricTopic.activeEnergy.influence.higherBodyMass" = "A larger body burns more for the same movement, so absolute values are not comparable between people.";
+"metricTopic.activeEnergy.influence.estimationModel" = "Brands estimate differently; the number jumps the day you switch devices even though your activity did not change.";
+"metricTopic.activeEnergy.influence.notWorn" = "Time without the device counts as nothing, which reads as \"you did not move today\".";
+"metricTopic.activeEnergy.influence.sourceChange" = "After a source change the two days are not comparable and the trend restarts.";
+"metricTopic.activeEnergy.improve.dailyMovement" = "Spread movement across the day instead of one session.";
+"metricTopic.activeEnergy.improve.breakUpSitting" = "Get up for a few minutes each sitting hour.";
+"metricTopic.activeEnergy.improve.wearConsistently" = "Wear the same device consistently — switching sources makes days incomparable.";

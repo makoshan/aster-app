@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>星律</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<!-- 显式列出支持的语言。有 .lproj 目录时系统本来也推得出来，但 App Store
+	     的语言列表和「App 内切换语言」都读这一项；缺了它，用户在系统设置里
+	     看不到本 App 的语言子菜单。 -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+		<string>en</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>星律</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>Google Health OAuth callback</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>$(PULSE_DIARY_GOOGLE_HEALTH_CALLBACK_SCHEME)</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<!-- 加密只用到系统自带的 CryptoKit 与 HTTPS，属于操作系统内加密豁免，
+	     所以每次上传不必再回答出口合规问题。见 docs/app-store-submission.md。 -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>org.example.aster.google-health-refresh</string>
+	</array>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.healthcare-fitness</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>用于读取当天日程摘要，结合身体状态安排活动建议。</string>
+	<key>NSCameraUsageDescription</key>
+	<string>用于拍摄餐食照片并在设备端识别食物与估算份量。</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>仅在你主动记录运动时连接 Fitbit Air 或兼容心率设备，接收实时心率并保存在本机。</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>用于读取睡眠阶段、手腕温度、心率、心率变异性、静息心率、出生日期和步数，在设备端生成个人健康趋势并记录运动心率。</string>
+	<!-- App 目前所有 requestAuthorization 都是 toShare: []，不写入任何健康数据；
+	     但只要 target 带 com.apple.developer.healthkit entitlement，App Store
+	     上传校验就强制要求这条写入用途说明（否则 Validation failed）。 -->
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>当前版本不会向 Apple 健康写入任何数据；仅当你今后主动选择把运动记录同步回 Apple 健康时，才会用到写入权限。</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>仅在你主动开始户外运动时记录实时路线、距离和配速，轨迹默认加密保存在本机。</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>用于连接你局域网中的 Aster AI 模型服务，问题和获准数据不会因此发送到公网。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>仅在你点击麦克风时用于把语音转换成发给健康教练的问题。</string>
+	<key>NSMotionUsageDescription</key>
+	<string>仅在你主动记录运动时判断手机处于运动或静止状态，减少运动结束提醒的误判。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用于选择餐食或健康相关图片，并在设备端识别食物或文字。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>用于把你主动录制的语音转换成健康教练输入。</string>
+	<key>PULSE_DIARY_API_BASE_URL</key>
+	<string>$(PULSE_DIARY_API_BASE_URL)</string>
+	<key>PULSE_DIARY_APP_TOKEN</key>
+	<string>$(PULSE_DIARY_APP_TOKEN)</string>
+	<key>PULSE_DIARY_MEAL_VISION_URL</key>
+	<string>$(PULSE_DIARY_MEAL_VISION_URL)</string>
+	<key>PULSE_DIARY_GOOGLE_HEALTH_CLIENT_ID</key>
+	<string>$(PULSE_DIARY_GOOGLE_HEALTH_CLIENT_ID)</string>
+	<key>PULSE_DIARY_GOOGLE_HEALTH_CALLBACK_SCHEME</key>
+	<string>$(PULSE_DIARY_GOOGLE_HEALTH_CALLBACK_SCHEME)</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>MascotGreet</string>
+	</dict>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>healthkit</string>
+	</array>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<!-- 夜间臂带记录：锁屏后要继续收心率通知。只加这一项；
+		     完整的 CBCentralManager state restoration 没做，App 被系统
+		     终止后不会自动恢复会话——那一夜按已收到的部分汇总。 -->
+		<string>bluetooth-central</string>
+	</array>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>
