@@ -116,10 +116,10 @@ These checks do not prove real-iPhone permissions, Google consent, provider API 
 
 LuckRing integration verification on 2026-08-31:
 
-- 32 focused framing, command, decoder, synchronization, persistence, and deletion tests passed.
+- The focused LuckRing and localization run passed 48 tests covering framing, commands, decoding, sync progress, interaction state, persistence, deletion, and bilingual placeholders.
 - The complete unsigned iOS simulator target built successfully for arm64 and x86_64.
-- The complete AsterCore run executed 760 tests; 13 pre-existing Mini-Pi/AHDS issues remain outside this integration. The LuckRing and localization suites pass independently.
-- Hardware pairing and data accuracy remain pending against the maintainer's physical ring; use the acceptance checklist before calling a model supported.
+- The complete AsterCore run executed 765 tests; 13 pre-existing Mini-Pi/AHDS issues remain outside this integration. The LuckRing and localization suites pass independently.
+- Mako confirmed that a physical ring connects and returns data. Field-by-field accuracy, disconnect recovery, and a complete 24-hour recording still require the acceptance checklist before calling a model fully supported.
 
 ## Before publishing publicly
 

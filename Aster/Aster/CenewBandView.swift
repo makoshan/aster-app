@@ -9,6 +9,36 @@ struct CenewBandDetailView: View {
         List {
             Section {
                 LabeledContent(L("settings.cenew.status"), value: service.connectionState.label)
+                if let progress = service.historyProgress,
+                   let current = progress.currentItemNumber {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(
+                            L(
+                                "settings.cenew.syncProgress",
+                                Int64(current),
+                                Int64(progress.totalCount),
+                                historyName(progress.currentDataType)
+                            )
+                        )
+                        .font(.subheadline)
+                        ProgressView(value: progress.fractionCompleted)
+                    }
+                }
+                switch service.measurementState {
+                case let .measuring(kind):
+                    HStack(spacing: 10) {
+                        ProgressView()
+                        Text(measurementName(kind))
+                    }
+                case let .timedOut(kind):
+                    Label(
+                        L("settings.cenew.measurementTimedOut", measurementMetricName(kind)),
+                        systemImage: "exclamationmark.circle"
+                    )
+                    .foregroundStyle(.orange)
+                case .idle:
+                    EmptyView()
+                }
                 if let syncedAt = store.state.cenewBand.lastSyncedAt {
                     LabeledContent(
                         L("settings.cenew.lastSync"),
@@ -20,8 +50,15 @@ struct CenewBandDetailView: View {
             }
 
             Section(L("settings.cenew.devices")) {
-                if service.devices.isEmpty {
-                    Text(L("settings.cenew.noDevices"))
+                if let connectedName = service.connectedDeviceName {
+                    Label(connectedName, systemImage: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                } else if service.devices.isEmpty {
+                    Text(
+                        service.interactionState.canStopScan
+                            ? L("settings.cenew.searching")
+                            : L("settings.cenew.readyToScan")
+                    )
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(service.devices) { device in
@@ -39,14 +76,32 @@ struct CenewBandDetailView: View {
                                 Image(systemName: "link")
                             }
                         }
+                        .disabled(!service.interactionState.canStopScan)
                     }
                 }
 
-                Button(L("settings.cenew.scan")) {
-                    service.startScanning()
+                if service.interactionState.canReconnect {
+                    Button {
+                        service.reconnectLastDevice()
+                    } label: {
+                        Label(L("settings.cenew.reconnect"), systemImage: "arrow.clockwise")
+                    }
                 }
-                Button(L("settings.cenew.stopScan")) {
-                    service.stopScanning()
+
+                if service.interactionState.canStopScan {
+                    Button(L("settings.cenew.stopScan")) {
+                        service.stopScanning()
+                    }
+                } else if service.interactionState.canScan {
+                    Button(L("settings.cenew.scan")) {
+                        service.startScanning()
+                    }
+                }
+
+                if service.interactionState.canDisconnect {
+                    Button(L("settings.cenew.disconnect"), role: .destructive) {
+                        service.disconnect()
+                    }
                 }
             }
 
@@ -55,19 +110,21 @@ struct CenewBandDetailView: View {
                     if let battery = store.state.cenewBand.batteryPercent {
                         LabeledContent(
                             L("settings.cenew.battery"),
-                            value: "\(battery)%"
+                            value: batteryValue(battery)
                         )
                     }
                     if let heartRate = store.state.cenewBand.latestHeartRate {
-                        LabeledContent(
-                            L("settings.cenew.heartRate"),
-                            value: "\(Int(heartRate.beatsPerMinute.rounded())) bpm"
+                        reading(
+                            title: L("settings.cenew.heartRate"),
+                            value: "\(Int(heartRate.beatsPerMinute.rounded())) bpm",
+                            observedAt: heartRate.observedAt
                         )
                     }
                     if let oxygen = store.state.cenewBand.latestBloodOxygen {
-                        LabeledContent(
-                            L("settings.cenew.oxygen"),
-                            value: "\(oxygen.percent)%"
+                        reading(
+                            title: L("settings.cenew.oxygen"),
+                            value: "\(oxygen.percent)%",
+                            observedAt: oxygen.observedAt
                         )
                     }
                     if let firmware = store.state.cenewBand.firmwareVersion {
@@ -78,23 +135,45 @@ struct CenewBandDetailView: View {
 
             Section(L("settings.cenew.actions")) {
                 Button(L("settings.cenew.sync")) { service.syncHistory() }
-                Button(L("settings.cenew.measureHeart")) {
-                    service.startHeartRateMeasurement()
+                    .disabled(!service.interactionState.canSync)
+
+                if service.interactionState.canStopMeasurement {
+                    Button(L("settings.cenew.stopMeasurement"), role: .destructive) {
+                        service.stopMeasurement()
+                    }
+                } else {
+                    Button(L("settings.cenew.measureHeart")) {
+                        service.startHeartRateMeasurement()
+                    }
+                    .disabled(!service.interactionState.canMeasure)
+                    Button(L("settings.cenew.measureOxygen")) {
+                        service.startBloodOxygenMeasurement()
+                    }
+                    .disabled(!service.interactionState.canMeasure)
                 }
-                Button(L("settings.cenew.measureOxygen")) {
-                    service.startBloodOxygenMeasurement()
-                }
+
                 Button(L("settings.cenew.refreshBattery")) {
                     service.requestBattery()
                 }
+                .disabled(!service.interactionState.canRefreshBattery)
             }
 
-            Section {
-                Button(L("settings.cenew.forget"), role: .destructive) {
-                    showsForgetConfirmation = true
+            Section(L("settings.cenew.display")) {
+                Label(
+                    L("settings.cenew.displayUnavailable"),
+                    systemImage: "rectangle.slash"
+                )
+                .foregroundStyle(.secondary)
+            }
+
+            if service.hasRememberedDevice || store.state.cenewBand != .empty {
+                Section {
+                    Button(L("settings.cenew.forget"), role: .destructive) {
+                        showsForgetConfirmation = true
+                    }
+                } footer: {
+                    Text(L("settings.cenew.measurementNote"))
                 }
-            } footer: {
-                Text(L("settings.cenew.measurementNote"))
             }
         }
         .navigationTitle(L("settings.cenew.title"))
@@ -109,6 +188,52 @@ struct CenewBandDetailView: View {
             }
         } message: {
             Text(L("settings.cenew.forgetMessage"))
+        }
+        .onDisappear {
+            service.stopScanning()
+        }
+    }
+
+    private func historyName(_ dataType: UInt8?) -> String {
+        switch dataType {
+        case CenewDataType.historicalActivity: L("settings.cenew.history.activity")
+        case CenewDataType.sleep: L("settings.cenew.history.sleep")
+        case CenewDataType.historicalHeartRate: L("settings.cenew.history.heart")
+        case CenewDataType.historicalBloodOxygen: L("settings.cenew.history.oxygen")
+        default: L("settings.cenew.history.unknown")
+        }
+    }
+
+    private func measurementName(_ kind: CenewMeasurementKind) -> String {
+        switch kind {
+        case .heartRate: L("settings.cenew.measuringHeart")
+        case .bloodOxygen: L("settings.cenew.measuringOxygen")
+        }
+    }
+
+    private func measurementMetricName(_ kind: CenewMeasurementKind) -> String {
+        switch kind {
+        case .heartRate: L("settings.cenew.heartRate")
+        case .bloodOxygen: L("settings.cenew.oxygen")
+        }
+    }
+
+    private func batteryValue(_ percent: Int) -> String {
+        guard store.state.cenewBand.isCharging == true else { return "\(percent)%" }
+        return L("settings.cenew.batteryCharging", Int64(percent))
+    }
+
+    @ViewBuilder
+    private func reading(title: String, value: String, observedAt: Date) -> some View {
+        LabeledContent {
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(value)
+                Text(observedAt.formatted(date: .abbreviated, time: .shortened))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        } label: {
+            Text(title)
         }
     }
 }

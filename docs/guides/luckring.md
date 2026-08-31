@@ -1,6 +1,6 @@
 # Use a LuckRing with Aster
 
-Status: protocol and simulator verified on 2026-08-31; physical-ring acceptance is still required.
+Status: protocol and simulator verification completed on 2026-08-31. Mako confirmed a real ring connected and returned data that day. Field-by-field accuracy, disconnect recovery, and a complete 24-hour recording still require the checklist below.
 
 ## What this integration is
 
@@ -24,11 +24,11 @@ A product name alone is not proof of compatibility. The real device must expose 
 6. Wait for the status to move from Connecting to Syncing and then Connected.
 7. Confirm that battery or firmware appears. Use **Sync history** to repeat the four-stream history pass.
 
-Aster requests activity, sleep, heart-rate, and blood-oxygen history in sequence. A silent or unsupported stream times out and the remaining streams continue, instead of leaving the whole sync stuck.
+Aster remembers the UUID of the last successfully connected device. **Reconnect last ring** is still a user-initiated action and does not start background scanning. The screen shows the current item and data type while Aster requests activity, sleep, heart-rate, and blood-oxygen history in sequence. A silent or unsupported stream times out and the remaining streams continue, instead of leaving the whole sync stuck.
 
 ## Measurements and data meaning
 
-- **Measure heart rate** and **Measure blood oxygen** start spot measurements on the ring. The current screen intentionally has no Aster-generated health estimate.
+- **Measure heart rate** and **Measure blood oxygen** start spot measurements on the ring. The screen shows that measurement is active and offers Stop. If no completion signal arrives within 60 seconds, Aster sends Stop, reports a timeout, and allows a retry. The screen intentionally has no Aster-generated health estimate.
 - Aster accepts only firmware-returned values in conservative ranges. Invalid and zero filler values are discarded.
 - Activity imports steps and distance. Calorie values are not imported until their unit is confirmed on hardware.
 - Sleep imports core and deep intervals. This protocol has no REM stage, so Aster leaves REM absent instead of inventing a value or recording zero.
@@ -39,9 +39,15 @@ Aster requests activity, sleep, heart-rate, and blood-oxygen history in sequence
 
 During setup, Aster sends age, sex, height, weight, time, language, and step goal directly to the ring so its firmware can calculate its own values. That Bluetooth exchange is local and does not contact the Internet.
 
-Aster persists normalized results in its existing encrypted local state. It does not persist raw BLE packets, scan advertisements, or device traffic logs. The only unencrypted preference is a per-device UUID flag recording that the first-pair handshake completed; it contains no health value or account credential.
+Aster persists normalized results in its existing encrypted local state. It does not persist raw BLE packets, scan advertisements, or device traffic logs. Its only unencrypted preferences are the device UUID and its first-pair-completed flag, used for a user-initiated reconnect and to avoid repeating pairing. They contain no advertised device name, health value, or account credential.
 
 Tap **Forget ring and delete data** to send an unbind request, disconnect, remove the first-pair flag, and delete locally stored LuckRing facts. Existing explicit Aster export or sync actions have their own data boundary; enabling one should be treated as a separate user decision.
+
+## Ring display and watch faces
+
+Aster currently **cannot change text, images, layout, or watch faces on this ring's display**. The public PulseLoop LuckRing driver notes that the vendor's complete opcode table contains watch-face-related capabilities, but it does not publish their opcodes, file format, packet transfer, validation, or compatibility with this model. The verified F618 commands currently cover time, language, goals, pairing, health data, and measurement control.
+
+Aster therefore does not guess or send display commands. A safe implementation requires either a vendor SDK that explicitly supports the exact model and firmware with a documented watch-face API, or authorized and repeatable evidence for the transfer protocol and file format. Setting the ring's clock is not evidence that arbitrary screen content can be customized.
 
 ## Troubleshooting
 
@@ -60,10 +66,12 @@ Record the ring model, firmware version, iPhone model, iOS version, and observat
 - [ ] Scanning finds only a device that advertises F618.
 - [ ] First connection reaches Connected without the vendor app running.
 - [ ] Disconnect and reconnect work without repeating first-pair setup.
+- [ ] Reconnect last ring selects the same device and does not connect to another nearby F618 device.
 - [ ] Battery percentage and charging state agree with an observable device state.
 - [ ] Firmware version is stable across reconnects.
 - [ ] A spot heart-rate measurement completes and produces a plausible firmware value.
 - [ ] A spot oxygen measurement completes and produces a plausible firmware value.
+- [ ] Cancelling or timing out a measurement still allows the next measurement to start.
 - [ ] History sync completes when all four streams have records.
 - [ ] History sync also completes when one stream is empty.
 - [ ] Repeating history sync does not duplicate records.

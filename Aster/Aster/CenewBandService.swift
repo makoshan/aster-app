@@ -38,6 +38,25 @@ final class CenewBandService: NSObject, ObservableObject {
     @Published private(set) var connectionState: ConnectionState = .idle {
         didSet { onStatusChange?(connectionState) }
     }
+    @Published private(set) var measurementState: CenewBandMeasurementState = .idle
+    @Published private(set) var historyProgress: CenewBandHistoryProgress?
+    @Published private(set) var hasRememberedDevice = false
+
+    var interactionState: CenewBandInteractionState {
+        CenewBandInteractionState(
+            phase: connectionState.phase,
+            measurement: measurementState,
+            historyProgress: historyProgress,
+            hasRememberedDevice: hasRememberedDevice
+        )
+    }
+
+    var connectedDeviceName: String? {
+        switch connectionState {
+        case let .connected(name), let .syncing(name): name
+        default: nil
+        }
+    }
 
     var onEvents: (([CenewBandEvent], Date) -> Void)?
     var onStatusChange: ((ConnectionState) -> Void)?
@@ -60,10 +79,15 @@ final class CenewBandService: NSObject, ObservableObject {
     private var commandEncoder = CenewBandCommandEncoder()
     private var historySync = CenewBandHistorySync(initialSequence: 64)
     private var historyTask: Task<Void, Never>?
+    private var measurementTask: Task<Void, Never>?
     private var wantsScanning = false
+    private var pendingReconnectID: UUID?
+
+    private static let lastDeviceKey = "cenew.f618.lastPeripheralID"
 
     override init() {
         super.init()
+        hasRememberedDevice = rememberedDeviceID != nil
     }
 
     func startScanning() {
@@ -76,6 +100,7 @@ final class CenewBandService: NSObject, ObservableObject {
 
     func stopScanning() {
         wantsScanning = false
+        pendingReconnectID = nil
         centralManager?.stopScan()
         if connectedPeripheral == nil {
             connectionState = .idle
@@ -86,6 +111,18 @@ final class CenewBandService: NSObject, ObservableObject {
         guard let centralManager,
               let peripheral = discoveredPeripherals[deviceID]
         else { return }
+        pendingReconnectID = nil
+        connect(peripheral, using: centralManager)
+    }
+
+    func reconnectLastDevice() {
+        guard let identifier = rememberedDeviceID else { return }
+        pendingReconnectID = identifier
+        startScanning()
+        pendingReconnectID = identifier
+    }
+
+    private func connect(_ peripheral: CBPeripheral, using centralManager: CBCentralManager) {
         wantsScanning = false
         centralManager.stopScan()
         connectedPeripheral = peripheral
@@ -98,49 +135,58 @@ final class CenewBandService: NSObject, ObservableObject {
     }
 
     func syncHistory() {
-        guard connectedPeripheral != nil else { return }
+        guard connectedPeripheral != nil, interactionState.canSync else { return }
         historySync = CenewBandHistorySync(initialSequence: 64)
         handle(historySync.start())
         scheduleHistoryPolling()
     }
 
     func requestBattery() {
+        guard interactionState.canRefreshBattery else { return }
         send(commandEncoder.request(CenewDataType.battery))
     }
 
     func startHeartRateMeasurement() {
-        send(commandEncoder.liveHeartRate(on: true))
+        startMeasurement(.heartRate)
     }
 
     func stopHeartRateMeasurement() {
-        send(commandEncoder.liveHeartRate(on: false))
+        stopMeasurement(.heartRate)
     }
 
     func startBloodOxygenMeasurement() {
-        send(commandEncoder.liveBloodOxygen(on: true))
+        startMeasurement(.bloodOxygen)
     }
 
     func stopBloodOxygenMeasurement() {
-        send(commandEncoder.liveBloodOxygen(on: false))
+        stopMeasurement(.bloodOxygen)
+    }
+
+    func stopMeasurement() {
+        guard case let .measuring(kind) = measurementState else { return }
+        stopMeasurement(kind)
     }
 
     func forget() {
+        let identifier = connectedPeripheral?.identifier ?? rememberedDeviceID
         if connectedPeripheral != nil {
             send(commandEncoder.unbind())
             drainWrites()
         }
-        if let identifier = connectedPeripheral?.identifier {
+        if let identifier {
             UserDefaults.standard.removeObject(forKey: pairKey(identifier))
         }
+        UserDefaults.standard.removeObject(forKey: Self.lastDeviceKey)
+        hasRememberedDevice = false
+        pendingReconnectID = nil
         disconnect()
         onForget?()
     }
 
     func disconnect() {
         wantsScanning = false
-        historyTask?.cancel()
-        historyTask = nil
-        historySync.cancel()
+        stopActiveMeasurementIfNeeded()
+        resetTransientOperations()
         writeQueue.removeAll()
         centralManager?.stopScan()
         if let connectedPeripheral {
@@ -171,6 +217,55 @@ final class CenewBandService: NSObject, ObservableObject {
         @unknown default:
             connectionState = .bluetoothUnavailable
         }
+    }
+
+    private func startMeasurement(_ kind: CenewMeasurementKind) {
+        guard interactionState.canMeasure else { return }
+        measurementTask?.cancel()
+        measurementState = .measuring(kind)
+        send(measurementCommand(kind, on: true))
+        measurementTask = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(60))
+            guard let self, !Task.isCancelled,
+                  self.measurementState == .measuring(kind)
+            else { return }
+            self.send(self.measurementCommand(kind, on: false))
+            self.measurementState = .timedOut(kind)
+            self.measurementTask = nil
+        }
+    }
+
+    private func stopMeasurement(_ kind: CenewMeasurementKind) {
+        guard measurementState == .measuring(kind) else { return }
+        measurementTask?.cancel()
+        measurementTask = nil
+        send(measurementCommand(kind, on: false))
+        measurementState = .idle
+    }
+
+    private func measurementCommand(
+        _ kind: CenewMeasurementKind,
+        on: Bool
+    ) -> CenewEnvelope {
+        switch kind {
+        case .heartRate: commandEncoder.liveHeartRate(on: on)
+        case .bloodOxygen: commandEncoder.liveBloodOxygen(on: on)
+        }
+    }
+
+    private func stopActiveMeasurementIfNeeded() {
+        guard case let .measuring(kind) = measurementState else { return }
+        send(measurementCommand(kind, on: false))
+    }
+
+    private func resetTransientOperations() {
+        historyTask?.cancel()
+        historyTask = nil
+        historySync.cancel()
+        historyProgress = nil
+        measurementTask?.cancel()
+        measurementTask = nil
+        measurementState = .idle
     }
 
     private func displayName(
@@ -238,11 +333,17 @@ final class CenewBandService: NSObject, ObservableObject {
         case .none:
             break
         case let .request(frame):
+            historyProgress = CenewBandHistoryProgress(
+                completedCount: historySync.completedItemCount,
+                totalCount: historySync.totalItemCount,
+                currentDataType: historySync.currentType
+            )
             connectionState = .syncing(
                 displayName(for: connectedPeripheral, advertised: nil)
             )
             send(frame)
         case .completed:
+            historyProgress = nil
             connectionState = .connected(
                 displayName(for: connectedPeripheral, advertised: nil)
             )
@@ -263,6 +364,12 @@ final class CenewBandService: NSObject, ObservableObject {
 
     private func pairKey(_ identifier: UUID) -> String {
         "cenew.f618.paired.\(identifier.uuidString)"
+    }
+
+    private var rememberedDeviceID: UUID? {
+        guard let value = UserDefaults.standard.string(forKey: Self.lastDeviceKey)
+        else { return nil }
+        return UUID(uuidString: value)
     }
 
     private func clearConnection() {
@@ -301,6 +408,10 @@ extension CenewBandService: @preconcurrency CBCentralManagerDelegate {
             devices.append(device)
         }
         devices.sort { $0.rssi > $1.rssi }
+        if pendingReconnectID == device.id {
+            pendingReconnectID = nil
+            connect(peripheral, using: central)
+        }
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
@@ -314,6 +425,7 @@ extension CenewBandService: @preconcurrency CBCentralManagerDelegate {
         didFailToConnect peripheral: CBPeripheral,
         error: (any Error)?
     ) {
+        resetTransientOperations()
         clearConnection()
         connectionState = .failed(L("svc.cenew.connectFailed"))
     }
@@ -323,6 +435,7 @@ extension CenewBandService: @preconcurrency CBCentralManagerDelegate {
         didDisconnectPeripheral peripheral: CBPeripheral,
         error: (any Error)?
     ) {
+        resetTransientOperations()
         clearConnection()
         connectionState = .idle
     }
@@ -369,6 +482,11 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
             connectionState = .failed(L("svc.ble.subscribeFailed"))
             return
         }
+        UserDefaults.standard.set(
+            peripheral.identifier.uuidString,
+            forKey: Self.lastDeviceKey
+        )
+        hasRememberedDevice = true
         connectionState = .connected(displayName(for: peripheral, advertised: nil))
         startProtocol()
     }
@@ -393,8 +511,18 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
                     )
                 )
             }
-            historySync.noteReceived(dataType: envelope.dataType)
+            if envelope.command != .ack {
+                historySync.noteReceived(dataType: envelope.dataType)
+            }
             let events = recordDecoder.decode(envelope)
+            for event in events {
+                guard case let .measurementFinished(kind, _) = event,
+                      measurementState == .measuring(kind)
+                else { continue }
+                measurementTask?.cancel()
+                measurementTask = nil
+                measurementState = .idle
+            }
             if !events.isEmpty {
                 onEvents?(events, Date())
             }
@@ -420,3 +548,16 @@ private extension CenewBandService {
     }
 }
 
+private extension CenewBandService.ConnectionState {
+    var phase: CenewBandSessionPhase {
+        switch self {
+        case .idle: .idle
+        case .bluetoothUnavailable: .bluetoothUnavailable
+        case .scanning: .scanning
+        case .connecting: .connecting
+        case .connected: .connected
+        case .syncing: .syncing
+        case .failed: .failed
+        }
+    }
+}

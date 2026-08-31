@@ -83,6 +83,8 @@ struct CenewBandHistorySyncTests {
     @Test("data settle advances one type at a time")
     func advancesAfterSettle() {
         var sync = CenewBandHistorySync(settleSeconds: 1.5, stallSeconds: 6)
+        #expect(sync.totalItemCount == 4)
+        #expect(sync.completedItemCount == 0)
         #expect(
             sync.start(now: start) == .request(
                 CenewEnvelope(
@@ -93,6 +95,8 @@ struct CenewBandHistorySyncTests {
             )
         )
         #expect(sync.currentType == CenewDataType.historicalActivity)
+        #expect(sync.currentItemNumber == 1)
+        #expect(sync.completedItemCount == 0)
 
         sync.noteReceived(
             dataType: CenewDataType.historicalActivity,
@@ -105,6 +109,8 @@ struct CenewBandHistorySyncTests {
         }
         #expect(frame.dataType == CenewDataType.sleep)
         #expect(frame.sequence == 1)
+        #expect(sync.currentItemNumber == 2)
+        #expect(sync.completedItemCount == 1)
     }
 
     @Test("a silent or unsupported stream is skipped after the stall deadline")
@@ -118,6 +124,8 @@ struct CenewBandHistorySyncTests {
         #expect(sync.poll(now: start.addingTimeInterval(5.9)) == .none)
         #expect(sync.poll(now: start.addingTimeInterval(6)) == .completed)
         #expect(sync.isRunning == false)
+        #expect(sync.completedItemCount == 1)
+        #expect(sync.currentItemNumber == nil)
     }
 
     @Test("reentrant start is ignored and cancel clears the pass")

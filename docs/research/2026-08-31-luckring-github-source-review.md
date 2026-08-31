@@ -15,6 +15,21 @@ PulseLoop's public pull request 90 reports physical TK18 validation for pairing,
 battery, spot measurements, and history. That evidence improves feasibility but
 does not replace validation against Mako's own ring and Aster build.
 
+## Screen and watch-face capability check
+
+The pinned `LuckRingProtocol.swift` names only the opcodes its driver uses and
+comments that the omitted vendor table includes watch faces, alarms, contacts,
+and OTA. Neither that file nor `LuckRingEncoder.swift` exposes a watch-face
+opcode, image/text payload, asset format, upload sequence, checksum, capacity,
+or model compatibility rule. GitHub searches for F618/LuckRing display support
+did not find another implementation with those missing details on the review
+date.
+
+This is evidence that such a vendor capability may exist somewhere in the
+larger SDK family, not evidence that Mako's exact ring can accept arbitrary
+content. Aster keeps screen customization unsupported until a vendor SDK
+contract or authorized reproducible wire evidence closes that gap.
+
 ## Android cross-check
 
 [foureight84/PulseLoopAndroid](https://github.com/foureight84/PulseLoopAndroid)
@@ -28,4 +43,3 @@ cross-check, not an additional source of truth.
 - No vendor account, cloud endpoint, analytics SDK, advertising SDK, or API key.
 - No copied PulseLoop screens, branding, product images, or storage schema.
 - No claim that simulator tests prove real-device behavior.
-

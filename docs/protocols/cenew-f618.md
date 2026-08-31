@@ -1,7 +1,8 @@
 # Cenew F618 / LuckRing protocol
 
-Status: implemented from public source, pending final validation with Mako's
-physical ring. Last reviewed: 2026-08-31.
+Status: implemented from public source. Mako confirmed that Aster connected to
+the physical ring and received data on 2026-08-31; field-by-field and long-run
+validation remain open. Last reviewed: 2026-08-31.
 
 ## Source and scope
 
@@ -61,8 +62,13 @@ status 1 at byte 10. `ack` and `send-no-ack` frames are never acknowledged.
 | 7 / 8 | live / historical heart rate | bpm samples |
 | 9 | device settings sync | handshake status |
 | 20 / 40 | live / historical oxygen | SpO2 samples |
+| 24 | live heart-rate control | start/stop a spot measurement |
+| 102 / 103 / 104 | user profile / language / time | startup settings |
+| 109 / 111 | real-time data switch / goals | startup settings |
 | 110 | MixInfo | connection startup bundle |
 | 120 | pairing finished | handshake status |
+| 124 / 128 | call alarm / automatic monitoring | startup settings |
+| 159 | unbind | explicit Forget action |
 
 Heart-rate and oxygen history payloads start with `[total u16][itemCount u8]`
 and then use five-byte records `[unixTime u32][value u8]`. Activity records are
@@ -79,6 +85,20 @@ provide REM, so Aster leaves REM absent.
 All record timestamps are Unix seconds in UTC. Aster does not apply a guessed
 timezone offset.
 
+## Display capability boundary
+
+The selected public LuckRing driver says that the vendor's larger opcode table
+contains watch-face-related entries, but deliberately does not name or
+implement them. It provides no watch-face opcode, asset format, transfer
+sequence, integrity check, capacity limit, or model/firmware compatibility
+evidence. Aster therefore cannot currently change arbitrary screen text,
+images, layout, or watch faces.
+
+The time and language values above only configure existing firmware screens.
+They are not a general-purpose display channel. No display command will be
+added from a guessed opcode; it requires a model-specific vendor SDK contract
+or authorized, repeatable protocol evidence and physical-device validation.
+
 ## Privacy and validation boundary
 
 - Test fixtures are synthetic and contain no captured user packets.
@@ -87,7 +107,7 @@ timezone offset.
   an existing, explicit export or sync feature.
 - Range checks reject impossible values instead of converting them into health
   facts.
-- Simulator tests prove byte handling, not hardware compatibility. Pairing,
-  reconnect, complete history transfer, and units still require the physical
-  ring acceptance checklist in the implementation plan.
-
+- Simulator tests prove byte handling, not hardware compatibility. A physical
+  connection and data return have been observed, while reconnect, complete
+  history transfer, field accuracy, units, and long-run behavior still require
+  the physical-ring acceptance checklist in the implementation plan.

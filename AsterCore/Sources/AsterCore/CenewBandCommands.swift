@@ -257,6 +257,104 @@ public enum CenewHistorySyncStep: Equatable, Sendable {
     case completed
 }
 
+public enum CenewBandSessionPhase: Equatable, Sendable {
+    case idle
+    case bluetoothUnavailable
+    case scanning
+    case connecting
+    case connected
+    case syncing
+    case failed
+}
+
+public enum CenewBandMeasurementState: Equatable, Sendable {
+    case idle
+    case measuring(CenewMeasurementKind)
+    case timedOut(CenewMeasurementKind)
+
+    public var isActive: Bool {
+        if case .measuring = self { return true }
+        return false
+    }
+}
+
+public struct CenewBandHistoryProgress: Equatable, Sendable {
+    public let completedCount: Int
+    public let totalCount: Int
+    public let currentDataType: UInt8?
+
+    public init(
+        completedCount: Int,
+        totalCount: Int,
+        currentDataType: UInt8?
+    ) {
+        self.completedCount = max(0, completedCount)
+        self.totalCount = max(0, totalCount)
+        self.currentDataType = currentDataType
+    }
+
+    public var currentItemNumber: Int? {
+        guard currentDataType != nil, totalCount > 0 else { return nil }
+        return min(completedCount + 1, totalCount)
+    }
+
+    public var fractionCompleted: Double {
+        guard totalCount > 0 else { return 0 }
+        return min(1, Double(completedCount) / Double(totalCount))
+    }
+}
+
+public struct CenewBandInteractionState: Equatable, Sendable {
+    public let phase: CenewBandSessionPhase
+    public let measurement: CenewBandMeasurementState
+    public let historyProgress: CenewBandHistoryProgress?
+    public let hasRememberedDevice: Bool
+
+    public init(
+        phase: CenewBandSessionPhase,
+        measurement: CenewBandMeasurementState = .idle,
+        historyProgress: CenewBandHistoryProgress? = nil,
+        hasRememberedDevice: Bool = false
+    ) {
+        self.phase = phase
+        self.measurement = measurement
+        self.historyProgress = historyProgress
+        self.hasRememberedDevice = hasRememberedDevice
+    }
+
+    public var canScan: Bool {
+        phase == .idle || phase == .failed
+    }
+
+    public var canReconnect: Bool {
+        canScan && hasRememberedDevice
+    }
+
+    public var canStopScan: Bool {
+        phase == .scanning
+    }
+
+    public var canDisconnect: Bool {
+        phase == .connecting || phase == .connected || phase == .syncing
+    }
+
+    public var canSync: Bool {
+        phase == .connected && !measurement.isActive
+    }
+
+    public var canMeasure: Bool {
+        phase == .connected && !measurement.isActive
+    }
+
+    public var canRefreshBattery: Bool {
+        phase == .connected && !measurement.isActive
+    }
+
+    public var canStopMeasurement: Bool {
+        phase == .connected && measurement.isActive
+    }
+}
+
 /// Deterministic history sequencer. The protocol has no cursor or terminal
 /// packet, so a matching frame switches the current item to a short settle
 /// deadline; silence uses the longer stall deadline.
@@ -269,6 +367,12 @@ public struct CenewBandHistorySync: Sendable {
     ]
 
     public private(set) var currentType: UInt8?
+    public private(set) var completedItemCount = 0
+    public var totalItemCount: Int { catalogItems.count }
+    public var currentItemNumber: Int? {
+        guard currentType != nil else { return nil }
+        return min(completedItemCount + 1, totalItemCount)
+    }
     public var isRunning: Bool { currentType != nil }
 
     private let catalogItems: [UInt8]
@@ -293,6 +397,7 @@ public struct CenewBandHistorySync: Sendable {
     public mutating func start(now: Date = Date()) -> CenewHistorySyncStep {
         guard !isRunning else { return .none }
         queue = catalogItems
+        completedItemCount = 0
         return advance(now: now)
     }
 
@@ -310,9 +415,13 @@ public struct CenewBandHistorySync: Sendable {
         queue.removeAll()
         currentType = nil
         deadline = nil
+        completedItemCount = 0
     }
 
     private mutating func advance(now: Date) -> CenewHistorySyncStep {
+        if currentType != nil {
+            completedItemCount += 1
+        }
         guard !queue.isEmpty else {
             currentType = nil
             deadline = nil
