@@ -672,6 +672,9 @@ public struct AsterState: Codable, Equatable, Sendable {
     /// 当天心率采样序列，按时间升序。详情页的全天曲线和「最低–最高」
     /// 都读这一条，所以两处永远说的是同一份数据。
     public internal(set) var heartRateSeries: [HeartRateSample] = []
+    /// LuckRing/Cenew F618 的本机事实副本。跟随 AsterState 进入已有的加密
+    /// 文件存储；不包含 BLE 原始包、设备账号或厂商云标识。
+    public internal(set) var cenewBand: CenewBandSnapshot = .empty
     public var currentMeal: MealDraft
     public private(set) var timeline: [TimelineEvent]
     public private(set) var insightFeedback: InsightFeedback
@@ -731,6 +734,7 @@ public struct AsterState: Codable, Equatable, Sendable {
         googleHealthMetrics: [GoogleHealthMetricSummary] = [],
         googleHealthCoverage: GoogleHealthCoverage = .empty,
         sedentaryPeriods: [SedentaryPeriod] = [],
+        cenewBand: CenewBandSnapshot = .empty,
         currentMeal: MealDraft,
         timeline: [TimelineEvent],
         insightFeedback: InsightFeedback = .pending,
@@ -764,6 +768,7 @@ public struct AsterState: Codable, Equatable, Sendable {
         self.googleHealthMetrics = googleHealthMetrics
         self.googleHealthCoverage = googleHealthCoverage
         self.sedentaryPeriods = sedentaryPeriods.sorted { $0.startedAt < $1.startedAt }
+        self.cenewBand = cenewBand
         self.currentMeal = currentMeal
         self.timeline = timeline.sorted { $0.timestamp < $1.timestamp }
         self.insightFeedback = insightFeedback
@@ -1225,6 +1230,7 @@ public struct AsterState: Codable, Equatable, Sendable {
         case googleHealthSyncedAt
         case sedentaryPeriods
         case heartRateSeries
+        case cenewBand
         case currentMeal
         case timeline
         case insightFeedback
@@ -1344,6 +1350,10 @@ public struct AsterState: Codable, Equatable, Sendable {
             [HeartRateSample].self,
             forKey: .heartRateSeries
         )?.sorted { $0.observedAt < $1.observedAt } ?? []
+        cenewBand = try container.decodeIfPresent(
+            CenewBandSnapshot.self,
+            forKey: .cenewBand
+        ) ?? .empty
         currentMeal = try container.decode(MealDraft.self, forKey: .currentMeal)
         timeline = try container.decode([TimelineEvent].self, forKey: .timeline)
             .sorted { $0.timestamp < $1.timestamp }

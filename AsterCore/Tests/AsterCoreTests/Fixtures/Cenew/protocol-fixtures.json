@@ -1,0 +1,9 @@
+{
+  "source": "synthetic",
+  "capturedUserData": false,
+  "frames": {
+    "requestDeviceInfo": "0001000003020000000000000000000000000000",
+    "ackHeartHistory": "0001000504080000010001000000000000000000",
+    "battery85Charging": "0001000901030000020055010000000000000000"
+  }
+}

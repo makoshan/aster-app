@@ -23,7 +23,11 @@ let package = Package(
         ),
         .testTarget(
             name: "AsterCoreTests",
-            dependencies: ["AsterCore"]
+            dependencies: ["AsterCore"],
+            // Tests load reviewed fixtures by #filePath so Bundle.module keeps
+            // resolving AsterCore's localization bundle rather than a second
+            // test-resource bundle.
+            exclude: ["Fixtures"]
         ),
     ]
 )
