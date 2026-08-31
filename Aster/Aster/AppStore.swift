@@ -68,6 +68,7 @@ final class AppStore: ObservableObject {
     @Published var mealSavedMessage: String?
     @Published var healthConnection: ConnectionState = .notRequested
     @Published var googleHealthConnection: ConnectionState = .notRequested
+    @Published var cenewBandConnection: ConnectionState = .notRequested
 
     /// 用户在 App 里断开过 Apple 健康。系统授权仍然握在 iOS 手上，
     /// 但这一位一旦为真，我们就不再读、也不再把读到的写下来。
@@ -196,6 +197,42 @@ final class AppStore: ObservableObject {
     // 删除全部数据时会换一把新密钥，所以不是 let。
     private var stateStore: AsterStateFileStore
     private let rawEnvelopeStore = AppEnvironment.rawEnvelopeStore
+
+    /// 惰性创建：打开个人页不会触发蓝牙权限；只有进入 LuckRing 页面并点击
+    /// 扫描后，服务才创建 CBCentralManager。解码后的事实直接合进已有的
+    /// AsterState 加密文件，不经过厂商云或第三方分析 SDK。
+    lazy var cenewBandService: CenewBandService = {
+        let service = CenewBandService()
+        service.profileProvider = { [weak self] in
+            self?.currentCenewBandProfile ?? .anonymous
+        }
+        service.onEvents = { [weak self] events, receivedAt in
+            guard let self else { return }
+            self.state.apply(cenewBand: events, syncedAt: receivedAt)
+            self.persistState()
+        }
+        service.onStatusChange = { [weak self] status in
+            guard let self else { return }
+            switch status {
+            case .idle:
+                self.cenewBandConnection = self.state.cenewBand == .empty
+                    ? .notRequested : .configured
+            case .bluetoothUnavailable, .failed:
+                self.cenewBandConnection = .unavailable
+            case .scanning, .connecting:
+                self.cenewBandConnection = .connecting
+            case .connected, .syncing:
+                self.cenewBandConnection = .connected
+            }
+        }
+        service.onForget = { [weak self] in
+            guard let self else { return }
+            self.state.clearCenewBandData()
+            self.cenewBandConnection = .notRequested
+            self.persistState()
+        }
+        return service
+    }()
 
     /// 原始数据副本占的空间。设置页照实显示，用户可以单独清掉它——
     /// 留副本是为了将来重算，不是让用户在不知情的情况下替我们存着。
@@ -542,6 +579,9 @@ final class AppStore: ObservableObject {
         if state.hasAppleHealthData, !appleHealthDisconnected {
             healthConnection = .connected
         }
+        if state.cenewBand != .empty {
+            cenewBandConnection = .configured
+        }
         // 上次的 AI 分析存在本机，重启后先把它显示出来，而不是先闪一屏
         // 「等待真实数据」再等网络回来。
         if let snapshot = state.agentInsight {
@@ -583,6 +623,34 @@ final class AppStore: ObservableObject {
         } else {
             L("store.backend.notConfigured")
         }
+    }
+
+    var cenewBandDescription: String {
+        let snapshot = state.cenewBand
+        if let battery = snapshot.batteryPercent {
+            return L("store.cenew.connectedSummary", "\(battery)")
+        }
+        if snapshot.lastSyncedAt != nil {
+            return L("store.cenew.savedData")
+        }
+        return L("store.cenew.detail")
+    }
+
+    private var currentCenewBandProfile: CenewBandProfile {
+        let measurement = state.bodyMeasurements.last
+        let sex: CenewBandSex = state.biologicalSex == .male ? .male : .other
+        return CenewBandProfile(
+            sex: sex,
+            age: state.chronologicalAge() ?? CenewBandProfile.anonymous.age,
+            heightCentimeters: Int(
+                (measurement?.heightCentimeters
+                    ?? Double(CenewBandProfile.anonymous.heightCentimeters)).rounded()
+            ),
+            weightKilograms: Int(
+                (measurement?.weightKilograms
+                    ?? Double(CenewBandProfile.anonymous.weightKilograms)).rounded()
+            )
+        )
     }
 
     var integrationMessageSymbol: String {

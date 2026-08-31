@@ -61,7 +61,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>用于拍摄餐食照片并在设备端识别食物与估算份量。</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
-	<string>仅在你主动记录运动时连接 Fitbit Air 或兼容心率设备，接收实时心率并保存在本机。</string>
+	<string>仅在你主动连接 LuckRing、Fitbit Air 或兼容心率设备时使用蓝牙；读取的心率、血氧、睡眠和活动记录保存在本机加密存储中。</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>用于读取睡眠阶段、手腕温度、心率、心率变异性、静息心率、出生日期和步数，在设备端生成个人健康趋势并记录运动心率。</string>
 	<!-- App 目前所有 requestAuthorization 都是 toShare: []，不写入任何健康数据；
