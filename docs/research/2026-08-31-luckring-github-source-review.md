@@ -2,6 +2,9 @@
 
 Reviewed: 2026-08-31.
 
+Follow-up: the 2026-09-01 review expands this protocol-source check into a
+[whole-repository PulseLoop learning and Aster suitability assessment](2026-09-01-pulseloop-codebase-learning-review.md), including wake evidence and raw-IMU alternatives.
+
 ## Selected source
 
 The selected implementation source is

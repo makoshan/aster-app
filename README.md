@@ -90,7 +90,7 @@ For a physical iPhone:
 
 No original-app APK, vendor account, API key, or closed SDK is required. On a real iPhone, open **Settings → Data Sources → LuckRing**, tap **Scan for rings**, and select the nearby device. Aster then reads battery and firmware information and starts a four-stream history sync for activity, sleep, heart rate, and blood oxygen.
 
-Compatibility is limited to devices exposing the Cenew F618 service and B001/B002 characteristics. Follow the setup, deletion, troubleshooting, and real-device acceptance steps in [docs/guides/luckring.md](docs/guides/luckring.md). Protocol details and evidence boundaries are documented in [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md).
+Compatibility is limited to devices exposing the Cenew F618 service and B001/B002 characteristics. Follow the setup, deletion, troubleshooting, and real-device acceptance steps in [docs/guides/luckring.md](docs/guides/luckring.md). Protocol details and evidence boundaries are documented in [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md). The current PulseLoop whole-repository review, reuse matrix, raw-IMU alternatives, and conservative wake-detection plan are in [the 2026-09-01 research report](docs/research/2026-09-01-pulseloop-codebase-learning-review.md) and [implementation plan](docs/superpowers/plans/2026-09-01-pulseloop-learning-and-wake-detection.md).
 
 ## Test
 
