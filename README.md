@@ -16,17 +16,18 @@ This repository is a privacy-clean open-source export created on 2026-08-21. It 
 
 - The original Git history.
 - Backend deployments, deployment secrets, website code, prototypes, Android work, and internal reports.
-- Reverse-engineering material, APK/XAPK files, captures, logs, credentials, OAuth plist files, exported apps, and build output.
+- APK/XAPK files, decompiled application source, private captures, logs, credentials, OAuth plist files, exported apps, and build output. The repository does include a clean, attributed implementation of the publicly documented Cenew F618 wire protocol.
 - Personal Apple team IDs, bundle IDs, Google OAuth client IDs, private domains, Tailnet hosts, LAN addresses, and API values.
 
 ## Dependencies and external services
 
-There are no third-party SDKs, binary frameworks, CocoaPods, or external Swift Package Manager dependencies. The app uses Apple platform frameworks such as SwiftUI, HealthKit, Vision, CryptoKit, Keychain, EventKit, CoreBluetooth, CloudKit, and AuthenticationServices.
+There are no third-party SDKs, binary frameworks, CocoaPods, or external Swift Package Manager dependencies. The app uses Apple platform frameworks such as SwiftUI, HealthKit, Vision, CryptoKit, Keychain, EventKit, CoreBluetooth, CloudKit, and AuthenticationServices. LuckRing support is compiled from reviewed Swift source in this repository; it is not a bundled vendor SDK. Its adapted portions and CC BY 4.0 attribution are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 “No third-party SDK” does not mean “no third-party network service.” Optional features can call public HTTP APIs directly:
 
 | Service | When contacted | Data sent | Default |
 | --- | --- | --- | --- |
+| Cenew F618 / LuckRing | After the user taps Scan, grants Bluetooth access, and selects a nearby ring | Bluetooth commands and the profile needed by the ring; no Internet request | Disabled until the user scans |
 | Apple HealthKit | After the user grants a system permission | Read inside the app process | Available, permission required |
 | Google Health API | After the user configures OAuth and connects an account | OAuth and requested health records, directly between the device and Google | Disabled until configured |
 | BYOK AI provider | After the user selects a provider, enters a key, and sends a prompt | Current prompt plus only the data or image the user authorizes | Offline local mode |
@@ -43,6 +44,7 @@ Provider presets are URL conveniences, not bundled SDKs or endorsements. Provide
 - API keys and Google OAuth tokens are stored in the device Keychain.
 - HealthKit-derived data is not synced to iCloud. The current release keeps iCloud sync disabled.
 - System health, calendar, camera, microphone, speech, location, motion, photo, and Bluetooth permissions are requested only after a user action.
+- LuckRing data is read directly over Bluetooth without a vendor account or vendor cloud. Aster stores normalized battery, firmware, steps, distance, heart rate, oxygen, and sleep facts in its encrypted local state; it does not retain raw Bluetooth packets.
 - Google Health uses an iOS OAuth client, PKCE, and the system browser. No Google client secret belongs in the app.
 - Cloud AI is opt-in. The app shows a separate authorization step before disclosing selected health values or attaching an image.
 - Meal photos use Apple Vision on device by default. The optional meal service URL is empty.
@@ -84,6 +86,12 @@ For a physical iPhone:
 4. Configure only the external services you intend to test.
 5. Grant permissions on the device yourself; a simulator build does not prove real-device access.
 
+### LuckRing / Cenew F618
+
+No original-app APK, vendor account, API key, or closed SDK is required. On a real iPhone, open **Settings → Data Sources → LuckRing**, tap **Scan for rings**, and select the nearby device. Aster then reads battery and firmware information and starts a four-stream history sync for activity, sleep, heart rate, and blood oxygen.
+
+Compatibility is limited to devices exposing the Cenew F618 service and B001/B002 characteristics. Follow the setup, deletion, troubleshooting, and real-device acceptance steps in [docs/guides/luckring.md](docs/guides/luckring.md). Protocol details and evidence boundaries are documented in [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md).
+
 ## Test
 
 ```sh
@@ -106,6 +114,13 @@ Export verification on 2026-08-21:
 
 These checks do not prove real-iPhone permissions, Google consent, provider API responses, notification delivery, Bluetooth behavior, App Store acceptance, or the redistribution rights of every bundled media asset.
 
+LuckRing integration verification on 2026-08-31:
+
+- 32 focused framing, command, decoder, synchronization, persistence, and deletion tests passed.
+- The complete unsigned iOS simulator target built successfully for arm64 and x86_64.
+- The complete AsterCore run executed 760 tests; 13 pre-existing Mini-Pi/AHDS issues remain outside this integration. The LuckRing and localization suites pass independently.
+- Hardware pairing and data accuracy remain pending against the maintainer's physical ring; use the acceptance checklist before calling a model supported.
+
 ## Before publishing publicly
 
 - Confirm that you have redistribution rights for every bundled image and audio file.
@@ -124,4 +139,4 @@ Do not include tokens, health records, screenshots of private accounts, or explo
 
 ## License
 
-Code and documentation are provided under the MIT License; see [LICENSE](LICENSE). Confirm media redistribution rights before a public release.
+Code and documentation are provided under the MIT License except where a file or [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) says otherwise. The adapted Cenew F618/LuckRing protocol portions are CC BY 4.0. Confirm media redistribution rights before a public release.
