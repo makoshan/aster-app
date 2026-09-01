@@ -26,9 +26,13 @@ A product name alone is not proof of compatibility. The real device must expose 
 
 Aster remembers the UUID of the last successfully connected device. **Reconnect last ring** is still a user-initiated action and does not start background scanning. The screen shows the current item and data type while Aster requests activity, sleep, heart-rate, and blood-oxygen history in sequence. A silent or unsupported stream times out and the remaining streams continue, instead of leaving the whole sync stuck.
 
+While Aster remains active and the ring stays connected, it refreshes history no more than once every 30 minutes. Opening the LuckRing management screen checks the same rate limit. This is an in-app refresh policy, not a promise that iOS will keep the app running in the background.
+
+The management screen can show two conservative wake facts. **The ring recorded that sleep ended** requires the firmware's explicit type-4 end marker. **Activity followed the end of sleep** additionally requires a non-zero activity bucket within 90 minutes. Neither label confirms that the wearer stood up or left bed; an incomplete history stream never becomes wake evidence.
+
 ## Measurements and data meaning
 
-- **Measure heart rate** and **Measure blood oxygen** start spot measurements on the ring. The screen shows that measurement is active and offers Stop. If no completion signal arrives within 60 seconds, Aster sends Stop, reports a timeout, and allows a retry. The screen intentionally has no Aster-generated health estimate.
+- **Measure heart rate** and **Measure blood oxygen** start spot measurements on the ring. Heart rate discards the first five seconds and is saved only after at least six readings form a stable cluster. A three-second gap after a valid heart-rate sample is treated as lost contact. If no valid completion arrives within 60 seconds, Aster sends Stop, reports a timeout, and allows a retry. This interaction filter does not change imported historical heart rate, and the screen intentionally has no Aster-generated health estimate.
 - Aster accepts only firmware-returned values in conservative ranges. Invalid and zero filler values are discarded.
 - Activity imports steps and distance. Calorie values are not imported until their unit is confirmed on hardware.
 - Sleep imports core and deep intervals. This protocol has no REM stage, so Aster leaves REM absent instead of inventing a value or recording zero.
@@ -40,6 +44,8 @@ Aster remembers the UUID of the last successfully connected device. **Reconnect 
 During setup, Aster sends age, sex, height, weight, time, language, and step goal directly to the ring so its firmware can calculate its own values. That Bluetooth exchange is local and does not contact the Internet.
 
 Aster persists normalized results in its existing encrypted local state. It does not persist raw BLE packets, scan advertisements, or device traffic logs. Its only unencrypted preferences are the device UUID and its first-pair-completed flag, used for a user-initiated reconnect and to avoid repeating pairing. They contain no advertised device name, health value, or account credential.
+
+**Export connection diagnostics** creates a temporary JSON file only after the user taps the button. It contains an allowlisted 200-entry in-memory operational log: app/system/firmware versions, generic connection and sync stages, event counts, durations, and error categories. It excludes device identifiers, advertised names, raw packets, health values, profile fields, and API configuration. The in-memory log is not written into Aster's health state, and the temporary file is removed after the share sheet closes.
 
 Tap **Forget ring and delete data** to send an unbind request, disconnect, remove the first-pair flag, and delete locally stored LuckRing facts. Existing explicit Aster export or sync actions have their own data boundary; enabling one should be treated as a separate user decision.
 
@@ -56,6 +62,7 @@ Aster therefore does not guess or send display commands. A safe implementation r
 - **Connected but no history appears:** wear the ring long enough to create records, tap Sync history, and wait for the status to return to Connected.
 - **One metric stays empty:** the firmware may not expose that stream, or it may need to be enabled by the startup monitoring command. Record the model and firmware version before opening an issue.
 - **Times look wrong:** do not correct stored packets manually. Report the phone timezone, ring firmware, displayed time, and expected time without attaching private health history.
+- **A connection problem needs investigation:** use **Export connection diagnostics** and review the JSON before sharing it. It is designed to omit health and identity fields, but sharing remains an explicit user decision.
 
 Do not post raw personal captures, health exports, API keys, or account screenshots in a public issue.
 

@@ -83,6 +83,10 @@ final class CenewBandService: NSObject, ObservableObject {
     private var lastHistoryCompletedAt: Date?
     private var measurementTask: Task<Void, Never>?
     private var heartRateWindow = CenewHeartRateWindow()
+    private var diagnosticLog = CenewDiagnosticLog()
+    private var notificationsSubscribed = false
+    private var historyStartedAt: Date?
+    private var measurementStartedAt: Date?
     private var wantsScanning = false
     private var pendingReconnectID: UUID?
 
@@ -94,6 +98,7 @@ final class CenewBandService: NSObject, ObservableObject {
     }
 
     func startScanning() {
+        diagnosticLog.record(.scanStarted, category: .connection)
         wantsScanning = true
         devices = []
         discoveredPeripherals = [:]
@@ -126,6 +131,7 @@ final class CenewBandService: NSObject, ObservableObject {
     }
 
     private func connect(_ peripheral: CBPeripheral, using centralManager: CBCentralManager) {
+        diagnosticLog.record(.connecting, category: .connection)
         wantsScanning = false
         centralManager.stopScan()
         connectedPeripheral = peripheral
@@ -139,6 +145,8 @@ final class CenewBandService: NSObject, ObservableObject {
 
     func syncHistory() {
         guard connectedPeripheral != nil, interactionState.canSync else { return }
+        historyStartedAt = Date()
+        diagnosticLog.record(.historyStarted, category: .history)
         historySync = CenewBandHistorySync(initialSequence: 64)
         handle(historySync.start())
         scheduleHistoryPolling()
@@ -153,6 +161,36 @@ final class CenewBandService: NSObject, ObservableObject {
             now: now
         ) else { return }
         syncHistory()
+    }
+
+    func prepareDiagnosticsExport(firmwareVersion: String?) -> URL? {
+        let generatedAt = Date()
+        diagnosticLog.record(.exportPrepared, category: .export, at: generatedAt)
+        let progress = historyProgress
+        let report = diagnosticLog.report(
+            generatedAt: generatedAt,
+            appVersion: Self.appVersion,
+            systemVersion: ProcessInfo.processInfo.operatingSystemVersionString,
+            firmwareVersion: firmwareVersion,
+            connectionPhase: interactionState.phase.diagnosticPhase,
+            notificationsSubscribed: notificationsSubscribed,
+            syncItemNumber: progress?.currentItemNumber,
+            syncItemCount: progress?.totalCount
+        )
+
+        do {
+            let url = FileManager.default.temporaryDirectory
+                .appendingPathComponent("aster-luckring-diagnostics.json")
+            try report.jsonData().write(to: url, options: .atomic)
+            return url
+        } catch {
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .exportFailed
+            )
+            return nil
+        }
     }
 
     func requestBattery() {
@@ -237,6 +275,12 @@ final class CenewBandService: NSObject, ObservableObject {
         guard interactionState.canMeasure else { return }
         measurementTask?.cancel()
         let startedAt = Date()
+        measurementStartedAt = startedAt
+        diagnosticLog.record(
+            .measurementStarted,
+            category: .measurement,
+            at: startedAt
+        )
         if kind == .heartRate {
             heartRateWindow.begin(at: startedAt)
         }
@@ -268,6 +312,12 @@ final class CenewBandService: NSObject, ObservableObject {
         measurementTask = nil
         send(measurementCommand(kind, on: false))
         measurementState = .idle
+        diagnosticLog.record(
+            .measurementFinished,
+            category: .measurement,
+            durationMilliseconds: elapsedMilliseconds(since: measurementStartedAt)
+        )
+        measurementStartedAt = nil
         if kind == .heartRate {
             heartRateWindow = CenewHeartRateWindow()
         }
@@ -278,6 +328,12 @@ final class CenewBandService: NSObject, ObservableObject {
         send(measurementCommand(kind, on: false))
         measurementState = .timedOut(kind)
         measurementTask = nil
+        diagnosticLog.record(
+            .measurementTimedOut,
+            category: .measurement,
+            durationMilliseconds: elapsedMilliseconds(since: measurementStartedAt)
+        )
+        measurementStartedAt = nil
         if kind == .heartRate {
             heartRateWindow = CenewHeartRateWindow()
         }
@@ -305,10 +361,12 @@ final class CenewBandService: NSObject, ObservableObject {
         periodicRefreshTask = nil
         historySync.cancel()
         historyProgress = nil
+        historyStartedAt = nil
         measurementTask?.cancel()
         measurementTask = nil
         measurementState = .idle
         heartRateWindow = CenewHeartRateWindow()
+        measurementStartedAt = nil
     }
 
     private func displayName(
@@ -350,6 +408,11 @@ final class CenewBandService: NSObject, ObservableObject {
             writeQueue.append(contentsOf: try packetizer.packets(for: envelope))
             drainWrites()
         } catch {
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .invalidCommand
+            )
             connectionState = .failed(L("svc.cenew.invalidCommand"))
         }
     }
@@ -387,7 +450,18 @@ final class CenewBandService: NSObject, ObservableObject {
             )
             send(frame)
         case .completed:
-            lastHistoryCompletedAt = Date()
+            let completedAt = Date()
+            lastHistoryCompletedAt = completedAt
+            diagnosticLog.record(
+                .historyCompleted,
+                category: .history,
+                at: completedAt,
+                durationMilliseconds: elapsedMilliseconds(
+                    since: historyStartedAt,
+                    now: completedAt
+                )
+            )
+            historyStartedAt = nil
             historyProgress = nil
             connectionState = .connected(
                 displayName(for: connectedPeripheral, advertised: nil)
@@ -431,10 +505,30 @@ final class CenewBandService: NSObject, ObservableObject {
     }
 
     private func clearConnection() {
+        notificationsSubscribed = false
         notifyCharacteristic = nil
         writeCharacteristic = nil
         connectedPeripheral = nil
         frameDecoder.reset()
+    }
+
+    private func elapsedMilliseconds(
+        since start: Date?,
+        now: Date = Date()
+    ) -> Int? {
+        guard let start, now >= start else { return nil }
+        return Int((now.timeIntervalSince(start) * 1_000).rounded())
+    }
+
+    private static var appVersion: String {
+        let short = Bundle.main.object(
+            forInfoDictionaryKey: "CFBundleShortVersionString"
+        ) as? String ?? "unknown"
+        let build = Bundle.main.object(
+            forInfoDictionaryKey: "CFBundleVersion"
+        ) as? String
+        guard let build, !build.isEmpty else { return short }
+        return "\(short) (\(build))"
     }
 }
 
@@ -473,6 +567,7 @@ extension CenewBandService: @preconcurrency CBCentralManagerDelegate {
     }
 
     func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+        diagnosticLog.record(.connected, category: .connection)
         connectedPeripheral = peripheral
         peripheral.delegate = self
         peripheral.discoverServices([serviceUUID])
@@ -483,6 +578,11 @@ extension CenewBandService: @preconcurrency CBCentralManagerDelegate {
         didFailToConnect peripheral: CBPeripheral,
         error: (any Error)?
     ) {
+        diagnosticLog.record(
+            .operationFailed,
+            category: .error,
+            errorCategory: .connectionFailed
+        )
         resetTransientOperations()
         clearConnection()
         connectionState = .failed(L("svc.cenew.connectFailed"))
@@ -493,6 +593,7 @@ extension CenewBandService: @preconcurrency CBCentralManagerDelegate {
         didDisconnectPeripheral peripheral: CBPeripheral,
         error: (any Error)?
     ) {
+        diagnosticLog.record(.disconnected, category: .connection)
         resetTransientOperations()
         clearConnection()
         connectionState = .idle
@@ -507,6 +608,11 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
         guard error == nil,
               let service = peripheral.services?.first(where: { $0.uuid == serviceUUID })
         else {
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .serviceUnavailable
+            )
             connectionState = .failed(L("svc.cenew.noService"))
             return
         }
@@ -519,12 +625,22 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
         error: (any Error)?
     ) {
         guard error == nil else {
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .channelUnavailable
+            )
             connectionState = .failed(L("svc.cenew.noChannels"))
             return
         }
         notifyCharacteristic = service.characteristics?.first { $0.uuid == notifyUUID }
         writeCharacteristic = service.characteristics?.first { $0.uuid == writeUUID }
         guard let notifyCharacteristic, writeCharacteristic != nil else {
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .channelUnavailable
+            )
             connectionState = .failed(L("svc.cenew.noChannels"))
             return
         }
@@ -537,9 +653,19 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
         error: (any Error)?
     ) {
         guard error == nil, characteristic.isNotifying else {
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .subscriptionFailed
+            )
             connectionState = .failed(L("svc.ble.subscribeFailed"))
             return
         }
+        notificationsSubscribed = true
+        diagnosticLog.record(
+            .notificationSubscribed,
+            category: .subscription
+        )
         UserDefaults.standard.set(
             peripheral.identifier.uuidString,
             forKey: Self.lastDeviceKey
@@ -560,6 +686,7 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
         else { return }
         do {
             guard let envelope = try frameDecoder.consume(value) else { return }
+            diagnosticLog.record(.decodedEnvelope, category: .protocolFlow)
             if envelope.command == .send {
                 enqueue(
                     packetizer.ack(
@@ -585,6 +712,15 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
                 measurementTask?.cancel()
                 measurementTask = nil
                 measurementState = .idle
+                diagnosticLog.record(
+                    .measurementFinished,
+                    category: .measurement,
+                    durationMilliseconds: elapsedMilliseconds(
+                        since: measurementStartedAt,
+                        now: receivedAt
+                    )
+                )
+                measurementStartedAt = nil
             }
             if !events.isEmpty {
                 onEvents?(events, receivedAt)
@@ -595,6 +731,11 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
             }
         } catch {
             frameDecoder.reset()
+            diagnosticLog.record(
+                .operationFailed,
+                category: .error,
+                errorCategory: .invalidFrame
+            )
             connectionState = .failed(L("svc.cenew.invalidPacket"))
         }
     }
@@ -626,6 +767,16 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
             measurementTask = nil
             send(measurementCommand(.heartRate, on: false))
             measurementState = .idle
+            diagnosticLog.record(
+                .measurementFinished,
+                category: .measurement,
+                at: receivedAt,
+                durationMilliseconds: elapsedMilliseconds(
+                    since: measurementStartedAt,
+                    now: receivedAt
+                )
+            )
+            measurementStartedAt = nil
             heartRateWindow = CenewHeartRateWindow()
             passthrough.append(
                 .heartRate(
@@ -650,6 +801,20 @@ private extension CenewBandService {
 
 private extension CenewBandService.ConnectionState {
     var phase: CenewBandSessionPhase {
+        switch self {
+        case .idle: .idle
+        case .bluetoothUnavailable: .bluetoothUnavailable
+        case .scanning: .scanning
+        case .connecting: .connecting
+        case .connected: .connected
+        case .syncing: .syncing
+        case .failed: .failed
+        }
+    }
+}
+
+private extension CenewBandSessionPhase {
+    var diagnosticPhase: CenewDiagnosticConnectionPhase {
         switch self {
         case .idle: .idle
         case .bluetoothUnavailable: .bluetoothUnavailable

@@ -1,9 +1,13 @@
 import SwiftUI
+import UIKit
 
 struct CenewBandDetailView: View {
     @EnvironmentObject private var store: AppStore
     @ObservedObject var service: CenewBandService
     @State private var showsForgetConfirmation = false
+    @State private var diagnosticsExport: CenewDiagnosticsExport?
+    @State private var diagnosticsFileToRemove: URL?
+    @State private var diagnosticsExportFailed = false
 
     var body: some View {
         List {
@@ -202,6 +206,28 @@ struct CenewBandDetailView: View {
                     service.requestBattery()
                 }
                 .disabled(!service.interactionState.canRefreshBattery)
+
+                Button {
+                    diagnosticsExportFailed = false
+                    if let url = service.prepareDiagnosticsExport(
+                        firmwareVersion: store.state.cenewBand.firmwareVersion
+                    ) {
+                        diagnosticsFileToRemove = url
+                        diagnosticsExport = CenewDiagnosticsExport(url: url)
+                    } else {
+                        diagnosticsExportFailed = true
+                    }
+                } label: {
+                    Label(
+                        L("settings.cenew.exportDiagnostics"),
+                        systemImage: "square.and.arrow.up"
+                    )
+                }
+                if diagnosticsExportFailed {
+                    Text(L("settings.cenew.exportDiagnosticsFailed"))
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                }
             }
 
             Section(L("settings.cenew.display")) {
@@ -241,6 +267,12 @@ struct CenewBandDetailView: View {
         .onDisappear {
             service.stopScanning()
         }
+        .sheet(
+            item: $diagnosticsExport,
+            onDismiss: removeTemporaryDiagnosticsFile
+        ) { export in
+            CenewDiagnosticsShareSheet(activityItems: [export.url])
+        }
     }
 
     private func historyName(_ dataType: UInt8?) -> String {
@@ -279,6 +311,12 @@ struct CenewBandDetailView: View {
         return L("settings.cenew.batteryCharging", Int64(percent))
     }
 
+    private func removeTemporaryDiagnosticsFile() {
+        guard let diagnosticsFileToRemove else { return }
+        try? FileManager.default.removeItem(at: diagnosticsFileToRemove)
+        self.diagnosticsFileToRemove = nil
+    }
+
     @ViewBuilder
     private func reading(title: String, value: String, observedAt: Date) -> some View {
         LabeledContent {
@@ -292,4 +330,25 @@ struct CenewBandDetailView: View {
             Text(title)
         }
     }
+}
+
+private struct CenewDiagnosticsExport: Identifiable {
+    let id = UUID()
+    let url: URL
+}
+
+private struct CenewDiagnosticsShareSheet: UIViewControllerRepresentable {
+    let activityItems: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(
+            activityItems: activityItems,
+            applicationActivities: nil
+        )
+    }
+
+    func updateUIViewController(
+        _ uiViewController: UIActivityViewController,
+        context: Context
+    ) {}
 }

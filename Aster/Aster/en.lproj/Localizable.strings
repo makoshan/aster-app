@@ -1633,6 +1633,8 @@
 "settings.cenew.stopMeasurement" = "Stop measurement";
 "settings.cenew.measurementTimedOut" = "%1$@ measurement timed out. You can try again.";
 "settings.cenew.refreshBattery" = "Refresh battery";
+"settings.cenew.exportDiagnostics" = "Export connection diagnostics";
+"settings.cenew.exportDiagnosticsFailed" = "The diagnostics file could not be created. Try again.";
 "settings.cenew.display" = "Ring display";
 "settings.cenew.displayUnavailable" = "Screen content cannot be changed with the currently verified F618 commands.";
 "settings.cenew.forget" = "Forget band and erase its data";

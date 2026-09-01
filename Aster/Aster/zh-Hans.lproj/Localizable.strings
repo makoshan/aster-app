@@ -1631,6 +1631,8 @@
 "settings.cenew.stopMeasurement" = "停止测量";
 "settings.cenew.measurementTimedOut" = "%1$@测量超时，可以直接重试。";
 "settings.cenew.refreshBattery" = "刷新电量";
+"settings.cenew.exportDiagnostics" = "导出连接诊断";
+"settings.cenew.exportDiagnosticsFailed" = "无法生成诊断文件，请稍后重试。";
 "settings.cenew.display" = "戒指屏幕";
 "settings.cenew.displayUnavailable" = "目前已确认的 F618 指令不能修改屏幕显示内容。";
 "settings.cenew.forget" = "遗忘手环并清除数据";
