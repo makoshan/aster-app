@@ -1592,6 +1592,13 @@
 "settings.cenew.title" = "LuckRing 手环";
 "settings.cenew.status" = "状态";
 "settings.cenew.lastSync" = "上次同步";
+"settings.cenew.wake.section" = "起床证据";
+"settings.cenew.wake.occurredAt" = "发生时间";
+"settings.cenew.wake.sleepEnded" = "戒指记录的睡眠已结束";
+"settings.cenew.wake.activityAfterSleep" = "睡眠结束后有活动";
+"settings.cenew.wake.sourceNote" = "来自 LuckRing 固件算法，不等于确认离床";
+"settings.cenew.wake.stale" = "数据可能已过期，请同步戒指";
+"settings.cenew.wake.unknown" = "尚无明确的睡眠结束标记";
 "settings.cenew.localOnly" = "手环数据通过蓝牙直接进入 Aster，并保存在本机加密存储中；不需要 LuckRing 账号或厂商云。";
 "settings.cenew.devices" = "附近设备";
 "settings.cenew.noDevices" = "尚未发现 F618 设备";

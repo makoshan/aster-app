@@ -49,6 +49,49 @@ struct CenewBandDetailView: View {
                 Text(L("settings.cenew.localOnly"))
             }
 
+            Section(L("settings.cenew.wake.section")) {
+                if let evidence = store.latestCenewWakeEvidence {
+                    Label(
+                        wakeEvidenceName(evidence.level),
+                        systemImage: evidence.level == .activityAfterSleep
+                            ? "figure.walk.motion"
+                            : "sunrise"
+                    )
+                    LabeledContent(
+                        L("settings.cenew.wake.occurredAt"),
+                        value: evidence.occurredAt.formatted(
+                            date: .abbreviated,
+                            time: .shortened
+                        )
+                    )
+                    if let syncedAt = store.state.cenewBand.lastSyncedAt {
+                        LabeledContent(
+                            L("settings.cenew.lastSync"),
+                            value: syncedAt.formatted(
+                                date: .abbreviated,
+                                time: .shortened
+                            )
+                        )
+                    }
+                    if !evidence.isFresh(at: Date()) {
+                        Label(
+                            L("settings.cenew.wake.stale"),
+                            systemImage: "clock.badge.exclamationmark"
+                        )
+                        .foregroundStyle(.orange)
+                    }
+                    Text(L("settings.cenew.wake.sourceNote"))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else {
+                    Label(
+                        L("settings.cenew.wake.unknown"),
+                        systemImage: "questionmark.circle"
+                    )
+                    .foregroundStyle(.secondary)
+                }
+            }
+
             Section(L("settings.cenew.devices")) {
                 if let connectedName = service.connectedDeviceName {
                     Label(connectedName, systemImage: "checkmark.circle.fill")
@@ -189,6 +232,9 @@ struct CenewBandDetailView: View {
         } message: {
             Text(L("settings.cenew.forgetMessage"))
         }
+        .onAppear {
+            service.refreshHistoryIfDue()
+        }
         .onDisappear {
             service.stopScanning()
         }
@@ -208,6 +254,13 @@ struct CenewBandDetailView: View {
         switch kind {
         case .heartRate: L("settings.cenew.measuringHeart")
         case .bloodOxygen: L("settings.cenew.measuringOxygen")
+        }
+    }
+
+    private func wakeEvidenceName(_ level: CenewWakeEvidenceLevel) -> String {
+        switch level {
+        case .sleepEnded: L("settings.cenew.wake.sleepEnded")
+        case .activityAfterSleep: L("settings.cenew.wake.activityAfterSleep")
         }
     }
 

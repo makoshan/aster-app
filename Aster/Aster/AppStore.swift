@@ -636,6 +636,14 @@ final class AppStore: ObservableObject {
         return L("store.cenew.detail")
     }
 
+    var latestCenewWakeEvidence: CenewWakeEvidence? {
+        CenewWakeEvidenceResolver.latest(
+            sessions: state.cenewBand.sleepSessions,
+            activity: state.cenewBand.activityBuckets,
+            now: Date()
+        )
+    }
+
     private var currentCenewBandProfile: CenewBandProfile {
         let measurement = state.bodyMeasurements.last
         let sex: CenewBandSex = state.biologicalSex == .male ? .male : .other

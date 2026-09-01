@@ -1594,6 +1594,13 @@
 "settings.cenew.title" = "LuckRing band";
 "settings.cenew.status" = "Status";
 "settings.cenew.lastSync" = "Last sync";
+"settings.cenew.wake.section" = "Wake evidence";
+"settings.cenew.wake.occurredAt" = "Occurred";
+"settings.cenew.wake.sleepEnded" = "The ring recorded that sleep ended";
+"settings.cenew.wake.activityAfterSleep" = "Activity followed the end of sleep";
+"settings.cenew.wake.sourceNote" = "Based on the LuckRing firmware algorithm; this does not confirm that you left bed.";
+"settings.cenew.wake.stale" = "This may be stale. Sync the ring for newer data.";
+"settings.cenew.wake.unknown" = "No explicit sleep-end marker yet";
 "settings.cenew.localOnly" = "Band data goes directly to Aster over Bluetooth and is kept in encrypted on-device storage. No LuckRing account or vendor cloud is required.";
 "settings.cenew.devices" = "Nearby devices";
 "settings.cenew.noDevices" = "No F618 device found yet";
