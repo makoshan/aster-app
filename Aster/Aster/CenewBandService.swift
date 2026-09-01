@@ -79,6 +79,8 @@ final class CenewBandService: NSObject, ObservableObject {
     private var commandEncoder = CenewBandCommandEncoder()
     private var historySync = CenewBandHistorySync(initialSequence: 64)
     private var historyTask: Task<Void, Never>?
+    private var periodicRefreshTask: Task<Void, Never>?
+    private var lastHistoryCompletedAt: Date?
     private var measurementTask: Task<Void, Never>?
     private var wantsScanning = false
     private var pendingReconnectID: UUID?
@@ -139,6 +141,17 @@ final class CenewBandService: NSObject, ObservableObject {
         historySync = CenewBandHistorySync(initialSequence: 64)
         handle(historySync.start())
         scheduleHistoryPolling()
+    }
+
+    /// Refreshes only while this service is alive, connected, and otherwise
+    /// idle. iOS may suspend the app, so callers also invoke this on view entry.
+    func refreshHistoryIfDue(now: Date = Date()) {
+        guard CenewHistoryRefreshPolicy.shouldRefresh(
+            interaction: interactionState,
+            lastCompletedAt: lastHistoryCompletedAt,
+            now: now
+        ) else { return }
+        syncHistory()
     }
 
     func requestBattery() {
@@ -261,6 +274,8 @@ final class CenewBandService: NSObject, ObservableObject {
     private func resetTransientOperations() {
         historyTask?.cancel()
         historyTask = nil
+        periodicRefreshTask?.cancel()
+        periodicRefreshTask = nil
         historySync.cancel()
         historyProgress = nil
         measurementTask?.cancel()
@@ -298,6 +313,7 @@ final class CenewBandService: NSObject, ObservableObject {
         send(commandEncoder.request(CenewDataType.battery))
         send(commandEncoder.request(CenewDataType.deviceSync))
         syncHistory()
+        startPeriodicRefreshLoop()
     }
 
     private func send(_ envelope: CenewEnvelope) {
@@ -343,6 +359,7 @@ final class CenewBandService: NSObject, ObservableObject {
             )
             send(frame)
         case .completed:
+            lastHistoryCompletedAt = Date()
             historyProgress = nil
             connectionState = .connected(
                 displayName(for: connectedPeripheral, advertised: nil)
@@ -358,6 +375,19 @@ final class CenewBandService: NSObject, ObservableObject {
                 try? await Task.sleep(for: .milliseconds(250))
                 guard !Task.isCancelled else { return }
                 self.handle(self.historySync.poll())
+            }
+        }
+    }
+
+    private func startPeriodicRefreshLoop() {
+        periodicRefreshTask?.cancel()
+        periodicRefreshTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(
+                    for: .seconds(CenewHistoryRefreshPolicy.interval)
+                )
+                guard let self, !Task.isCancelled else { return }
+                self.refreshHistoryIfDue()
             }
         }
     }
