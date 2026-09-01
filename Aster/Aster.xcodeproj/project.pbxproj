@@ -110,6 +110,7 @@
 		A40000000000000000000006 /* CenewBandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000006 /* CenewBandView.swift */; };
 		A40000000000000000000007 /* CenewWakeEvidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000007 /* CenewWakeEvidence.swift */; };
 		A40000000000000000000008 /* CenewHistoryRefreshPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000008 /* CenewHistoryRefreshPolicy.swift */; };
+		A40000000000000000000009 /* CenewHeartRateWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000009 /* CenewHeartRateWindow.swift */; };
 		A10000000000000000000056 /* Core.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000003 /* Core.strings */; };
 /* End PBXBuildFile section */
 
@@ -233,6 +234,7 @@
 		B40000000000000000000006 /* CenewBandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenewBandView.swift; sourceTree = "<group>"; };
 		B40000000000000000000007 /* CenewWakeEvidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewWakeEvidence.swift; path = ../AsterCore/Sources/AsterCore/CenewWakeEvidence.swift; sourceTree = SOURCE_ROOT; };
 		B40000000000000000000008 /* CenewHistoryRefreshPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewHistoryRefreshPolicy.swift; path = ../AsterCore/Sources/AsterCore/CenewHistoryRefreshPolicy.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000009 /* CenewHeartRateWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewHeartRateWindow.swift; path = ../AsterCore/Sources/AsterCore/CenewHeartRateWindow.swift; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000056 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../AsterCore/Sources/AsterCore/Resources/zh-Hans.lproj/Core.strings"; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000057 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../AsterCore/Sources/AsterCore/Resources/en.lproj/Core.strings; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -259,6 +261,7 @@
 				B40000000000000000000004 /* CenewBandState.swift */,
 				B40000000000000000000007 /* CenewWakeEvidence.swift */,
 				B40000000000000000000008 /* CenewHistoryRefreshPolicy.swift */,
+				B40000000000000000000009 /* CenewHeartRateWindow.swift */,
 				B10000000000000000000008 /* AsterCore.swift */,
 				B200000000000000000000A1 /* ChatScrollPolicy.swift */,
 				B200000000000000000000A4 /* ReminderMascot.swift */,
@@ -518,6 +521,7 @@
 				A40000000000000000000006 /* CenewBandView.swift in Sources */,
 				A40000000000000000000007 /* CenewWakeEvidence.swift in Sources */,
 				A40000000000000000000008 /* CenewHistoryRefreshPolicy.swift in Sources */,
+				A40000000000000000000009 /* CenewHeartRateWindow.swift in Sources */,
 				A10000000000000000000008 /* AsterCore.swift in Sources */,
 				A200000000000000000000A1 /* ChatScrollPolicy.swift in Sources */,
 				A200000000000000000000A4 /* ReminderMascot.swift in Sources */,

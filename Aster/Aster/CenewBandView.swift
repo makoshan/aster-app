@@ -189,6 +189,9 @@ struct CenewBandDetailView: View {
                         service.startHeartRateMeasurement()
                     }
                     .disabled(!service.interactionState.canMeasure)
+                    Text(L("settings.cenew.stableHeartNote"))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                     Button(L("settings.cenew.measureOxygen")) {
                         service.startBloodOxygenMeasurement()
                     }

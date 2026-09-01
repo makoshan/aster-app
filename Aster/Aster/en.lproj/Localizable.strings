@@ -1626,6 +1626,7 @@
 "settings.cenew.actions" = "Device actions";
 "settings.cenew.sync" = "Sync activity, sleep, heart rate and oxygen";
 "settings.cenew.measureHeart" = "Start a heart-rate measurement";
+"settings.cenew.stableHeartNote" = "Heart rate is saved after warm-up and a stable cluster of readings. Keep the ring fitted and your hand still.";
 "settings.cenew.measureOxygen" = "Start a blood-oxygen measurement";
 "settings.cenew.measuringHeart" = "Measuring heart rate… Keep the ring still.";
 "settings.cenew.measuringOxygen" = "Measuring blood oxygen… Keep the ring still.";

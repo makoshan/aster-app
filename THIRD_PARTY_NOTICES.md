@@ -22,3 +22,11 @@ firmware-returned facts into Aster's local health models.
 Those adapted portions remain available under CC BY 4.0. The rest of Aster is
 licensed under the repository's MIT license unless a file says otherwise.
 
+### Spot heart-rate stability window
+
+`AsterCore/Sources/AsterCore/CenewHeartRateWindow.swift` adapts the measurement
+stability approach from `PulseLoop/Services/RingSyncCoordinator.swift` at
+upstream commit `89024c8847609d7a25103804fa2361eff0f0a5d6`. Aster rewrites it as
+a transport-independent value type, uses deterministic caller-provided time,
+and keeps it separate from historical heart-rate import. This adapted file is
+also licensed under CC BY 4.0.

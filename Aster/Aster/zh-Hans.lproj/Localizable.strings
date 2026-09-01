@@ -1624,6 +1624,7 @@
 "settings.cenew.actions" = "设备操作";
 "settings.cenew.sync" = "同步活动、睡眠、心率和血氧";
 "settings.cenew.measureHeart" = "开始一次心率测量";
+"settings.cenew.stableHeartNote" = "心率会先预热，并在读数形成稳定簇后保存；请保持戒指贴合且手部稳定。";
 "settings.cenew.measureOxygen" = "开始一次血氧测量";
 "settings.cenew.measuringHeart" = "正在测量心率，请保持戒指稳定…";
 "settings.cenew.measuringOxygen" = "正在测量血氧，请保持戒指稳定…";

@@ -82,6 +82,7 @@ final class CenewBandService: NSObject, ObservableObject {
     private var periodicRefreshTask: Task<Void, Never>?
     private var lastHistoryCompletedAt: Date?
     private var measurementTask: Task<Void, Never>?
+    private var heartRateWindow = CenewHeartRateWindow()
     private var wantsScanning = false
     private var pendingReconnectID: UUID?
 
@@ -235,16 +236,29 @@ final class CenewBandService: NSObject, ObservableObject {
     private func startMeasurement(_ kind: CenewMeasurementKind) {
         guard interactionState.canMeasure else { return }
         measurementTask?.cancel()
+        let startedAt = Date()
+        if kind == .heartRate {
+            heartRateWindow.begin(at: startedAt)
+        }
         measurementState = .measuring(kind)
         send(measurementCommand(kind, on: true))
         measurementTask = Task { [weak self] in
-            try? await Task.sleep(for: .seconds(60))
-            guard let self, !Task.isCancelled,
-                  self.measurementState == .measuring(kind)
-            else { return }
-            self.send(self.measurementCommand(kind, on: false))
-            self.measurementState = .timedOut(kind)
-            self.measurementTask = nil
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(250))
+                guard let self, !Task.isCancelled,
+                      self.measurementState == .measuring(kind)
+                else { return }
+
+                let now = Date()
+                if kind == .heartRate, self.heartRateWindow.contactLost(at: now) {
+                    self.timeOutMeasurement(kind)
+                    return
+                }
+                if now.timeIntervalSince(startedAt) >= 60 {
+                    self.timeOutMeasurement(kind)
+                    return
+                }
+            }
         }
     }
 
@@ -254,6 +268,19 @@ final class CenewBandService: NSObject, ObservableObject {
         measurementTask = nil
         send(measurementCommand(kind, on: false))
         measurementState = .idle
+        if kind == .heartRate {
+            heartRateWindow = CenewHeartRateWindow()
+        }
+    }
+
+    private func timeOutMeasurement(_ kind: CenewMeasurementKind) {
+        guard measurementState == .measuring(kind) else { return }
+        send(measurementCommand(kind, on: false))
+        measurementState = .timedOut(kind)
+        measurementTask = nil
+        if kind == .heartRate {
+            heartRateWindow = CenewHeartRateWindow()
+        }
     }
 
     private func measurementCommand(
@@ -281,6 +308,7 @@ final class CenewBandService: NSObject, ObservableObject {
         measurementTask?.cancel()
         measurementTask = nil
         measurementState = .idle
+        heartRateWindow = CenewHeartRateWindow()
     }
 
     private func displayName(
@@ -544,7 +572,12 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
             if envelope.command != .ack {
                 historySync.noteReceived(dataType: envelope.dataType)
             }
-            let events = recordDecoder.decode(envelope)
+            let receivedAt = Date()
+            var events = recordDecoder.decode(envelope, now: receivedAt)
+            if envelope.dataType == CenewDataType.liveHeartRate,
+               measurementState == .measuring(.heartRate) {
+                events = processSpotHeartRate(events, receivedAt: receivedAt)
+            }
             for event in events {
                 guard case let .measurementFinished(kind, _) = event,
                       measurementState == .measuring(kind)
@@ -554,7 +587,7 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
                 measurementState = .idle
             }
             if !events.isEmpty {
-                onEvents?(events, Date())
+                onEvents?(events, receivedAt)
             }
             if envelope.dataType == CenewDataType.pairFinished,
                let identifier = connectedPeripheral?.identifier {
@@ -568,6 +601,43 @@ extension CenewBandService: @preconcurrency CBPeripheralDelegate {
 
     func peripheralIsReady(toSendWriteWithoutResponse peripheral: CBPeripheral) {
         drainWrites()
+    }
+
+    private func processSpotHeartRate(
+        _ events: [CenewBandEvent],
+        receivedAt: Date
+    ) -> [CenewBandEvent] {
+        var passthrough: [CenewBandEvent] = []
+        var deviceFinished = false
+
+        for event in events {
+            switch event {
+            case let .heartRate(beatsPerMinute, _):
+                heartRateWindow.collect(beatsPerMinute, at: receivedAt)
+            case .measurementFinished(.heartRate, _):
+                deviceFinished = true
+            default:
+                passthrough.append(event)
+            }
+        }
+
+        if let stableValue = heartRateWindow.stableValue {
+            measurementTask?.cancel()
+            measurementTask = nil
+            send(measurementCommand(.heartRate, on: false))
+            measurementState = .idle
+            heartRateWindow = CenewHeartRateWindow()
+            passthrough.append(
+                .heartRate(
+                    beatsPerMinute: stableValue,
+                    observedAt: receivedAt
+                )
+            )
+        } else if deviceFinished {
+            timeOutMeasurement(.heartRate)
+        }
+
+        return passthrough
     }
 }
 
