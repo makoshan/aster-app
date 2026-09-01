@@ -136,6 +136,40 @@ struct CenewBandRecordDecoderTests {
         #expect(session.segments.allSatisfy { $0.stage != .rem })
     }
 
+    @Test("only firmware type 4 marks an explicit wake")
+    func explicitWakeTermination() throws {
+        let explicit = try #require(
+            decoder.decode(
+                envelope(
+                    CenewDataType.sleep,
+                    sleepPayload(pages: [
+                        (3, [
+                            (1, base),
+                            (2, base + 300),
+                            (4, base + 900),
+                        ]),
+                    ])
+                )
+            ).first?.sleepSession
+        )
+        #expect(explicit.termination == .wakeMarker)
+
+        let truncated = try #require(
+            decoder.decode(
+                envelope(
+                    CenewDataType.sleep,
+                    sleepPayload(pages: [
+                        (2, [
+                            (1, base),
+                            (2, base + 300),
+                        ]),
+                    ])
+                )
+            ).first?.sleepSession
+        )
+        #expect(truncated.termination == .streamBoundary)
+    }
+
     @Test("movement maps to core and wake separates sessions")
     func multipleSleepSessions() {
         let first: [(UInt8, UInt32)] = [

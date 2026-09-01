@@ -84,6 +84,24 @@ struct CenewBandStateTests {
         #expect(try decoder.decode(AsterState.self, from: legacyData).cenewBand == .empty)
     }
 
+    @Test("legacy sleep sessions decode without termination metadata")
+    func legacySleepSessionCompatibility() throws {
+        let data = try #require(
+            """
+            {
+              "startedAt": "2023-11-14T22:13:20Z",
+              "endedAt": "2023-11-14T22:28:20Z",
+              "segments": []
+            }
+            """.data(using: .utf8)
+        )
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+
+        let session = try decoder.decode(CenewSleepSession.self, from: data)
+        #expect(session.termination == nil)
+    }
+
     @Test("forget removes local LuckRing facts and its history rows")
     func clearsBandData() {
         var state = AsterState.production

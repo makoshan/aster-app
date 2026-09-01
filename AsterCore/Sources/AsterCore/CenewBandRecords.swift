@@ -18,19 +18,31 @@ public struct CenewSleepSegment: Codable, Equatable, Sendable {
     }
 }
 
+public enum CenewSleepTermination: String, Codable, Equatable, Sendable {
+    /// The firmware emitted its explicit type-4 wake/end marker.
+    case wakeMarker
+
+    /// Parsing reached another session or the end of the available stream.
+    /// This is a data boundary, not evidence that the wearer woke up.
+    case streamBoundary
+}
+
 public struct CenewSleepSession: Codable, Equatable, Sendable {
     public let startedAt: Date
     public let endedAt: Date
     public let segments: [CenewSleepSegment]
+    public let termination: CenewSleepTermination?
 
     public init(
         startedAt: Date,
         endedAt: Date,
-        segments: [CenewSleepSegment]
+        segments: [CenewSleepSegment],
+        termination: CenewSleepTermination? = nil
     ) {
         self.startedAt = startedAt
         self.endedAt = max(startedAt, endedAt)
         self.segments = segments
+        self.termination = termination
     }
 }
 
@@ -215,7 +227,7 @@ public struct CenewBandRecordDecoder: Sendable {
         var sessions: [CenewSleepSession] = []
         var segments: [CenewSleepSegment] = []
 
-        func flush() {
+        func flush(termination: CenewSleepTermination) {
             guard let first = segments.first, let last = segments.last else {
                 segments = []
                 return
@@ -224,7 +236,8 @@ public struct CenewBandRecordDecoder: Sendable {
                 CenewSleepSession(
                     startedAt: first.start,
                     endedAt: last.end,
-                    segments: segments
+                    segments: segments,
+                    termination: termination
                 )
             )
             segments = []
@@ -233,10 +246,10 @@ public struct CenewBandRecordDecoder: Sendable {
         for index in entries.indices {
             let entry = entries[index]
             if entry.type == 1, !segments.isEmpty {
-                flush()
+                flush(termination: .streamBoundary)
             }
             if entry.type == 4 {
-                flush()
+                flush(termination: .wakeMarker)
                 continue
             }
             guard index + 1 < entries.count else { continue }
@@ -252,7 +265,7 @@ public struct CenewBandRecordDecoder: Sendable {
                 )
             )
         }
-        flush()
+        flush(termination: .streamBoundary)
         return sessions
     }
 }
