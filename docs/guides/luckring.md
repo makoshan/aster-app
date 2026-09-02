@@ -89,6 +89,9 @@ Record the ring model, firmware version, iPhone model, iOS version, and observat
 
 Only after this checklist passes should that exact model and firmware combination be listed as tested.
 
+Current signed-install and three-night wake-evidence status is recorded in
+[`docs/validation/luckring-wake-evidence.md`](../validation/luckring-wake-evidence.md).
+
 ## Developer references
 
 - Wire format: [`docs/protocols/cenew-f618.md`](../protocols/cenew-f618.md)

@@ -89,6 +89,9 @@ Aster 只把标准化结果保存到现有的本地加密状态中，不保存�
 
 只有通过以上检查后，才能把对应的精确型号和固件组合列为“已测试”。
 
+当前真机签名安装与连续三晚起床证据验收状态记录在
+[`docs/validation/luckring-wake-evidence.md`](../validation/luckring-wake-evidence.md)。
+
 ## 开发者资料
 
 - 线协议：[`docs/protocols/cenew-f618.md`](../protocols/cenew-f618.md)
