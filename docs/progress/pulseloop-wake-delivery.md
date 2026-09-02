@@ -6,8 +6,8 @@ Implement the complete software scope of
 `docs/superpowers/plans/2026-09-01-pulseloop-learning-and-wake-detection.md`:
 preserve explicit F618 sleep-end evidence, derive conservative post-sleep
 activity evidence, refresh connected history, improve spot-HR reliability,
-provide privacy-safe diagnostics, expose an SDK-neutral motion interface, and
-ship clear validation material.
+provide privacy-safe diagnostics, define the gate for any future SDK-neutral
+motion interface, and ship clear validation material.
 
 Non-goals: claiming raw IMU on F618, claiming confirmed bed exit, committing a
 closed SDK, flashing unknown firmware, or fabricating physical validation.
@@ -24,8 +24,8 @@ closed SDK, flashing unknown firmware, or fabricating physical validation.
   packet, device identifier, profile, or health-value fields.
 - The LuckRing screen exposes evidence, freshness, and diagnostics in Chinese
   and English.
-- A public motion-source interface and closed-SDK/Colmi validation gates exist
-  without bundling vendor code or claiming hardware results.
+- Closed-SDK/Colmi validation gates are documented without bundling vendor code,
+  adding a speculative source interface, or claiming hardware results.
 - Focused tests, full AsterCore tests, simulator build, privacy/attribution
   audit, and any available physical-device gate are recorded truthfully.
 
@@ -34,12 +34,12 @@ closed SDK, flashing unknown firmware, or fabricating physical validation.
 - Keep F618 framing/decoding in AsterCore, transport in `CenewBandService`, and
   persistence in the existing encrypted `AsterState`.
 - Add pure, tested value types for sleep termination, wake evidence, refresh
-  policy, HR stability, diagnostics, and raw-motion source contracts.
+  policy, HR stability, and diagnostics.
 - Derive wake evidence at read time rather than persisting a duplicate fact.
 - Keep diagnostic events in a 200-entry in-memory buffer and export only a
   whitelisted Codable report.
-- Keep raw motion behind a source protocol; no vendor SDK dependency enters the
-  public package.
+- Keep raw motion out of the product until written SDK/firmware contracts and
+  owned hardware pass the documented gates.
 
 ## Progress log
 
@@ -94,4 +94,6 @@ closed SDK, flashing unknown firmware, or fabricating physical validation.
 
 ## Final review
 
-Pending implementation and fresh verification.
+The public software scope is implemented and ready to push. Focused tests and
+the unsigned simulator build pass; the unrelated full-suite issues and all
+external hardware/signing gates remain explicitly pending above.

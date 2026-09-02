@@ -618,7 +618,7 @@ git status --short
 Expected: 改编文件均能追到来源；无秘密、设备标识或原始健康数据；`git diff --check`
 无输出；只出现本计划范围的文件。
 
-- [ ] **Step 4: 文档最终提交**
+- [x] **Step 4: 文档最终提交**
 
 ```bash
 git add README.md THIRD_PARTY_NOTICES.md docs/research/2026-09-01-pulseloop-codebase-learning-review.md
