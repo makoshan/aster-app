@@ -41,7 +41,7 @@
 - Modify: `AsterCore/Tests/AsterCoreTests/CenewBandRecordDecoderTests.swift`
 - Modify: `AsterCore/Tests/AsterCoreTests/CenewBandStateTests.swift`
 
-- [ ] **Step 1: 写失败测试，区分固件 wake 与流边界**
+- [x] **Step 1: 写失败测试，区分固件 wake 与流边界**
 
 在 `CenewBandRecordDecoderTests` 增加：
 
@@ -73,7 +73,7 @@ func explicitWakeTermination() throws {
 在 `CenewBandStateTests.persistenceCompatibility()` 里增加一个缺少
 `termination` 字段的旧睡眠会话 JSON，断言可解码且结果为 `nil`，锁住旧加密档案兼容。
 
-- [ ] **Step 2: 运行测试并确认按预期失败**
+- [x] **Step 2: 运行测试并确认按预期失败**
 
 Run:
 
@@ -83,7 +83,7 @@ swift test --package-path AsterCore --filter CenewBandRecordDecoderTests
 
 Expected: FAIL，`CenewSleepTermination` 或 `termination` 尚未定义。
 
-- [ ] **Step 3: 实现最小证据字段**
+- [x] **Step 3: 实现最小证据字段**
 
 在 `CenewBandRecords.swift` 增加：
 
@@ -116,7 +116,7 @@ public init(
 调用 `flush(.wakeMarker)`；遇到新的 type 1 或输入结尾调用
 `flush(.streamBoundary)`。不要从 `endedAt` 反推原因。
 
-- [ ] **Step 4: 运行定向测试**
+- [x] **Step 4: 运行定向测试**
 
 Run:
 
@@ -127,7 +127,7 @@ swift test --package-path AsterCore --filter CenewBandStateTests
 
 Expected: 两组均 PASS；旧状态仍能解码。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add AsterCore/Sources/AsterCore/CenewBandRecords.swift AsterCore/Tests/AsterCoreTests/CenewBandRecordDecoderTests.swift AsterCore/Tests/AsterCoreTests/CenewBandStateTests.swift
@@ -141,7 +141,7 @@ git commit -m "feat: preserve LuckRing sleep termination evidence"
 - Create: `AsterCore/Sources/AsterCore/CenewWakeEvidence.swift`
 - Create: `AsterCore/Tests/AsterCoreTests/CenewWakeEvidenceTests.swift`
 
-- [ ] **Step 1: 写证据规则测试**
+- [x] **Step 1: 写证据规则测试**
 
 覆盖以下四种情况：
 
@@ -161,7 +161,7 @@ git commit -m "feat: preserve LuckRing sleep termination evidence"
 #expect(!evidence.isFresh(at: session.endedAt.addingTimeInterval(2 * 60 * 60 + 1)))
 ```
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 ```bash
 swift test --package-path AsterCore --filter CenewWakeEvidenceTests
@@ -169,7 +169,7 @@ swift test --package-path AsterCore --filter CenewWakeEvidenceTests
 
 Expected: FAIL，目标类型尚未定义。
 
-- [ ] **Step 3: 实现纯值类型和解析器**
+- [x] **Step 3: 实现纯值类型和解析器**
 
 使用以下公开形状：
 
@@ -208,7 +208,7 @@ public enum CenewWakeEvidenceResolver {
 固定使用 `CenewBandSnapshot.sourceName`。不要增加 `outOfBed`、`standing` 或
 `confirmedAwake` 枚举值。
 
-- [ ] **Step 4: 运行测试**
+- [x] **Step 4: 运行测试**
 
 ```bash
 swift test --package-path AsterCore --filter CenewWakeEvidenceTests
@@ -216,7 +216,7 @@ swift test --package-path AsterCore --filter CenewWakeEvidenceTests
 
 Expected: PASS。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add AsterCore/Sources/AsterCore/CenewWakeEvidence.swift AsterCore/Tests/AsterCoreTests/CenewWakeEvidenceTests.swift
@@ -231,7 +231,7 @@ git commit -m "feat: derive conservative LuckRing wake evidence"
 - Create: `AsterCore/Tests/AsterCoreTests/CenewHistoryRefreshPolicyTests.swift`
 - Modify: `Aster/Aster/CenewBandService.swift`
 
-- [ ] **Step 1: 写纯策略测试**
+- [x] **Step 1: 写纯策略测试**
 
 测试连接、同步/测量互斥、首次刷新、29:59 不刷新、30:00 刷新和未来时间戳防御。
 
@@ -243,7 +243,7 @@ git commit -m "feat: derive conservative LuckRing wake evidence"
 ))
 ```
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 ```bash
 swift test --package-path AsterCore --filter CenewHistoryRefreshPolicyTests
@@ -251,7 +251,7 @@ swift test --package-path AsterCore --filter CenewHistoryRefreshPolicyTests
 
 Expected: FAIL，刷新策略尚未定义。
 
-- [ ] **Step 3: 实现纯策略**
+- [x] **Step 3: 实现纯策略**
 
 ```swift
 public enum CenewHistoryRefreshPolicy {
@@ -270,7 +270,7 @@ public enum CenewHistoryRefreshPolicy {
 }
 ```
 
-- [ ] **Step 4: 接入服务生命周期**
+- [x] **Step 4: 接入服务生命周期**
 
 在 `CenewBandService` 增加：
 
@@ -293,7 +293,7 @@ func refreshHistoryIfDue(now: Date = Date()) {
 `disconnect()`、`forget()` 和连接失败时取消任务。任务只能承诺“服务存活且连接仍在
 时刷新”，不得在注释或 UI 写成系统保证的后台定时器。
 
-- [ ] **Step 5: 运行测试和模拟器构建**
+- [x] **Step 5: 运行测试和模拟器构建**
 
 ```bash
 swift test --package-path AsterCore --filter CenewHistoryRefreshPolicyTests
@@ -302,7 +302,7 @@ xcodebuild -project Aster/Aster.xcodeproj -scheme Aster -sdk iphonesimulator -co
 
 Expected: 测试 PASS；`** BUILD SUCCEEDED **`。
 
-- [ ] **Step 6: 提交**
+- [x] **Step 6: 提交**
 
 ```bash
 git add AsterCore/Sources/AsterCore/CenewHistoryRefreshPolicy.swift AsterCore/Tests/AsterCoreTests/CenewHistoryRefreshPolicyTests.swift Aster/Aster/CenewBandService.swift
@@ -318,7 +318,7 @@ git commit -m "feat: refresh LuckRing history while connected"
 - Modify: `Aster/Aster/zh-Hans.lproj/Localizable.strings`
 - Modify: `Aster/Aster/en.lproj/Localizable.strings`
 
-- [ ] **Step 1: 添加成对的本地化键**
+- [x] **Step 1: 添加成对的本地化键**
 
 增加以下中英文同名键：
 
@@ -338,7 +338,7 @@ settings.cenew.wake.unknown
 - `数据可能已过期，请同步戒指`
 - `尚无明确的睡眠结束标记`
 
-- [ ] **Step 2: 暴露只读派生值**
+- [x] **Step 2: 暴露只读派生值**
 
 在 `AppStore` 增加：
 
@@ -354,7 +354,7 @@ var latestCenewWakeEvidence: CenewWakeEvidence? {
 
 不要持久化重复的证据对象；它应从已落盘事实每次派生。
 
-- [ ] **Step 3: 加到现有 LuckRing 管理页**
+- [x] **Step 3: 加到现有 LuckRing 管理页**
 
 在 `CenewBandDetailView` 的同步状态区域下方增加一个信息卡，只显示：证据级别、
 发生时间、最近同步时间、来源说明。超过 2 小时仍可查看历史，但显示“数据可能已
@@ -364,7 +364,7 @@ var latestCenewWakeEvidence: CenewWakeEvidence? {
 在页面 `.onAppear` 调用 `service.refreshHistoryIfDue()`；未连接时策略返回 false，
 不得为了补刷而自动扫描或连接。
 
-- [ ] **Step 4: 校验本地化文件并构建**
+- [x] **Step 4: 校验本地化文件并构建**
 
 ```bash
 plutil -lint Aster/Aster/zh-Hans.lproj/Localizable.strings Aster/Aster/en.lproj/Localizable.strings
@@ -375,7 +375,7 @@ xcodebuild -project Aster/Aster.xcodeproj -scheme Aster -sdk iphonesimulator -co
 Expected: 两个 strings 文件均 `OK`，每个 key 恰好命中两份语言表，且
 `** BUILD SUCCEEDED **`。
 
-- [ ] **Step 5: 提交**
+- [x] **Step 5: 提交**
 
 ```bash
 git add Aster/Aster/AppStore.swift Aster/Aster/CenewBandView.swift Aster/Aster/zh-Hans.lproj/Localizable.strings Aster/Aster/en.lproj/Localizable.strings
@@ -392,12 +392,12 @@ git commit -m "feat: show LuckRing wake evidence honestly"
 - Modify: `Aster/Aster/CenewBandView.swift`
 - Modify: `THIRD_PARTY_NOTICES.md`
 
-- [ ] **Step 1: 用合成时间和 bpm 写测试**
+- [x] **Step 1: 用合成时间和 bpm 写测试**
 
 锁住规则：前 5 秒丢弃；至少 6 个样本；稳定簇为中位数 `±8 bpm`；至少 60%
 样本进入稳定簇；收到有效样本后 3 秒断流视为接触丢失。所有测试只用虚构数值。
 
-- [ ] **Step 2: 确认失败后实现纯类型**
+- [x] **Step 2: 确认失败后实现纯类型**
 
 ```bash
 swift test --package-path AsterCore --filter CenewHeartRateWindowTests
@@ -409,12 +409,12 @@ Expected before implementation: FAIL。实现后：PASS。
 CoreBluetooth 或 UI。只用它决定 spot measurement 的完成状态；历史 HR 仍按原规则
 保存，避免把一次交互过滤器误用到历史数据。
 
-- [ ] **Step 3: 标注改编来源**
+- [x] **Step 3: 标注改编来源**
 
 文件头和 `THIRD_PARTY_NOTICES.md` 增加 PulseLoop 当前快照、原文件
 `PulseLoop/Services/RingSyncCoordinator.swift`、CC BY 4.0 和 Aster 修改说明。
 
-- [ ] **Step 4: 定向回归和提交**
+- [x] **Step 4: 定向回归和提交**
 
 ```bash
 swift test --package-path AsterCore --filter CenewHeartRateWindowTests
@@ -436,18 +436,18 @@ Expected: 两组测试 PASS。
 - Modify: `docs/guides/luckring.md`
 - Modify: `docs/guides/luckring.zh-CN.md`
 
-- [ ] **Step 1: 先写隐私负面测试**
+- [x] **Step 1: 先写隐私负面测试**
 
 诊断 JSON 允许：App 版本、系统版本、固件版本、连接阶段、订阅是否成功、同步阶段、
 各事件计数、耗时和错误类别。断言输出不包含设备 UUID、BLE 地址、原始 hex、心率、
 SpO2、步数、睡眠时间、年龄、身高、体重或 API 配置。
 
-- [ ] **Step 2: 实现 200 条内存环形日志和显式导出**
+- [x] **Step 2: 实现 200 条内存环形日志和显式导出**
 
 日志不进入 `AsterState`；App 退出即消失。用户在管理页点击“导出连接诊断”时才生成
 临时 JSON 文件。Release 与 Debug 使用同一去标识规则，不增加原始包开关。
 
-- [ ] **Step 3: 测试、文档和提交**
+- [x] **Step 3: 测试、文档和提交**
 
 ```bash
 swift test --package-path AsterCore --filter CenewDiagnosticsTests
@@ -461,6 +461,11 @@ git commit -m "feat: add privacy-safe LuckRing diagnostics"
 ```
 
 ## Task 7: 真机验证 P0，不把模拟器当完成
+
+> 2026-09-02 status: a paired iPhone is reachable, but the signed build is
+> blocked by missing Xcode account credentials and an unusable development
+> certificate. Three-night observation has not started; see the anonymous
+> validation record. These gates remain unchecked intentionally.
 
 **Files:**
 
@@ -497,7 +502,7 @@ P0 通过需要：
 
 任何一项未满足，在验证文档标 `未通过`，不启用通知或自动化。
 
-- [ ] **Step 4: 提交匿名验证记录**
+- [x] **Step 4: 提交匿名验证记录**
 
 ```bash
 git add docs/validation/luckring-wake-evidence.md docs/guides/luckring.md docs/guides/luckring.zh-CN.md
@@ -505,6 +510,10 @@ git commit -m "docs: record LuckRing wake evidence validation"
 ```
 
 ## Task 8: 厂商闭源 SDK 的准入实验（独立私有工作区）
+
+> 2026-09-02 status: blocked until the vendor supplies the written API and
+> license material in Step 1. Per this gate, no speculative adapter or vendor
+> binary was added to the public repository.
 
 **Files:**
 
@@ -546,6 +555,10 @@ protocol MotionSampleSource: AnyObject {
 
 ## Task 9: Colmi R02 原始 IMU 备选实验（独立分支/独立硬件）
 
+> 2026-09-02 status: blocked until an owned R02 sample is available and its
+> exact hardware/firmware can be read. No command, flashing, or product claim
+> was made without that hardware.
+
 **Files:**
 
 - Create after hardware is acquired: `docs/research/colmi-r02-raw-motion-validation.md`
@@ -576,7 +589,7 @@ protocol MotionSampleSource: AnyObject {
 - Modify: `THIRD_PARTY_NOTICES.md`
 - Modify: `docs/research/2026-09-01-pulseloop-codebase-learning-review.md` only if implementation evidence changed
 
-- [ ] **Step 1: 运行所有 AsterCore 测试并区分既有失败**
+- [x] **Step 1: 运行所有 AsterCore 测试并区分既有失败**
 
 ```bash
 swift test --package-path AsterCore
@@ -585,7 +598,7 @@ swift test --package-path AsterCore
 Expected: 新增 Cenew 测试全部 PASS。若仍有仓库既有 MiniPi/AHDS 失败，记录测试名和
 与本改动无关的基线证据；不得写“全量通过”。
 
-- [ ] **Step 2: 构建 iOS 模拟器**
+- [x] **Step 2: 构建 iOS 模拟器**
 
 ```bash
 xcodebuild -project Aster/Aster.xcodeproj -scheme Aster -sdk iphonesimulator -configuration Debug build CODE_SIGNING_ALLOWED=NO
@@ -593,7 +606,7 @@ xcodebuild -project Aster/Aster.xcodeproj -scheme Aster -sdk iphonesimulator -co
 
 Expected: `** BUILD SUCCEEDED **`。
 
-- [ ] **Step 3: 审计来源、隐私和依赖**
+- [x] **Step 3: 审计来源、隐私和依赖**
 
 ```bash
 rg -n '89024c8847609d7a25103804fa2361eff0f0a5d6|CC BY 4.0|PulseLoop' THIRD_PARTY_NOTICES.md AsterCore/Sources/AsterCore docs

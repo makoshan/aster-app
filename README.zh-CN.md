@@ -45,6 +45,7 @@ Aster 是一款面向 iOS 17+ 的原生 SwiftUI 健康伴侣。核心原则是�
 - HealthKit 派生数据不会同步到 iCloud；当前发布策略关闭 iCloud 同步。
 - 健康、日历、相机、麦克风、语音识别、定位、运动、照片和蓝牙权限，只会在用户操作后申请。
 - LuckRing 数据通过蓝牙直读，不需要厂商账号或厂商云。Aster 只把电量、固件、步数、距离、心率、血氧和睡眠等标准化事实写入本地加密状态，不保存原始蓝牙包。
+- LuckRing 连接诊断最多只在内存中保留 200 条白名单运行事件。只有用户点击导出后才生成临时 JSON，且不包含标识符、健康值、个人资料、原始包或 API 配置。
 - Google Health 使用 iOS OAuth Client、PKCE 和系统浏览器；App 中不应存在 Google Client Secret。
 - 云端 AI 默认关闭。披露所选健康数值或附加图片前，App 会再显示一次独立授权步骤。
 - 餐食图片默认使用 Apple Vision 在设备端处理；可选餐食服务地址默认为空。
@@ -90,7 +91,9 @@ Aster 是一款面向 iOS 17+ 的原生 SwiftUI 健康伴侣。核心原则是�
 
 不需要原厂 App APK、厂商账号、API Key 或闭源 SDK。在真实 iPhone 上进入 **设置 → 数据来源 → LuckRing**，点击 **扫描戒指**，然后选择附近设备。连接后 Aster 会读取电量与固件，并依次同步活动、睡眠、心率和血氧四类历史。
 
-目前只支持暴露 Cenew F618 Service 以及 B001/B002 特征的设备。安装、删除、排障和真机验收步骤见 [docs/guides/luckring.zh-CN.md](docs/guides/luckring.zh-CN.md)；协议细节和证据边界见 [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md)。
+管理页会区分固件明确的睡眠结束标记与不完整数据流，只把结束后的非零活动显示为佐证，并始终说明这不等于确认离床。App 存活且戒指连接时，历史刷新最多每 30 分钟一次；单次心率会经过预热和稳定性门槛后才保存。
+
+目前只支持暴露 Cenew F618 Service 以及 B001/B002 特征的设备。安装、删除、排障和真机验收步骤见 [docs/guides/luckring.zh-CN.md](docs/guides/luckring.zh-CN.md)；协议细节和证据边界见 [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md)；当前真机门槛见 [起床证据验证记录](docs/validation/luckring-wake-evidence.md)。
 
 ## 测试
 
@@ -120,6 +123,13 @@ xcodebuild \
 - 完整 iOS 模拟器 Target 已成功构建 arm64 与 x86_64 两种架构。
 - AsterCore 全量运行了 765 项测试；仍有 13 个与本次集成无关、原先已经存在的 Mini-Pi/AHDS 问题。LuckRing 和本地化 Suite 均可单独通过。
 - Mako 已确认实体戒指能够连接并返回数据；数值逐项准确性、断线恢复和完整 24 小时记录仍需按验收清单验证，通过前不应宣称某个具体型号已完整支持。
+
+2026-09-02 的 LuckRing 起床证据验证结果：
+
+- Cenew 定向回归共 10 个 Suite、53 项测试全部通过，覆盖显式睡眠结束、保守起床证据、刷新限频、稳定心率和诊断隐私。
+- 完整 iOS 模拟器 Target 无签名构建成功。
+- AsterCore 全量运行 87 个 Suite、781 项测试；53 项 Cenew 测试通过，仍有同样的 13 个无关 Mini-Pi/AHDS 既有问题（12 个提醒疲劳预期、1 个缺失 AHDS golden fixture）。
+- 已配对 iPhone 在线，但本机 Xcode 账号凭据不可用且开发证书失效，因而未完成签名安装。连续三晚、厂商 SDK 合同和 Colmi 实机实验仍待外部条件满足，本文不把它们写成已完成。
 
 ## 公开发布前还要做什么
 

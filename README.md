@@ -45,6 +45,7 @@ Provider presets are URL conveniences, not bundled SDKs or endorsements. Provide
 - HealthKit-derived data is not synced to iCloud. The current release keeps iCloud sync disabled.
 - System health, calendar, camera, microphone, speech, location, motion, photo, and Bluetooth permissions are requested only after a user action.
 - LuckRing data is read directly over Bluetooth without a vendor account or vendor cloud. Aster stores normalized battery, firmware, steps, distance, heart rate, oxygen, and sleep facts in its encrypted local state; it does not retain raw Bluetooth packets.
+- LuckRing connection diagnostics keep at most 200 allowlisted operational events in memory. A temporary JSON file is created only after the user taps Export and excludes identifiers, health values, profile fields, raw packets, and API configuration.
 - Google Health uses an iOS OAuth client, PKCE, and the system browser. No Google client secret belongs in the app.
 - Cloud AI is opt-in. The app shows a separate authorization step before disclosing selected health values or attaching an image.
 - Meal photos use Apple Vision on device by default. The optional meal service URL is empty.
@@ -90,7 +91,9 @@ For a physical iPhone:
 
 No original-app APK, vendor account, API key, or closed SDK is required. On a real iPhone, open **Settings → Data Sources → LuckRing**, tap **Scan for rings**, and select the nearby device. Aster then reads battery and firmware information and starts a four-stream history sync for activity, sleep, heart rate, and blood oxygen.
 
-Compatibility is limited to devices exposing the Cenew F618 service and B001/B002 characteristics. Follow the setup, deletion, troubleshooting, and real-device acceptance steps in [docs/guides/luckring.md](docs/guides/luckring.md). Protocol details and evidence boundaries are documented in [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md). The current PulseLoop whole-repository review, reuse matrix, raw-IMU alternatives, and conservative wake-detection plan are in [the 2026-09-01 research report](docs/research/2026-09-01-pulseloop-codebase-learning-review.md) and [implementation plan](docs/superpowers/plans/2026-09-01-pulseloop-learning-and-wake-detection.md).
+The management screen distinguishes an explicit firmware sleep-end marker from an incomplete stream, may show later non-zero activity as corroboration, and always states that this does not confirm leaving bed. Connected history refresh is limited to once per 30 minutes while the app remains active. Spot heart rate uses a warm-up and stability gate before saving a result.
+
+Compatibility is limited to devices exposing the Cenew F618 service and B001/B002 characteristics. Follow the setup, deletion, troubleshooting, and real-device acceptance steps in [docs/guides/luckring.md](docs/guides/luckring.md). Protocol details and evidence boundaries are documented in [docs/protocols/cenew-f618.md](docs/protocols/cenew-f618.md). The current PulseLoop whole-repository review, reuse matrix, raw-IMU alternatives, and conservative wake-detection plan are in [the 2026-09-01 research report](docs/research/2026-09-01-pulseloop-codebase-learning-review.md) and [implementation plan](docs/superpowers/plans/2026-09-01-pulseloop-learning-and-wake-detection.md). Current physical-gate results are in [the wake-evidence validation record](docs/validation/luckring-wake-evidence.md).
 
 ## Test
 
@@ -120,6 +123,13 @@ LuckRing integration verification on 2026-08-31:
 - The complete unsigned iOS simulator target built successfully for arm64 and x86_64.
 - The complete AsterCore run executed 765 tests; 13 pre-existing Mini-Pi/AHDS issues remain outside this integration. The LuckRing and localization suites pass independently.
 - Mako confirmed that a physical ring connects and returns data. Field-by-field accuracy, disconnect recovery, and a complete 24-hour recording still require the acceptance checklist before calling a model fully supported.
+
+LuckRing wake-evidence verification on 2026-09-02:
+
+- The focused Cenew run passed 53 tests in 10 suites, including explicit sleep termination, conservative wake evidence, refresh limits, stable spot heart rate, and diagnostic privacy.
+- The complete unsigned iOS simulator target built successfully.
+- The complete AsterCore run executed 781 tests in 87 suites. The 53 Cenew tests passed; the same 13 unrelated Mini-Pi/AHDS issues remain (12 reminder-fatigue expectations and one missing AHDS golden fixture).
+- A paired iPhone was reachable, but a signed install was blocked by unavailable local Xcode account credentials and an unusable development certificate. The three-night observation, vendor-SDK contract, and Colmi hardware experiment remain pending and are not claimed as complete.
 
 ## Before publishing publicly
 
