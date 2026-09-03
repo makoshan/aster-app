@@ -22,20 +22,39 @@ simulator build or an earlier successful data read as a substitute.
 
 ## Signed build and installation
 
-At least one paired iPhone was reachable on 2026-09-01; identifiers are not
-recorded here. The unsigned simulator build succeeds. The signed device build
-did not complete because the local Xcode account had no usable login token and
-the existing development certificate was no longer valid. No app was installed
-or launched from this build.
+Status on 2026-09-03: **the signed device build and installation succeed; first
+launch is pending on-device trust of the developer profile.**
 
-To resume this gate:
+An earlier attempt recorded this gate as blocked because one Apple Development
+certificate in the local keychain is revoked. That conclusion was wrong. A
+second, valid Apple Development certificate for the same team is present, and
+it is already embedded in the cached Xcode-managed development profile, which
+also already covers the intended paired iPhone. Automatic signing selects that
+certificate with no developer-portal round trip, which matters because this
+machine holds no portal token and so cannot request provisioning updates.
 
-1. Sign in again under Xcode Settings → Accounts and create/download a valid
-   Apple Development certificate for the Aster team.
-2. Build with a controlled bundle identifier and HealthKit entitlement.
-3. Install and launch on the intended paired iPhone.
-4. Confirm Bluetooth permission, connection, history completion, a stable spot
-   heart-rate reading, diagnostic export, disconnect, and reconnect.
+Recorded results:
+
+- The Debug device build succeeds and signs with the valid certificate.
+- The signed bundle carries the HealthKit and HealthKit background-delivery
+  entitlements.
+- Installation onto the intended paired iPhone succeeds.
+- Launch is refused until the developer profile is trusted once on the device,
+  under Settings, General, VPN & Device Management.
+
+Notes for repeating this:
+
+- This repository deliberately ships a placeholder bundle identifier and an
+  empty development team. Override both on the build command line instead of
+  editing the project, so private identifiers never enter this repository.
+- Manual signing fails against this profile because the profile is Xcode
+  managed. Use automatic signing.
+- The device must be unlocked or the developer disk image cannot mount.
+  Occasional tunnel timeouts are safe to retry.
+
+Still open in this gate: trust the profile once, launch, then confirm Bluetooth
+permission, connection, history completion, a stable spot heart-rate reading,
+diagnostic export, disconnect, and reconnect.
 
 Do not commit team IDs, bundle IDs, device identifiers, profiles, or signing
 material when recording the result.
