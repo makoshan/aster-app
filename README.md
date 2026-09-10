@@ -125,3 +125,23 @@ Do not include tokens, health records, screenshots of private accounts, or explo
 ## License
 
 Code and documentation are provided under the MIT License; see [LICENSE](LICENSE). Confirm media redistribution rights before a public release.
+
+### Experimental local LuckRing / TK18 integration
+
+Aster includes an attributed adaptation of PulseLoop's LuckRing protocol under
+CC BY 4.0; Aster-original code remains MIT. See [third-party notices](THIRD_PARTY_NOTICES.md).
+This is a CoreBluetooth implementation, not a closed vendor SDK. Select the
+LuckRing row in Profile → data sources, scan, choose a device, then connect.
+Activity, heart/oxygen history and public-source deep/light sleep intervals
+are saved through Aster's encrypted local state. Distance/calorie units remain
+unconfirmed and are not shown as metres/kcal. No vendor login/cloud is needed
+by this implementation; raw BLE frames are never persisted.
+
+**Validation as of 2026-09-11:** public source pinned at
+`b35646d0c02329a43b447c8ef708fa9e84fc7695` and synthetic protocol tests only.
+No Aster-verified device model, firmware or field units; TK18/F618 is the intended
+protocol family, not a certified compatibility claim. Factory-fresh binding,
+actual BLE sync, offline operation, restoration and 24-hour wear remain unverified.
+See [protocol facts and limitations](docs/protocols/cenew-f618.md) and
+[local data/deletion](docs/privacy/luckring-band-data.md). Future proprietary
+SDK integration must keep binaries outside this public repository.

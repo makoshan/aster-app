@@ -125,3 +125,19 @@ xcodebuild \
 ## 许可证
 
 代码和文档使用 MIT License，见 [LICENSE](LICENSE)。正式公开前仍需确认媒体素材的再分发权。
+
+### 实验性 LuckRing / TK18 本地接入
+
+Aster 改编了 PulseLoop 的 CC BY 4.0 LuckRing 协议；Aster 原创代码继续使用
+MIT，详见[第三方署名](THIRD_PARTY_NOTICES.md)。这是 CoreBluetooth 实现，
+不包含厂商闭源 SDK。在「个人 → 数据来源 → LuckRing 手环」扫描、选择设备并连接。
+活动、心率、血氧历史及公开源码解释的深睡／浅睡片段通过现有本地加密状态保存。
+距离与热量单位尚未确认，不以米或 kcal 展示。实现不需要厂商账号或云服务，
+原始 BLE 帧不落盘。
+
+**2026-09-11 验证边界：** 使用固定上游提交
+`b35646d0c02329a43b447c8ef708fa9e84fc7695` 和合成协议测试。
+Aster 尚无已验证实物型号、固件或字段单位；TK18/F618 是目标协议族，并非兼容认证。
+首次绑定、真实 BLE 同步、离线运行、状态恢复及 24 小时佩戴均未验证。
+详见[协议事实与限制](docs/protocols/cenew-f618.md)和[本地数据及删除说明](docs/privacy/luckring-band-data.md)。
+未来若使用闭源 SDK，公开仓库仅保留适配接口及安装说明，不提交二进制。
