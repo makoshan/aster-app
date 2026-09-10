@@ -238,19 +238,19 @@ public struct AgentInsightInput: Codable, Equatable, Sendable {
         let today = Today(
             recoveryScore: state.hasRecoveryScore ? state.recovery.score : nil,
             sleepMinutes: todayRecord?.sleepMinutes
-                ?? nonZero(sleep.asleepMinutes),
+                ?? (sleep.isPartial ? nil : nonZero(sleep.asleepMinutes)),
             // 当天记录里的分期优先，没有再退回快照——和上面那行睡眠总时长
             // 用的是同一个优先级，免得总时长来自一处、分期来自另一处。
             deepSleepMinutes: todayRecord?.deepSleepMinutes ?? stageMinutes(.deep),
             remSleepMinutes: todayRecord?.remSleepMinutes ?? stageMinutes(.rem),
             coreSleepMinutes: todayRecord?.coreSleepMinutes ?? stageMinutes(.core),
             awakeMinutes: stageMinutes(.awake),
-            timeInBedMinutes: sleep.hasStageBreakdown
+            timeInBedMinutes: sleep.hasStageBreakdown && !sleep.isPartial
                 ? nonZero(sleep.timeInBedMinutes)
                 : nil,
             sleepScore: nonZero(sleep.qualityScore),
-            bedtimeLocal: clockLabel(sleep.bedtime),
-            wakeTimeLocal: clockLabel(sleep.wakeTime),
+            bedtimeLocal: sleep.isPartial ? nil : clockLabel(sleep.bedtime),
+            wakeTimeLocal: sleep.isPartial ? nil : clockLabel(sleep.wakeTime),
             hrvMilliseconds: todayRecord?.hrvMilliseconds,
             hrvMethod: todayRecord?.hrvMethod,
             restingHeartRate: todayRecord?.restingHeartRate,

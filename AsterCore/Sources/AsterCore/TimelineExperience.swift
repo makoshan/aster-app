@@ -284,7 +284,7 @@ public enum TimelineExperienceGenerator {
         into experiences: inout [TimelineExperience]
     ) {
         let source = cleanSource(sleep.source)
-        guard source != nil else {
+        guard source != nil, !sleep.isPartial else {
             return
         }
 
@@ -391,6 +391,9 @@ public enum TimelineExperienceGenerator {
             .filter { $0.endedAt > $0.startedAt }
             .map { DateInterval(start: $0.startedAt, end: $0.endedAt) }
         let sleep = state.healthDetails.sleep
+        if sleep.isPartial {
+            return intervals + sleep.segments.map { DateInterval(start: $0.start, end: $0.end) }
+        }
         if let wakeTime = sleep.wakeTime {
             // Fitbit often reports a wake time and a duration but no bedtime,
             // and a window that only exists half the time is a guard that

@@ -691,7 +691,7 @@ public struct HealthEvidencePacket: Codable, Equatable, Sendable {
         at date: Date = Date(),
         calendar: Calendar = .autoupdatingCurrent
     ) -> HealthEvidencePacket {
-        let typedSleepMinutes = state.healthDetails.sleep.asleepMinutes
+        let typedSleepMinutes = state.healthDetails.sleep.isPartial ? 0 : state.healthDetails.sleep.asleepMinutes
         // 数值一律取 typed 历史记录，不再从本地化后的 UI 字符串反解析——
         // 换语言、换数字格式都不该影响发给模型的数。
         // 找「最近一条有 HRV 信息的日子」，不是「最近一条有单值的日子」。
