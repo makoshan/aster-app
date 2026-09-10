@@ -1,0 +1,89 @@
+{
+  "derived" : [
+    {
+      "algorithm" : {
+        "id" : "aster-nightly-rmssd",
+        "version" : "1"
+      },
+      "baseline" : {
+        "days" : 14,
+        "method_matched" : true,
+        "source_matched" : false,
+        "value" : 57
+      },
+      "concept" : "nightly_hrv_rmssd",
+      "deviation" : -27,
+      "evidence" : [
+        "obs-ble_strap-rmssd-1786752000"
+      ],
+      "period" : {
+        "end" : "2026-08-15T00:00:00Z",
+        "start" : "2026-08-14T16:00:00Z",
+        "timezone" : "Asia\/Shanghai"
+      },
+      "quality" : {
+        "coverage" : 0.82
+      },
+      "schema_version" : 1,
+      "unit" : "ms",
+      "value" : 30
+    }
+  ],
+  "observations" : [
+    {
+      "concept" : "hrv_rmssd",
+      "id" : "obs-ble_strap-rmssd-1786752000",
+      "provenance" : {
+        "algorithm" : {
+          "id" : "aster-nightly-rmssd",
+          "version" : "1"
+        },
+        "method" : "aster_derived",
+        "source" : "ble_strap"
+      },
+      "quality" : {
+        "coverage" : 0.82
+      },
+      "schema_version" : 1,
+      "time" : {
+        "start" : "2026-08-15T00:00:00Z",
+        "timezone" : "Asia\/Shanghai"
+      },
+      "unit" : "ms",
+      "value" : 30
+    }
+  ],
+  "semantics" : [
+    {
+      "algorithm" : {
+        "id" : "aster-recovery",
+        "version" : "4"
+      },
+      "concept" : "recovery_state",
+      "confidence" : "medium",
+      "counter_signals" : [
+        {
+          "concept" : "sleep_session",
+          "magnitude_sd" : -0.9,
+          "statement" : "sleep_session 428 min, 0.9 SD below 14-day baseline"
+        }
+      ],
+      "drivers" : [
+        {
+          "concept" : "hrv_rmssd",
+          "magnitude_sd" : -24.5,
+          "statement" : "hrv_rmssd 30 ms, 24.5 SD below 14-day baseline"
+        },
+        {
+          "concept" : "resting_heart_rate",
+          "magnitude_sd" : 8.1,
+          "statement" : "resting_heart_rate 71 bpm, 8.1 SD above 14-day baseline"
+        }
+      ],
+      "schema_version" : 1,
+      "score" : 8,
+      "state" : "low",
+      "valid_from" : "2026-08-15T00:00:00Z"
+    }
+  ]
+}

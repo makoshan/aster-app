@@ -43,7 +43,7 @@ struct AgentSkillRuntimeTests {
                     title: "喝水",
                     body: "该喝水了",
                     deliveredAt: now.addingTimeInterval(TimeInterval(-offset - 1) * 3600)
-                )
+                ), now: now, calendar: calendar
             )
         }
         return inbox
