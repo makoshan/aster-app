@@ -1587,3 +1587,36 @@
 "historyMetric.activeEnergy.title" = "活动消耗";
 "timeline.value.activeEnergy" = "%1$@ 千卡";
 "svc.system.metricActiveEnergy" = "活动消耗";
+
+/* Local LuckRing BLE integration */
+"band.title" = "LuckRing 手环";
+"band.connection" = "连接状态";
+"band.device" = "选择设备";
+"band.lastSync" = "上次同步保存";
+"band.firmware" = "设备返回固件";
+"band.experimental" = "实验性公开协议接入，Aster 尚未验证真实手环。连接成功不代表完整同步。";
+"band.scan" = "扫描附近手环";
+"band.connect" = "连接所选设备";
+"band.refresh" = "刷新";
+"band.disconnect" = "断开连接";
+"band.reconnect" = "重新连接所选设备";
+"band.forget" = "解除设备关联";
+"band.data" = "最近保存的手环数据";
+"band.steps" = "今日步数";
+"band.heart" = "最近心率";
+"band.oxygen" = "最近血氧";
+"band.sleep" = "返回的深睡／浅睡";
+"band.minutes" = "分钟";
+"band.unnamed" = "未命名手环";
+"band.unitsPending" = "缺失字段保持空白。距离、热量单位及睡眠分期待真机确认；睡眠仅包含已返回的深睡／浅睡片段。解除关联保留历史；在设置中删除全部个人数据可清除记录。";
+"band.status.idle" = "未连接";
+"band.status.scanning" = "扫描中";
+"band.status.connecting" = "连接中";
+"band.status.connected" = "已连接";
+"band.status.syncing" = "同步中";
+"band.status.synced" = "同步已保存";
+"band.status.failed" = "连接或同步失败";
+"band.status.unavailable" = "蓝牙不可用或未授权";
+"band.status.saveFailed" = "已读取，但本地保存失败";
+"band.status.partial" = "部分数据已保存，同步不完整";
+"band.sleepNote" = "未经真机确认的公开协议睡眠片段。未返回的分期保持未知，不计算睡眠质量分数或基于时长给出建议。";

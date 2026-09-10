@@ -103,6 +103,11 @@
 		A10000000000000000000052 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000052 /* AppLocalization.swift */; };
 		A10000000000000000000055 /* CoreLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000055 /* CoreLocalization.swift */; };
 		A10000000000000000000056 /* Core.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000003 /* Core.strings */; };
+		A31800000000000000000000 /* CenewBandProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31800000000000000000000 /* CenewBandProtocol.swift */; };
+		A31800000000000000000001 /* CenewBandStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31800000000000000000001 /* CenewBandStateMachine.swift */; };
+		A31800000000000000000002 /* BandHealth.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31800000000000000000002 /* BandHealth.swift */; };
+		A31800000000000000000003 /* CenewBandService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31800000000000000000003 /* CenewBandService.swift */; };
+		A31800000000000000000004 /* BandDeviceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B31800000000000000000004 /* BandDeviceView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -219,6 +224,11 @@
 		B10000000000000000000055 /* CoreLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CoreLocalization.swift; path = ../AsterCore/Sources/AsterCore/Localization.swift; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000056 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../AsterCore/Sources/AsterCore/Resources/zh-Hans.lproj/Core.strings"; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000057 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../AsterCore/Sources/AsterCore/Resources/en.lproj/Core.strings; sourceTree = SOURCE_ROOT; };
+		B31800000000000000000000 /* CenewBandProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewBandProtocol.swift; path = ../AsterCore/Sources/AsterCore/CenewBandProtocol.swift; sourceTree = SOURCE_ROOT; };
+		B31800000000000000000001 /* CenewBandStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewBandStateMachine.swift; path = ../AsterCore/Sources/AsterCore/CenewBandStateMachine.swift; sourceTree = SOURCE_ROOT; };
+		B31800000000000000000002 /* BandHealth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = BandHealth.swift; path = ../AsterCore/Sources/AsterCore/BandHealth.swift; sourceTree = SOURCE_ROOT; };
+		B31800000000000000000003 /* CenewBandService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenewBandService.swift; sourceTree = "<group>"; };
+		B31800000000000000000004 /* BandDeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BandDeviceView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -329,6 +339,11 @@
 				B10000000000000000000047 /* ReminderInboxView.swift */,
 				B10000000000000000000032 /* WorkoutTrackingService.swift */,
 				B10000000000000000000033 /* WorkoutView.swift */,
+				B31800000000000000000000 /* CenewBandProtocol.swift */,
+				B31800000000000000000001 /* CenewBandStateMachine.swift */,
+				B31800000000000000000002 /* BandHealth.swift */,
+				B31800000000000000000003 /* CenewBandService.swift */,
+				B31800000000000000000004 /* BandDeviceView.swift */,
 				B10000000000000000000034 /* BluetoothHeartRateService.swift */,
 				B10000000000000000000035 /* WorkoutHubView.swift */,
 				B10000000000000000000037 /* ICloudSyncService.swift */,
@@ -535,6 +550,11 @@
 				A10000000000000000000039 /* TimelineExperience.swift in Sources */,
 				A10000000000000000000031 /* WorkoutTrackingService.swift in Sources */,
 				A10000000000000000000032 /* WorkoutView.swift in Sources */,
+				A31800000000000000000000 /* CenewBandProtocol.swift in Sources */,
+				A31800000000000000000001 /* CenewBandStateMachine.swift in Sources */,
+				A31800000000000000000002 /* BandHealth.swift in Sources */,
+				A31800000000000000000003 /* CenewBandService.swift in Sources */,
+				A31800000000000000000004 /* BandDeviceView.swift in Sources */,
 				A10000000000000000000033 /* BluetoothHeartRateService.swift in Sources */,
 				A10000000000000000000034 /* WorkoutHubView.swift in Sources */,
 				A10000000000000000000035 /* CloudSync.swift in Sources */,

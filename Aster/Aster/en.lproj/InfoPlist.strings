@@ -4,7 +4,7 @@
 /* Purpose strings shown in the system permission prompts. */
 "NSCalendarsFullAccessUsageDescription" = "Reads a summary of today's schedule so activity suggestions fit around your day.";
 "NSCameraUsageDescription" = "Takes photos of meals and identifies the food and estimates portions on your device.";
-"NSBluetoothAlwaysUsageDescription" = "Connects to Fitbit Air or a compatible heart rate device only while you are recording a workout, and keeps the live readings on this device.";
+"NSBluetoothAlwaysUsageDescription" = "Connects to your selected LuckRing band to sync activity, heart rate, blood oxygen and sleep locally, or receives heart rate from compatible workout devices.";
 "NSHealthShareUsageDescription" = "Reads sleep stages, wrist temperature, heart rate, heart rate variability, resting heart rate, date of birth and steps to build your health trends on this device and record workout heart rate.";
 "NSHealthUpdateUsageDescription" = "This version writes nothing to Apple Health. Write access is only used if you later choose to sync workouts back to Apple Health.";
 "NSLocationWhenInUseUsageDescription" = "Records your route, distance and pace only while you are recording an outdoor workout. Tracks are encrypted on this device by default.";
