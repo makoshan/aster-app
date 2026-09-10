@@ -288,6 +288,8 @@ struct IntegrationSettingsView: View {
 
     private var dataSourceSettings: some View {
         VStack(spacing: 0) {
+            BandIntegrationRow(service: store.cenewBand)
+            Divider().padding(.leading, 54)
             NavigationLink {
                 GoogleHealthDetailView()
             } label: {

@@ -58,6 +58,10 @@ struct SleepDetailView: View {
                     .padding(.vertical, 36)
                 } else {
                     if sleep.asleepMinutes > 0 {
+                        if sleep.source == HealthSourceID.band {
+                            Text(L("band.sleepNote")).font(.caption).foregroundStyle(Color.pulseMuted)
+                            stages
+                        } else {
                         scoreRing
                         scorecard
                         HStack(spacing: 12) {
@@ -97,6 +101,7 @@ struct SleepDetailView: View {
                             .overlay {
                                 RoundedRectangle(cornerRadius: 18).stroke(Color.pulseLine)
                             }
+                        }
                         }
                     }
                     napSessions
@@ -355,7 +360,7 @@ struct SleepDetailView: View {
     private var stages: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text(L("healthDetail.sleepStages")).font(.headline).foregroundStyle(Color.pulseInk)
-            ForEach(SleepStageKind.allCases, id: \.self) { stage in
+            ForEach(SleepStageKind.allCases.filter { sleep.source != HealthSourceID.band || sleep.stageMinutes[$0] != nil }, id: \.self) { stage in
                 let value = sleep.stageMinutes[stage] ?? 0
                 HStack {
                     Text(stage.title).frame(width: 72, alignment: .leading)

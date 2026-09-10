@@ -4,7 +4,7 @@
 /* 系统权限弹窗上的用途说明。措辞和 Info.plist 里的基准文案保持一致。 */
 "NSCalendarsFullAccessUsageDescription" = "用于读取当天日程摘要，结合身体状态安排活动建议。";
 "NSCameraUsageDescription" = "用于拍摄餐食照片并在设备端识别食物与估算份量。";
-"NSBluetoothAlwaysUsageDescription" = "仅在你主动记录运动时连接 Fitbit Air 或兼容心率设备，接收实时心率并保存在本机。";
+"NSBluetoothAlwaysUsageDescription" = "连接你选择的 LuckRing 手环以在本机同步活动、心率、血氧和睡眠，或在记录运动时接收兼容心率设备的数据。";
 "NSHealthShareUsageDescription" = "用于读取睡眠阶段、手腕温度、心率、心率变异性、静息心率、出生日期和步数，在设备端生成个人健康趋势并记录运动心率。";
 "NSHealthUpdateUsageDescription" = "当前版本不会向 Apple 健康写入任何数据；仅当你今后主动选择把运动记录同步回 Apple 健康时，才会用到写入权限。";
 "NSLocationWhenInUseUsageDescription" = "仅在你主动开始户外运动时记录实时路线、距离和配速，轨迹默认加密保存在本机。";

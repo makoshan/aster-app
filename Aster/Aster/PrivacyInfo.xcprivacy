@@ -16,7 +16,8 @@
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>
-			<!-- AppStore.swift / WeatherService.swift / SecureLocalData.swift
+			<!-- CenewBandService.swift stores only the selected peripheral UUID here.
+                 AppStore.swift / WeatherService.swift / SecureLocalData.swift
 			     只读写本 App 自己的偏好设置。 -->
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryUserDefaults</string>

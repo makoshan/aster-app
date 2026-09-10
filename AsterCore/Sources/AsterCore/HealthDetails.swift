@@ -108,6 +108,9 @@ public struct SleepDetailSnapshot: Codable, Equatable, Sendable {
         self.isLive = isLive
     }
 
+    /// LuckRing currently provides only provisional stage fragments, not a complete night.
+    public var isPartial: Bool { source == HealthSourceID.band }
+
     public var asleepMinutes: Int {
         if let reportedAsleepMinutes {
             return max(0, reportedAsleepMinutes)
@@ -191,6 +194,7 @@ public struct SleepDetailSnapshot: Codable, Equatable, Sendable {
     /// no data at all yields an empty array — the UI degrades instead of
     /// inventing a precise-looking breakdown.
     public var scoreBreakdown: [SleepScoreComponent] {
+        guard source != HealthSourceID.band else { return [] }
         if hasStageBreakdown {
             return Self.stageScoreComponents(
                 asleepMinutes: asleepMinutes,
@@ -1021,5 +1025,49 @@ public struct HealthDetailsSnapshot: Codable, Equatable, Sendable {
             biologicalAge: nil,
             origin: .unavailable
         )
+    }
+}
+
+extension AsterState {
+    /// Only public-source deep/light labels are projected. Start/movement markers remain raw.
+    /// The latest night is selected by wake day; another source's same-night sleep wins.
+    mutating func applyBandSleep(_ snapshot: BandHealthSnapshot, calendar: Calendar) {
+        let eligible = snapshot.records.compactMap { record -> (Date, Date, SleepStageKind)? in
+            guard case let .sleep(start, end, raw) = record else { return nil }
+            let stage: SleepStageKind
+            switch raw {
+            case 2: stage = .deep
+            case 3: stage = .core
+            default: return nil
+            }
+            return (start, end, stage)
+        }
+        guard let latestEnd = eligible.map({ $0.1 }).max() else { return }
+        let wakeDay = calendar.startOfDay(for: latestEnd)
+        let night = eligible.filter {
+            // Night window ends at noon on the wake day, preventing multi-night concatenation.
+            $0.1 > wakeDay.addingTimeInterval(-12 * 3600) && $0.1 <= wakeDay.addingTimeInterval(12 * 3600)
+        }.sorted { $0.0 < $1.0 }
+        guard !night.isEmpty else { return }
+        var previousEnd: Date?
+        for interval in night {
+            guard previousEnd == nil || interval.0 >= previousEnd! else { return }
+            previousEnd = interval.1
+        }
+        let current = healthDetails.sleep
+        if let wake = current.wakeTime, current.source != HealthSourceID.band,
+           wake >= wakeDay.addingTimeInterval(-12 * 3600) { return }
+        if let wake = current.wakeTime, wake > latestEnd { return }
+        // Preserve existing segment IDs across identical replays.
+        let segments = night.map { start, end, stage in
+            current.segments.first { $0.start == start && $0.end == end && $0.stage == stage }
+                ?? SleepStageSegment(stage: stage, start: start, end: end)
+        }
+        let totals = Dictionary(grouping: segments, by: \.stage).mapValues { $0.reduce(0) { $0 + $1.minutes } }
+        healthDetails.sleep = SleepDetailSnapshot(bedtime: segments.first?.start, wakeTime: segments.last?.end,
+            stageMinutes: totals, segments: segments, qualityScore: 0, source: HealthSourceID.band, isLive: true)
+        healthDetails.origin = .live
+        // Deep/light fragments do not establish a whole night's duration. Keep them out
+        // of DailyHealthRecord sleep totals and recovery scoring until device confirmation.
     }
 }

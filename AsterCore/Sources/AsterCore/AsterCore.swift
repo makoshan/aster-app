@@ -672,6 +672,7 @@ public struct AsterState: Codable, Equatable, Sendable {
     /// 当天心率采样序列，按时间升序。详情页的全天曲线和「最低–最高」
     /// 都读这一条，所以两处永远说的是同一份数据。
     public internal(set) var heartRateSeries: [HeartRateSample] = []
+    public internal(set) var bandHealth: BandHealthSnapshot?
     public var currentMeal: MealDraft
     public private(set) var timeline: [TimelineEvent]
     public private(set) var insightFeedback: InsightFeedback
@@ -867,7 +868,7 @@ public struct AsterState: Codable, Equatable, Sendable {
         now: Date = Date(),
         calendar: Calendar = .autoupdatingCurrent
     ) -> Int {
-        guard let wakeTime = healthDetails.sleep.wakeTime,
+        guard !healthDetails.sleep.isPartial, let wakeTime = healthDetails.sleep.wakeTime,
               calendar.isDate(wakeTime, inSameDayAs: now)
         else {
             return 0
@@ -1225,6 +1226,7 @@ public struct AsterState: Codable, Equatable, Sendable {
         case googleHealthSyncedAt
         case sedentaryPeriods
         case heartRateSeries
+        case bandHealth
         case currentMeal
         case timeline
         case insightFeedback
@@ -1344,6 +1346,7 @@ public struct AsterState: Codable, Equatable, Sendable {
             [HeartRateSample].self,
             forKey: .heartRateSeries
         )?.sorted { $0.observedAt < $1.observedAt } ?? []
+        bandHealth = try container.decodeIfPresent(BandHealthSnapshot.self, forKey: .bandHealth)
         currentMeal = try container.decode(MealDraft.self, forKey: .currentMeal)
         timeline = try container.decode([TimelineEvent].self, forKey: .timeline)
             .sorted { $0.timestamp < $1.timestamp }

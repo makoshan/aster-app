@@ -1589,3 +1589,36 @@
 "historyMetric.activeEnergy.title" = "Active Energy";
 "timeline.value.activeEnergy" = "%1$@ kcal";
 "svc.system.metricActiveEnergy" = "Active Energy";
+
+/* Local LuckRing BLE integration */
+"band.title" = "LuckRing band";
+"band.connection" = "Connection";
+"band.device" = "Selected device";
+"band.lastSync" = "Last saved sync";
+"band.firmware" = "Reported firmware";
+"band.experimental" = "Experimental public-source protocol. No real band has been verified in Aster. Connection does not prove a complete sync.";
+"band.scan" = "Scan nearby bands";
+"band.connect" = "Connect selected device";
+"band.refresh" = "Refresh";
+"band.disconnect" = "Disconnect";
+"band.reconnect" = "Reconnect selected device";
+"band.forget" = "Forget device";
+"band.data" = "Last saved band data";
+"band.steps" = "Today's steps";
+"band.heart" = "Latest heart rate";
+"band.oxygen" = "Latest blood oxygen";
+"band.sleep" = "Reported deep/light sleep";
+"band.minutes" = "min";
+"band.unnamed" = "Unnamed band";
+"band.unitsPending" = "Missing fields stay blank. Distance/calorie units and sleep stages need device confirmation; sleep includes only returned deep/light intervals. Forgetting a device keeps saved history. Delete all personal data in Settings to remove it.";
+"band.status.idle" = "Not connected";
+"band.status.scanning" = "Scanning";
+"band.status.connecting" = "Connecting";
+"band.status.connected" = "Connected";
+"band.status.syncing" = "Syncing";
+"band.status.synced" = "Sync saved";
+"band.status.failed" = "Connection or sync failed";
+"band.status.unavailable" = "Bluetooth unavailable or denied";
+"band.status.saveFailed" = "Sync received; local save failed";
+"band.status.partial" = "Partial data saved; sync incomplete";
+"band.sleepNote" = "Partial sleep intervals from an unverified public protocol. Missing stages are unknown; no sleep quality score or duration-based advice is calculated.";

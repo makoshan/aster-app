@@ -59,6 +59,17 @@ final class AppStore: ObservableObject {
         }
     }
 
+    lazy var cenewBand: CenewBandService = {
+        let service = CenewBandService()
+        service.onSnapshot = { [weak self] snapshot in
+            guard let self, !self.isMockAccount else { throw CocoaError(.fileWriteNoPermission) }
+            var next = self.state
+            next.apply(luckRing: snapshot)
+            try self.saveState(next)
+        }
+        return service
+    }()
+
     @Published var state: AsterState
     @Published var selectedTab: Tab
     /// 生理指标页发来的一次性请求。只负责把用户送到现有的报告选择器，
@@ -473,6 +484,7 @@ final class AppStore: ObservableObject {
         // 于是从没碰过这项设置的人一进「数据与权限」就看到一行红色「连接失败」。
         backendConnection = configuredBackendHost == nil ? .notRequested : .configured
         syncCalendarConnectionFromSystem()
+        if !isMockAccount { cenewBand.restoreIfRemembered() }
         if isMockAccount {
             googleHealthConnection = .connected
             healthConnection = .connected
@@ -2739,7 +2751,7 @@ final class AppStore: ObservableObject {
         guard let briefing = DailyBriefingComposer.compose(
             insight: state.agentInsight,
             weather: latestWeather,
-            sleepMinutes: state.healthDetails.sleep.asleepMinutes,
+            sleepMinutes: state.healthDetails.sleep.isPartial ? nil : state.healthDetails.sleep.asleepMinutes,
             recoveryScore: state.hasRecoveryScore ? state.recovery.score : nil,
             now: now
         ) else {
@@ -3275,6 +3287,7 @@ final class AppStore: ObservableObject {
     }
 
     func deleteAllPersonalData() async {
+        cenewBand.forget()
         if let googleHealthService {
             try? await googleHealthService.disconnect()
         }

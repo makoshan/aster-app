@@ -609,21 +609,15 @@ struct AHDSExportTests {
         #expect(RecoveryAlgorithm.label == "aster-recovery-v\(RecoveryAlgorithm.version)")
     }
 
-    /// 跨语言交叉验证的 Swift 半边：导出物与仓库里的 golden 逐字节相同。
-    /// 另一半在 `ahds/test/conformance.test.js`——同一份 golden 过 AJV 与
-    /// 概念注册表。导出器变了就必须有意识地更新 golden，漂移不会再悄悄发生。
+    /// Standalone synthetic snapshot regression; external AHDS conformance is not exercised.
     @Test("确定性导出与 golden 逐字节一致")
     func exportMatchesGolden() throws {
         let data = try #require(
             AHDSExport.exportJSON(from: stressedState(), at: day(15), calendar: calendar)
         )
         let goldenURL = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()  // AsterCoreTests/
-            .deletingLastPathComponent()  // Tests/
-            .deletingLastPathComponent()  // AsterCore/
-            .deletingLastPathComponent()  // ios/
-            .deletingLastPathComponent()  // 仓库根
-            .appendingPathComponent("ahds/fixtures/produced/recovery.golden.json")
+            .deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/recovery.golden.json")
         // golden 文件按 POSIX 惯例带结尾换行，编码器的输出不带。
         let golden = try String(contentsOf: goldenURL, encoding: .utf8)
         #expect(String(decoding: data, as: UTF8.self) + "\n" == golden)

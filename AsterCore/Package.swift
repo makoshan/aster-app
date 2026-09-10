@@ -23,7 +23,8 @@ let package = Package(
         ),
         .testTarget(
             name: "AsterCoreTests",
-            dependencies: ["AsterCore"]
+            dependencies: ["AsterCore"],
+            exclude: ["Fixtures"]
         ),
     ]
 )
