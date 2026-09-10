@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "service": "0000F618-0000-1000-8000-00805F9B34FB",
+  "observationDate": "2026-09-11",
+  "source": "public PulseLoop source; no device capture",
+  "fixtures": [
+    {
+      "id": "heart-history",
+      "file": "heart-history.json",
+      "synthetic": true
+    },
+    {
+      "id": "oxygen-history",
+      "file": "oxygen-history.json",
+      "synthetic": true
+    },
+    {
+      "id": "activity",
+      "file": "activity.json",
+      "synthetic": true
+    },
+    {
+      "id": "sleep",
+      "file": "sleep.json",
+      "synthetic": true
+    }
+  ]
+}
