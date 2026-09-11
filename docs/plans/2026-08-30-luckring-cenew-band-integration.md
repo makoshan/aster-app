@@ -4,21 +4,23 @@
 
 **Goal:** 不依赖厂商账号或云端 API，优先复用并署名 PulseLoop 的 CC BY 4.0 LuckRing/TK18 协议实现，把真实返回的活动、心率、血氧和睡眠数据接入开源 Aster；若以后取得合法 Cenew iOS SDK，再通过可选适配层接入，不把 SDK 二进制提交到公开仓库。
 
-**Architecture:** 使用清洁室互操作方式：研究侧只输出脱敏协议说明和合成 fixture，开源实现侧只依据这些协议事实编写纯 Swift 代码。AsterCore 负责帧重组、记录解码、字段真实性和落盘模型；iOS App target 只用 Apple CoreBluetooth 完成扫描、连接、通知订阅和命令队列。
+**Architecture:** 采用 PulseLoop 已公开并以 CC BY 4.0 授权的 LuckRing 实现作为协议来源，保留署名并标明修改；不复制 APK、反编译源码、账号或厂商云逻辑。AsterCore 负责帧重组、记录解码、字段真实性和落盘模型；iOS App target 只用 Apple CoreBluetooth 完成扫描、连接、通知订阅和命令队列。
 
-**Tech Stack:** Swift 6.2、Swift Testing、CoreBluetooth、现有 `AsterState`/`DailyHealthRecord`/`HealthDetails`、Android Bluetooth HCI snoop log、Wireshark、Xcode 真机验证。
+**Tech Stack:** Swift 6.2、Swift Testing、CoreBluetooth、现有 `AsterState`/`DailyHealthRecord`/`HealthDetails`，无第三方二进制 SDK；最终兼容性仍由 Xcode 真机验证确认。
 
 ---
 
 ## 结论先行
 
-当前 APK 静态证据已确认这条路线可行，但尚未达到“已接入”：
+截至 2026-08-31，软件接入已经完成，实体戒指已确认连接并返回数据；完整验收尚未完成：
 
-- App 使用 `cenewbluesdk` 与手环直接通信。
-- 自定义 BLE 服务是 `0000F618-0000-1000-8000-00805F9B34FB`。
-- BLE 消息采用 20 字节分帧；已看到设备、活动、睡眠和计数器同步入口。
-- 回调覆盖活动、普通/运动心率、血氧、睡眠、HRV/压力和温度，并先写入 Android 本地数据库。
-- 这些静态事实不证明这只实物手环的全部字段、单位、时间编码和固件行为；必须用自有设备抓包确认。
+- 已实现 F618/B001/B002 扫描、连接、通知和无响应写入。
+- 已实现 20 字节分帧、ACK、启动配置、四类历史同步和超时推进。
+- 已实现上次设备主动重连、同步进度、测量停止/60 秒超时和互斥操作状态。
+- 只导入固件直接返回且已定义的电量、固件、步数、距离、心率、血氧、核心/深睡事实；不生成 REM、卡路里、压力或医学结论。
+- LuckRing 与本地化定向回归共 48 项通过，完整 iOS 模拟器工程构建通过。
+- Mako 已确认实体戒指成功返回数据；这仍不证明每个字段单位、断线恢复、固件差异和长期稳定性，真机清单仍是独立交付门槛。
+- 公开驱动没有提供表盘操作码、资源格式或传输流程，因此屏幕内容修改保持不支持，不发送猜测指令。
 
 “破解”的范围限定为兼容性逆向：不绕过账号认证、不提取密钥、不复制 APK 源码、不调用厂商私有云、不读取他人设备。
 
@@ -50,27 +52,28 @@ GitHub 已找到并本地验证 `saksham2001/PulseLoopiOS` 的 LuckRing/TK18 实
 - HCI 原始抓包、MAC、账号、token、真实健康数据或日志。
 - 从 APK 中提取的私钥、会话密钥或服务端签名材料。
 
-## 文件结构
+## 实际文件结构
 
 ### 新建
 
 - `THIRD_PARTY_NOTICES.md`：PulseLoop、作者、上游提交、许可链接和修改说明。
 - `docs/protocols/cenew-f618.md`：脱敏后的公开互操作协议说明。
-- `docs/privacy/luckring-band-data.md`：本地数据流、权限、删除和不联网声明。
-- `AsterCore/Sources/AsterCore/CenewBandProtocol.swift`：20 字节帧重组、命令和记录解码。
-- `AsterCore/Sources/AsterCore/BandHealth.swift`：最小手环快照、字段真实性和 AsterState 合并规则。
-- `AsterCore/Sources/AsterCore/CenewBandStateMachine.swift`：不依赖 CoreBluetooth 的同步状态机和传输事件。
+- `docs/guides/luckring.md`、`docs/guides/luckring.zh-CN.md`：连接、隐私、删除、排障和真机验收。
+- `AsterCore/Sources/AsterCore/CenewBandProtocol.swift`：20 字节帧重组和 ACK。
+- `AsterCore/Sources/AsterCore/CenewBandCommands.swift`：启动命令、测量命令和历史同步状态机。
+- `AsterCore/Sources/AsterCore/CenewBandRecords.swift`：固件返回记录的保守解码。
+- `AsterCore/Sources/AsterCore/CenewBandState.swift`：最小手环快照和 AsterState 合并/删除规则。
 - `AsterCore/Tests/AsterCoreTests/CenewBandProtocolTests.swift`：协议 fixture 测试。
-- `AsterCore/Tests/AsterCoreTests/BandHealthTests.swift`：缺失值、单位和来源优先级测试。
-- `AsterCore/Tests/AsterCoreTests/CenewBandStateMachineTests.swift`：用 fake I/O 验证连接后的命令队列、超时和去重。
+- `AsterCore/Tests/AsterCoreTests/CenewBandRecordDecoderTests.swift`：缺失值、范围、时间和睡眠分期测试。
+- `AsterCore/Tests/AsterCoreTests/CenewBandStateTests.swift`：持久化、去重和删除测试。
+- `AsterCore/Tests/AsterCoreTests/CenewBandSyncTests.swift`：历史队列、超时和启动命令测试。
 - `AsterCore/Tests/AsterCoreTests/Fixtures/Cenew/*.json`：只含虚构值的合成 fixture。
 - `Aster/Aster/CenewBandService.swift`：CoreBluetooth 传输、状态恢复和同步队列。
-- `Aster/Aster/BandDeviceView.swift`：扫描、配对、连接状态和手环数据页面。
+- `Aster/Aster/CenewBandView.swift`：扫描、配对、连接状态和手环数据页面。
 
 ### 修改
 
-- `AsterCore/Sources/AsterCore/IntegrationModels.swift`：为手环来源补充不破坏旧存档的合并入口。
-- `AsterCore/Sources/AsterCore/HealthDetails.swift`：用现有睡眠详情模型承接手环睡眠。
+- `AsterCore/Sources/AsterCore/AsterCore.swift`：为 `AsterState` 增加向后兼容的本地手环快照字段。
 - `Aster/Aster/AppStore.swift`：持有一个 Cenew 会话，并通过现有加密状态文件落盘。
 - `Aster/Aster/IntegrationSettingsView.swift`：在现有数据来源区域增加“LuckRing 手环”入口。
 - `Aster/Aster/Info.plist`：核对蓝牙权限说明，不加入位置、账号或网络权限。
@@ -83,13 +86,17 @@ GitHub 已找到并本地验证 `saksham2001/PulseLoopiOS` 的 LuckRing/TK18 实
 
 | 设备数据 | Aster 去向 | 规则 |
 | --- | --- | --- |
-| 今日步数 | `DailyHealthRecord.steps` 对应的现有日记录入口 | 只写设备返回的正数 |
-| 距离、活动热量 | 手环快照/健康详情 | 先用真机确认米和 kcal 单位 |
-| 普通心率历史 | `AsterState.heartRateSeries` 与最新心率 | bpm；保留采样时间 |
+| 今日步数 | `DailyHealthRecord.steps` 对应的现有日记录入口 | 设备累计值与已有来源取较大值 |
+| 距离 | LuckRing 本地快照 | 暂按公开协议的米单位保存，仍需真机核对；不导入卡路里 |
+| 普通心率历史 | LuckRing 本地快照与最近读数 | bpm；保留采样时间，不混入其他设备的通用心率序列 |
 | 血氧历史 | 手环快照/健康详情 | 百分比；0 表示缺失 |
 | 昨夜睡眠 | `HealthDetails.sleep` | 保留开始、结束和已确认的分期 |
 
-P1 才考虑体温、实时测量和厂商 HRV/压力评分。血压、血糖、ECG、医疗解释、OTA、表盘、支付、联系人和通知镜像不进入本计划。
+P0 已包含用户主动发起的单次心率/血氧测量。体温、厂商 HRV/压力评分、血压、血糖、ECG、医疗解释、OTA、表盘、支付、联系人和通知镜像不进入本计划。
+
+## 执行状态
+
+Task 2–7 的软件实现、文档、定向测试、静态隐私检查和模拟器构建已经完成。Task 1 中原定的 APK/HCI 抓包路线已由可署名的公开源码路线取代，因此没有生成或提交原始抓包。Task 8 只有自动测试和模拟器构建完成；真机安装、前台/离线矩阵、后台行为和 24 小时佩戴仍保持未完成。下方复选框保留原始计划轨迹，不应被解读为当前产品支持声明。
 
 ---
 

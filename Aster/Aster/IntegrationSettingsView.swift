@@ -289,6 +289,21 @@ struct IntegrationSettingsView: View {
     private var dataSourceSettings: some View {
         VStack(spacing: 0) {
             NavigationLink {
+                CenewBandDetailView(service: store.cenewBandService)
+            } label: {
+                IntegrationRow(
+                    symbol: "watch.analog",
+                    title: L("settings.cenew.title"),
+                    detail: store.cenewBandDescription,
+                    status: store.cenewBandConnection,
+                    statusLabel: store.isMockAccount ? L("settings.common.mock_badge") : nil,
+                    showsDisclosure: true
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(L("settings.integration.row_hint"))
+            Divider().padding(.leading, 54)
+            NavigationLink {
                 GoogleHealthDetailView()
             } label: {
                 IntegrationRow(

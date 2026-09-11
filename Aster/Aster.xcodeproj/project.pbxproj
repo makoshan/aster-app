@@ -102,6 +102,16 @@
 		A10000000000000000000051 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000002 /* Localizable.strings */; };
 		A10000000000000000000052 /* AppLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000052 /* AppLocalization.swift */; };
 		A10000000000000000000055 /* CoreLocalization.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000055 /* CoreLocalization.swift */; };
+		A40000000000000000000001 /* CenewBandProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000001 /* CenewBandProtocol.swift */; };
+		A40000000000000000000002 /* CenewBandCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000002 /* CenewBandCommands.swift */; };
+		A40000000000000000000003 /* CenewBandRecords.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000003 /* CenewBandRecords.swift */; };
+		A40000000000000000000004 /* CenewBandState.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000004 /* CenewBandState.swift */; };
+		A40000000000000000000005 /* CenewBandService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000005 /* CenewBandService.swift */; };
+		A40000000000000000000006 /* CenewBandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000006 /* CenewBandView.swift */; };
+		A40000000000000000000007 /* CenewWakeEvidence.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000007 /* CenewWakeEvidence.swift */; };
+		A40000000000000000000008 /* CenewHistoryRefreshPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000008 /* CenewHistoryRefreshPolicy.swift */; };
+		A40000000000000000000009 /* CenewHeartRateWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B40000000000000000000009 /* CenewHeartRateWindow.swift */; };
+		A4000000000000000000000A /* CenewDiagnostics.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4000000000000000000000A /* CenewDiagnostics.swift */; };
 		A10000000000000000000056 /* Core.strings in Resources */ = {isa = PBXBuildFile; fileRef = V10000000000000000000003 /* Core.strings */; };
 /* End PBXBuildFile section */
 
@@ -217,6 +227,16 @@
 		B10000000000000000000053 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		B10000000000000000000054 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B10000000000000000000055 /* CoreLocalization.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CoreLocalization.swift; path = ../AsterCore/Sources/AsterCore/Localization.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000001 /* CenewBandProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewBandProtocol.swift; path = ../AsterCore/Sources/AsterCore/CenewBandProtocol.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000002 /* CenewBandCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewBandCommands.swift; path = ../AsterCore/Sources/AsterCore/CenewBandCommands.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000003 /* CenewBandRecords.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewBandRecords.swift; path = ../AsterCore/Sources/AsterCore/CenewBandRecords.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000004 /* CenewBandState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewBandState.swift; path = ../AsterCore/Sources/AsterCore/CenewBandState.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000005 /* CenewBandService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenewBandService.swift; sourceTree = "<group>"; };
+		B40000000000000000000006 /* CenewBandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CenewBandView.swift; sourceTree = "<group>"; };
+		B40000000000000000000007 /* CenewWakeEvidence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewWakeEvidence.swift; path = ../AsterCore/Sources/AsterCore/CenewWakeEvidence.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000008 /* CenewHistoryRefreshPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewHistoryRefreshPolicy.swift; path = ../AsterCore/Sources/AsterCore/CenewHistoryRefreshPolicy.swift; sourceTree = SOURCE_ROOT; };
+		B40000000000000000000009 /* CenewHeartRateWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewHeartRateWindow.swift; path = ../AsterCore/Sources/AsterCore/CenewHeartRateWindow.swift; sourceTree = SOURCE_ROOT; };
+		B4000000000000000000000A /* CenewDiagnostics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CenewDiagnostics.swift; path = ../AsterCore/Sources/AsterCore/CenewDiagnostics.swift; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000056 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "../AsterCore/Sources/AsterCore/Resources/zh-Hans.lproj/Core.strings"; sourceTree = SOURCE_ROOT; };
 		B10000000000000000000057 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = ../AsterCore/Sources/AsterCore/Resources/en.lproj/Core.strings; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
@@ -237,6 +257,14 @@
 			children = (
 				C10000000000000000000002 /* Aster */,
 				C10000000000000000000004 /* AsterUITests */,
+				B40000000000000000000001 /* CenewBandProtocol.swift */,
+				B40000000000000000000002 /* CenewBandCommands.swift */,
+				B40000000000000000000003 /* CenewBandRecords.swift */,
+				B40000000000000000000004 /* CenewBandState.swift */,
+				B40000000000000000000007 /* CenewWakeEvidence.swift */,
+				B40000000000000000000008 /* CenewHistoryRefreshPolicy.swift */,
+				B40000000000000000000009 /* CenewHeartRateWindow.swift */,
+				B4000000000000000000000A /* CenewDiagnostics.swift */,
 				B10000000000000000000008 /* AsterCore.swift */,
 				B200000000000000000000A1 /* ChatScrollPolicy.swift */,
 				B200000000000000000000A4 /* ReminderMascot.swift */,
@@ -281,6 +309,8 @@
 			children = (
 				B10000000000000000000001 /* AsterApp.swift */,
 				B10000000000000000000002 /* AppStore.swift */,
+				B40000000000000000000005 /* CenewBandService.swift */,
+				B40000000000000000000006 /* CenewBandView.swift */,
 				B10000000000000000000003 /* ContentView.swift */,
 				B10000000000000000000004 /* HomeView.swift */,
 				B10000000000000000000005 /* MealLogView.swift */,
@@ -486,6 +516,16 @@
 				A10000000000000000000007 /* Theme.swift in Sources */,
 				A10000000000000000000052 /* AppLocalization.swift in Sources */,
 				A10000000000000000000055 /* CoreLocalization.swift in Sources */,
+				A40000000000000000000001 /* CenewBandProtocol.swift in Sources */,
+				A40000000000000000000002 /* CenewBandCommands.swift in Sources */,
+				A40000000000000000000003 /* CenewBandRecords.swift in Sources */,
+				A40000000000000000000004 /* CenewBandState.swift in Sources */,
+				A40000000000000000000005 /* CenewBandService.swift in Sources */,
+				A40000000000000000000006 /* CenewBandView.swift in Sources */,
+				A40000000000000000000007 /* CenewWakeEvidence.swift in Sources */,
+				A40000000000000000000008 /* CenewHistoryRefreshPolicy.swift in Sources */,
+				A40000000000000000000009 /* CenewHeartRateWindow.swift in Sources */,
+				A4000000000000000000000A /* CenewDiagnostics.swift in Sources */,
 				A10000000000000000000008 /* AsterCore.swift in Sources */,
 				A200000000000000000000A1 /* ChatScrollPolicy.swift in Sources */,
 				A200000000000000000000A4 /* ReminderMascot.swift in Sources */,
