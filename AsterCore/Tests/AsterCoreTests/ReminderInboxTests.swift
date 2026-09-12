@@ -272,6 +272,15 @@ struct ReminderInboxTests {
 @Suite("Reminder copy composition")
 struct ReminderCopyComposerTests {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+    /// 时区钉死：「是不是当天的分析」要过日历，不钉就跟着运行机器的时区跑。
+    /// `now` 在 UTC-8 下正好是当地零点，三小时前就跨到前一天，
+    /// 于是当天的分析会被判成不是当天的，退回本机文案。
+    private let calendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        return c
+    }()
     private let title = "身体负荷正在升高"
     private let body = "HRV 较个人基线低 18%、静息时心率高 9%。"
 
@@ -302,7 +311,8 @@ struct ReminderCopyComposerTests {
             body: body,
             insight: snapshot(generatedAt: now.addingTimeInterval(-3 * 60 * 60)),
             isAutoInsightEnabled: true,
-            now: now
+            now: now,
+            calendar: calendar
         )
 
         #expect(copy.origin == .agentAssisted)
@@ -320,7 +330,8 @@ struct ReminderCopyComposerTests {
             body: body,
             insight: snapshot(generatedAt: now.addingTimeInterval(-30 * 60 * 60)),
             isAutoInsightEnabled: true,
-            now: now
+            now: now,
+            calendar: calendar
         )
 
         #expect(copy.origin == .localRule)
@@ -335,7 +346,8 @@ struct ReminderCopyComposerTests {
             body: body,
             insight: snapshot(generatedAt: now),
             isAutoInsightEnabled: false,
-            now: now
+            now: now,
+            calendar: calendar
         )
 
         #expect(copy.origin == .localRule)
@@ -349,7 +361,8 @@ struct ReminderCopyComposerTests {
             body: body,
             insight: nil,
             isAutoInsightEnabled: true,
-            now: now
+            now: now,
+            calendar: calendar
         )
         #expect(noInsight.origin == .localRule)
         #expect(noInsight.body == body)
@@ -359,7 +372,8 @@ struct ReminderCopyComposerTests {
             body: body,
             insight: snapshot(generatedAt: now, actionTitle: "   "),
             isAutoInsightEnabled: true,
-            now: now
+            now: now,
+            calendar: calendar
         )
         #expect(blankAction.origin == .localRule)
         #expect(blankAction.body == body)
@@ -373,7 +387,8 @@ struct ReminderCopyComposerTests {
             body: longBody,
             insight: snapshot(generatedAt: now),
             isAutoInsightEnabled: true,
-            now: now
+            now: now,
+            calendar: calendar
         )
 
         #expect(copy.origin == .localRule)
