@@ -235,7 +235,8 @@ struct HRVObservationTests {
                 hrvObservedAt: time(7), restingHeartRate: nil, steps: nil,
                 source: "Google Health / Fitbit", deviceNames: [],
                 updatedAt: syncedAt
-            )
+            ),
+            calendar: calendar
         )
         // 臂带：会话结束时间
         state.apply(
@@ -364,7 +365,8 @@ struct HRVObservationTests {
                 hrvObservedAt: time(7), restingHeartRate: nil, steps: nil,
                 source: GoogleHealthSummary.directSourceName, deviceNames: [],
                 updatedAt: time(23)
-            )
+            ),
+            calendar: calendar
         )
         state.apply(
             nightlyBand: RRIntervalAnalysis.NightSummary(
