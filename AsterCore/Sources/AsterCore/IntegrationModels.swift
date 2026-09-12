@@ -3257,7 +3257,13 @@ public struct BackendConfiguration: Equatable, Sendable {
 }
 
 public extension AsterState {
-    mutating func apply(googleHealth summary: GoogleHealthSummary) {
+    /// - Parameter calendar: 决定观测落到哪一天。跟 `apply(appleHealth:)`、
+    ///   `apply(nightlyBand:)` 一致必须可注入：之前这里写死走默认日历，
+    ///   同一批观测在不同时区的机器上会分进不同的天，跨日界的那条就凭空消失。
+    mutating func apply(
+        googleHealth summary: GoogleHealthSummary,
+        calendar: Calendar = .autoupdatingCurrent
+    ) {
         googleHealthMetrics = summary.metrics
         googleHealthCoverage = summary.coverage
         googleHealthDeviceNames = summary.displayableDeviceNames
@@ -3294,7 +3300,8 @@ public extension AsterState {
                 vo2Max: summary.vo2Max
             ),
             at: summary.updatedAt,
-            source: summary.source
+            source: summary.source,
+            calendar: calendar
         )
     }
 

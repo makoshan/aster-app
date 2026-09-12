@@ -1816,6 +1816,21 @@ public extension AsterState {
         return state
     }
 
+    /// 内置样例数据（`preview`）写死时用的时区。
+    ///
+    /// 样例里的「7:00」是一个墙钟时间，不是某个绝对时刻。写和读必须用同一个时区，
+    /// 否则同一份样例在不同机器上会解出不同的小时 —— 这类 bug 在开发机上永远看不见，
+    /// 只有换时区（例如 CI 跑 UTC）才暴露。
+    static let authoringTimeZone = TimeZone(secondsFromGMT: 0)!
+
+    /// 读取样例数据墙钟时间用的日历。不要拿它做任何跟用户当天有关的计算 ——
+    /// 那些必须用调用方传进来的日历。
+    static let authoringCalendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = AsterState.authoringTimeZone
+        return c
+    }()
+
     static func starter(
         for date: Date = Date(),
         calendar inputCalendar: Calendar = .autoupdatingCurrent
@@ -1824,8 +1839,14 @@ public extension AsterState {
         let startOfDay = calendar.startOfDay(for: date)
         var state = AsterState.preview
 
+        // 样例数据的时间戳是按 UTC 墙钟写死的（见 AsterState.preview）。
+        // 取「几点几分」必须用写它时的同一个日历，否则读出来的小时会跟着
+        // 运行机器的时区漂移 —— 同一份样例在东八区读出 7:00、在 UTC 读出别的值。
+        // 取到时分之后，再用调用方的日历把它落到用户当天，这一步才该用用户时区。
+        let authoringCalendar = AsterState.authoringCalendar
+
         state.timeline = state.timeline.map { event in
-            let components = calendar.dateComponents([.hour, .minute], from: event.timestamp)
+            let components = authoringCalendar.dateComponents([.hour, .minute], from: event.timestamp)
             let timestamp = calendar.date(
                 bySettingHour: components.hour ?? 0,
                 minute: components.minute ?? 0,
@@ -1844,7 +1865,7 @@ public extension AsterState {
         }
         state.timeline.sort { $0.timestamp < $1.timestamp }
         state.mealRecords = state.mealRecords.map { record in
-            let components = calendar.dateComponents(
+            let components = authoringCalendar.dateComponents(
                 [.hour, .minute],
                 from: record.timestamp
             )
@@ -2197,11 +2218,16 @@ public extension AsterState {
     }
 
     static var preview: AsterState {
-        let calendar = Calendar(identifier: .gregorian)
+        // 日历的时区必须跟下面 base 的 UTC 对齐。
+        // 之前这里是未钉时区的日历（跟随运行机器），而 base 显式钉在 UTC，
+        // 于是 time() 设出来的绝对时刻会随机器时区整体平移，
+        // 下游按墙钟小时读回来就不一致了。样例数据必须是确定的。
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = AsterState.authoringTimeZone
         let base = calendar.date(
             from: DateComponents(
                 calendar: calendar,
-                timeZone: TimeZone(secondsFromGMT: 0),
+                timeZone: AsterState.authoringTimeZone,
                 year: 2026,
                 month: 5,
                 day: 1

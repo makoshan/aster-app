@@ -6,6 +6,15 @@ import Testing
 struct AgentInsightTests {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
+    /// 时区钉死：策略里「是不是同一天」要过日历，不钉就跟着运行机器的时区跑。
+    /// `now` 在 UTC-8 下正好是当地零点，往前十分钟就跨到前一天，
+    /// 于是「数据没变就别重复调模型」在那种时区下会判成该刷新。
+    private let calendar: Calendar = {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        return c
+    }()
+
     private func input(
         recoveryScore: Int? = 72,
         sleepMinutes: Int? = 430,
@@ -217,7 +226,8 @@ struct AgentInsightTests {
                     conditions: condition,
                     input: payload,
                     snapshot: nil,
-                    now: now
+                    now: now,
+                    calendar: calendar
                 )
             )
         }
@@ -230,7 +240,8 @@ struct AgentInsightTests {
                 conditions: conditions(),
                 input: input(),
                 snapshot: nil,
-                now: now
+                now: now,
+                calendar: calendar
             )
         )
     }
@@ -246,7 +257,8 @@ struct AgentInsightTests {
                     digest: payload.dataDigest,
                     generatedAt: now.addingTimeInterval(-600)
                 ),
-                now: now
+                now: now,
+                calendar: calendar
             )
         )
     }
@@ -262,7 +274,8 @@ struct AgentInsightTests {
                     digest: "别的摘要",
                     generatedAt: now.addingTimeInterval(-600)
                 ),
-                now: now
+                now: now,
+                calendar: calendar
             )
         )
         #expect(
@@ -273,7 +286,8 @@ struct AgentInsightTests {
                     digest: payload.dataDigest,
                     generatedAt: now.addingTimeInterval(-AutoInsightPolicy.staleAfter)
                 ),
-                now: now
+                now: now,
+                calendar: calendar
             )
         )
     }
