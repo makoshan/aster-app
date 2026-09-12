@@ -1,0 +1,46 @@
+name: verify
+
+# 硬门禁：红了不准合。
+# 只跑不需要模拟器的部分（架构纯度 / 密钥扫描 / AsterCore 构建+测试），
+# 几分钟内出结果。模拟器端到端（run_coach_e2e.sh）耗时且需要具体机型，
+# 暂不进 PR 门禁 —— 等它稳定、跑得够快再加，别一上来就让 CI 又慢又花。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hard-gate:
+    # AsterCore 声明 platforms: iOS 17 / macOS 14，所以它在 macOS runner 上原生构建测试，
+    # 不需要 iOS 模拟器。模拟器只在本地的 run_coach_e2e.sh 里用。
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # Package.swift 要求 swift-tools-version 6.2。runner 镜像的 Swift 不够时，
+      # 直接抛编译错误很难看懂，这里先明确拦下并给出修法。
+      - name: Require Swift >= 6.2
+        run: |
+          swift --version
+          v="$(swift -version 2>&1 | grep -oE 'Swift version [0-9]+\.[0-9]+' | grep -oE '[0-9]+\.[0-9]+' | head -1)"
+          [ -n "$v" ] || { echo "::error::无法解析 Swift 版本"; exit 1; }
+          if [ "$(printf '%s\n6.2\n' "$v" | sort -V | head -1)" != "6.2" ]; then
+            echo "::error::runner 的 Swift 是 $v，AsterCore/Package.swift 要求 >= 6.2。修法：换更新的 runner 镜像，或加一步 maxim-lobanov/setup-xcode 指定 Xcode 版本。"
+            exit 1
+          fi
+
+      - name: Cache SwiftPM
+        uses: actions/cache@v4
+        with:
+          path: AsterCore/.build
+          key: spm-${{ runner.os }}-${{ hashFiles('AsterCore/Package.resolved', 'AsterCore/Package.swift') }}
+          restore-keys: spm-${{ runner.os }}-
+
+      - name: Hard gate
+        run: ./scripts/check-hard.sh
